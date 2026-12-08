@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Malawi Debt</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #f4f4f5;
+      --surface: #ffffff;
+      --surface2: #f0f0f2;
+      --border: rgba(0,0,0,0.07);
+      --text: #18181b;
+      --muted: #71717a;
+      --red: #dc2626;
+      --green: #16a34a;
+      --amber: #d97706;
+      --chart-grid: rgba(0,0,0,0.05);
+      --chart-tick: #a1a1aa;
+      --tooltip-bg: #ffffff;
+      --tooltip-border: rgba(0,0,0,0.08);
+      --footer: #a1a1aa;
+      --ring-track: #e4e4e7;
+      --bar-track: #e4e4e7;
+      --sadc-bar: #a1a1aa;
+      --toggle-active-bg: #dc2626;
+      --digit-tick: #b91c1c;
+      --accent-line: linear-gradient(90deg, transparent, #dc2626 30%, #16a34a 70%, transparent);
+      --brand-grad: linear-gradient(145deg, #ef4444, #991b1b);
+    }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --surface: #131316;
+      --surface2: #1a1a1f;
+      --border: rgba(255,255,255,0.06);
+      --text: #fafafa;
+      --muted: #71717a;
+      --red: #ef4444;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --chart-grid: rgba(255,255,255,0.03);
+      --chart-tick: #3f3f46;
+      --tooltip-bg: #1a1a1f;
+      --tooltip-border: rgba(255,255,255,0.06);
+      --footer: #3f3f46;
+      --ring-track: #1a1a1f;
+      --bar-track: #1a1a1f;
+      --sadc-bar: #3f3f46;
+      --toggle-active-bg: #ef4444;
+      --digit-tick: #fca5a5;
+      --accent-line: linear-gradient(90deg, transparent, #ef4444 30%, #22c55e 70%, transparent);
+      --brand-grad: linear-gradient(145deg, #ef4444, #991b1b);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .accent {
+      height: 2px;
+      background: var(--accent-line);
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--brand-grad);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand h1 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .brand p {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .badge {
+      font-size: 0.65rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    /* Hero / Clock */
+    .hero {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+    }
+
+    .clock-face {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .clock-main {
+      display: flex;
+      align-items: baseline;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .clock-prefix {
+      font-size: clamp(1.35rem, 4vw, 1.9rem);
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 0.08em;
+    }
+
+    .clock-digits {
+      font-size: clamp(2.5rem, 8vw, 3.9rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      transition: color 0.15s ease;
+    }
+
+    .clock-digits.tick {
+      color: var(--digit-tick);
+    }
+
+    .clock-suffix {
+      font-size: clamp(0.95rem, 2.8vw, 1.35rem);
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 0.12em;
+    }
+
+    .clock-add {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.04em;
+      height: 1.2em;
+      margin-top: 0.45rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .clock-add.visible {
+      opacity: 1;
+    }
+
+    .hero-unit {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 0.65rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.85rem;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .pulse-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: livePulse 2s ease-out infinite;
+    }
+
+    @keyframes livePulse {
+      0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      70%  { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+    }
+
+    .panel h3 {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    /* Ratio section */
+    .ring-section {
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .ring-section { grid-template-columns: 1fr; }
+    }
+
+    .ring-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 160px;
+    }
+
+    .ring {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--red) 0deg calc(93.2 * 3.6deg),
+        var(--ring-track) calc(93.2 * 3.6deg) 360deg
+      );
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .ring::after {
+      content: '';
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--surface);
+      position: absolute;
+    }
+
+    .ring-value {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .ring-value strong {
+      display: block;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--red);
+    }
+
+    .ring-value span {
+      font-size: 0.62rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .bar-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      margin-bottom: 0.35rem;
+      color: var(--muted);
+    }
+
+    .bar-group label strong {
+      color: var(--text);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track {
+      height: 8px;
+      background: var(--bar-track);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fill.r { background: var(--red); width: 0; }
+    .fill.g { background: var(--green); width: 0; }
+    .fill.a { background: var(--sadc-bar); width: 0; }
+
+    /* Tiles */
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .tiles { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 0.85rem;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .tile:hover {
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .tile .num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tile .lbl {
+      font-size: 0.62rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tile .num.red { color: var(--red); }
+    .tile .num.green { color: var(--green); }
+    .tile .num.amber { color: var(--amber); }
+
+    /* Split */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 560px) {
+      .split { grid-template-columns: 1fr; }
+    }
+
+    .donut-row {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .mini-donut-wrap {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+    }
+
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      flex: 1;
+    }
+
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 0.25rem 0.35rem;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+
+    .leg-item:hover,
+    .leg-item.active {
+      background: rgba(255,255,255,0.04);
+    }
+
+    .leg-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .leg-item strong {
+      margin-left: auto;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .interest-vis {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .interest-big {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--amber);
+    }
+
+    .interest-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    .pie-bar {
+      display: flex;
+      height: 22px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .pie-bar .seg1 { width: 34%; background: var(--amber); }
+    .pie-bar .seg2 { width: 66%; background: var(--bar-track); }
+
+    .pie-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+      scrollbar-width: none;
+    }
+
+    .timeline::-webkit-scrollbar { display: none; }
+
+    .tl-card {
+      min-width: 100px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.65rem;
+      text-align: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .tl-card:hover {
+      border-color: rgba(255,255,255,0.14);
+    }
+
+    .tl-card .yr {
+      font-size: 0.62rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .tl-card .val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tl-card.active {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .tl-card.active .val { color: var(--red); }
+
+    /* Chart */
+    .chart-panel {
+      margin-bottom: 1.25rem;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .chart-header h3 {
+      margin-bottom: 0;
+    }
+
+    .chart-toggles {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .toggle-btn {
+      font-family: inherit;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .toggle-btn:hover {
+      color: var(--text);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .toggle-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .chart-box {
+      height: 240px;
+      position: relative;
+    }
+
+    .chart-tooltip-info {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--surface2);
+      border-radius: 10px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      min-height: 2.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .chart-tooltip-info strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .chart-tooltip-info .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+
+    /* Theme toggle */
+    .theme-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .theme-btn:hover {
+      border-color: rgba(127,127,127,0.3);
+      color: var(--text);
+    }
+
+    .theme-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+
+
+
+    /* Inflation + MSE */
+    .macro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .macro-grid { grid-template-columns: 1fr; }
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .metric {
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 0.7rem 0.75rem;
+      text-align: center;
+    }
+
+    .metric .m-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric .m-lbl {
+      font-size: 0.6rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.15rem;
+    }
+
+    .metric .m-val.red { color: var(--red); }
+    .metric .m-val.amber { color: var(--amber); }
+    .metric .m-val.green { color: var(--green); }
+
+    .essentials {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .ess-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ess-row:last-child { border-bottom: none; }
+
+    .ess-name { color: var(--muted); }
+    .ess-val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proj-row {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 0.65rem;
+    }
+
+    .proj-pill {
+      font-size: 0.62rem;
+      font-weight: 600;
+      padding: 0.28rem 0.5rem;
+      border-radius: 6px;
+      background: var(--surface2);
+      color: var(--muted);
+    }
+
+    .proj-pill strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .stock-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+    }
+
+    .stock-table th {
+      text-align: left;
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 0.35rem 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stock-table td {
+      padding: 0.45rem 0.4rem;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stock-table tr:last-child td { border-bottom: none; }
+
+    .stock-table .sym {
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .stock-table .px {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .stock-table .chg {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .stock-table .chg.up { color: var(--green); }
+    .stock-table .chg.dn { color: var(--red); }
+    .stock-table .chg.flat { color: var(--muted); }
+
+    .stock-note {
+      font-size: 0.62rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+      line-height: 1.35;
+    }
+
+    .inf-chart-box {
+      height: 140px;
+      margin-top: 0.5rem;
+      position: relative;
+    }
+
+
+    .ess-click {
+      cursor: pointer;
+      border-radius: 6px;
+      padding-left: 0.35rem;
+      padding-right: 0.35rem;
+      margin: 0 -0.35rem;
+      transition: background 0.15s;
+    }
+    .ess-click:hover, .ess-click.active {
+      background: rgba(127,127,127,0.08);
+    }
+    .ess-detail {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin: 0.55rem 0 0.35rem;
+      min-height: 2.4em;
+      line-height: 1.35;
+      padding: 0.45rem 0.55rem;
+      background: var(--surface2);
+      border-radius: 8px;
+    }
+    .proj-bars {
+      margin-top: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .proj-bar-row {
+      display: grid;
+      grid-template-columns: 72px 1fr 42px;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.68rem;
+    }
+    .proj-label { color: var(--muted); }
+    .proj-track {
+      height: 7px;
+      background: var(--bar-track);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .proj-fill {
+      height: 100%;
+      background: var(--red);
+      border-radius: 999px;
+      transition: width 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+    .proj-fill.amber { background: var(--amber); }
+    .proj-fill.green { background: var(--green); }
+    .proj-num {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .stock-viz {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.35rem;
+      height: 88px;
+      margin-bottom: 0.75rem;
+      padding: 0 0.15rem;
+    }
+    .stock-bar-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .stock-bar-wrap:hover .stock-bar,
+    .stock-bar-wrap.active .stock-bar {
+      filter: brightness(1.15);
+      outline: 1px solid rgba(255,255,255,0.2);
+    }
+    .stock-bar {
+      width: 100%;
+      border-radius: 4px 4px 2px 2px;
+      background: var(--red);
+      transition: height 0.5s cubic-bezier(0.22,1,0.36,1), filter 0.15s;
+      min-height: 4px;
+    }
+    .stock-bar.bank { background: #3b82f6; }
+    .stock-bar.other { background: var(--amber); }
+    .stock-bar-label {
+      font-size: 0.55rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .stock-table tr {
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .stock-table tr:hover, .stock-table tr.active {
+      background: rgba(127,127,127,0.07);
+    }
+    .stock-detail {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+      min-height: 2.6em;
+      line-height: 1.35;
+      padding: 0.45rem 0.55rem;
+      background: var(--surface2);
+      border-radius: 8px;
+    }
+    .stock-detail strong { color: var(--text); }
+
+    /* Daily briefing callout */
+    .briefing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .briefing-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--red);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .briefing-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .briefing-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .briefing-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+    }
+
+    .briefing-text {
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .briefing-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.55rem;
+    }
+
+    .briefing-pill {
+      font-size: 0.6rem;
+      font-weight: 600;
+      padding: 0.2rem 0.45rem;
+      border-radius: 999px;
+      background: var(--surface2);
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .briefing-pill.live {
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--green);
+    }
+
+    /* News feed */
+    .news-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .news-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .news-header h3 {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .news-filters {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .news-filter {
+      font-family: inherit;
+      font-size: 0.62rem;
+      font-weight: 600;
+      padding: 0.28rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .news-filter:hover {
+      color: var(--text);
+      border-color: rgba(127,127,127,0.3);
+    }
+
+    .news-filter.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .news-item {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .news-item:hover {
+      border-color: rgba(127,127,127,0.25);
+      background: var(--surface2);
+    }
+
+    .news-item.hidden {
+      display: none;
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .news-source {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      background: var(--surface2);
+      color: var(--muted);
+    }
+
+    .news-source.local { color: var(--green); background: rgba(34, 197, 94, 0.1); }
+    .news-source.imf { color: #3b82f6; background: rgba(59, 130, 246, 0.1); }
+    .news-source.wb { color: var(--amber); background: rgba(245, 158, 11, 0.1); }
+    .news-source.intl { color: var(--red); background: rgba(239, 68, 68, 0.1); }
+
+    .news-date {
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    .news-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .news-summary {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+      line-height: 1.4;
+    }
+
+    .news-note {
+      font-size: 0.62rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.65rem;
+      color: var(--footer);
+      padding-top: 0.25rem;
+    }
+
+    /* ========== High-fidelity responsive refinements ========== */
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      overflow-x: hidden;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.75rem clamp(1rem, 3.5vw, 1.5rem) 3.5rem;
+    }
+
+    /* Fluid type scale */
+    .clock-digits {
+      font-size: clamp(2.2rem, 9.5vw, 3.9rem);
+    }
+    .clock-prefix {
+      font-size: clamp(1.2rem, 4.2vw, 1.9rem);
+    }
+    .clock-suffix {
+      font-size: clamp(0.9rem, 3vw, 1.35rem);
+    }
+
+    /* Header */
+    header {
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .header-actions {
+      margin-left: auto;
+    }
+
+    /* Touch targets */
+    .theme-btn,
+    .toggle-btn,
+    .news-filter,
+    .tl-card,
+    .leg-item,
+    .ess-click,
+    .stock-bar-wrap,
+    .stock-table tr {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+    }
+
+    .toggle-btn,
+    .news-filter {
+      min-height: 32px;
+      padding: 0.35rem 0.7rem;
+    }
+
+    /* Panels */
+    .panel {
+      border-radius: 18px;
+      padding: clamp(1rem, 2.5vw, 1.4rem);
+    }
+
+    /* Ring */
+    .ring {
+      width: min(140px, 42vw);
+      height: min(140px, 42vw);
+    }
+    .ring::after {
+      width: 72%;
+      height: 72%;
+    }
+    .ring-value strong {
+      font-size: clamp(1.35rem, 5vw, 1.75rem);
+    }
+
+    /* Tiles */
+    .tiles {
+      gap: 0.65rem;
+    }
+    .tile {
+      padding: 0.95rem 0.7rem;
+      border-radius: 14px;
+    }
+    .tile .num {
+      font-size: clamp(1.05rem, 3.5vw, 1.2rem);
+    }
+
+    /* Charts */
+    .chart-box {
+      height: clamp(200px, 42vw, 250px);
+    }
+    .inf-chart-box {
+      height: clamp(150px, 38vw, 180px) !important;
+    }
+
+    /* Stock viz */
+    .stock-viz {
+      height: clamp(72px, 18vw, 96px);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 0.15rem;
+    }
+    .stock-viz::-webkit-scrollbar { display: none; }
+
+    /* Timeline scroll */
+    .timeline {
+      margin-left: -0.15rem;
+      margin-right: -0.15rem;
+      padding-left: 0.15rem;
+      padding-right: 0.15rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tl-card {
+      min-width: 96px;
+      padding: 0.7rem 0.6rem;
+    }
+
+    /* News */
+    .news-item {
+      padding: 0.95rem 1rem;
+      border-radius: 14px;
+    }
+    .news-title {
+      font-size: clamp(0.8rem, 2.8vw, 0.88rem);
+    }
+
+    /* Tables */
+    .stock-table {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .stock-table thead, .stock-table tbody, .stock-table tr {
+      width: 100%;
+    }
+
+    /* Projection bars readable on narrow screens */
+    .proj-bar-row {
+      grid-template-columns: 64px 1fr 40px;
+      gap: 0.35rem;
+      font-size: 0.65rem;
+    }
+
+    /* Metric grid */
+    .metric-row {
+      gap: 0.5rem;
+    }
+    .metric .m-val {
+      font-size: clamp(1.05rem, 4vw, 1.25rem);
+    }
+
+    /* Split / donut */
+    .donut-row {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Briefing card */
+    .briefing-card {
+      flex-wrap: wrap;
+    }
+
+    /* Large phones / small tablets */
+    @media (max-width: 720px) {
+      .ring-section {
+        grid-template-columns: 1fr;
+      }
+      .split {
+        grid-template-columns: 1fr;
+      }
+      .macro-grid {
+        grid-template-columns: 1fr;
+      }
+      .chart-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.55rem;
+      }
+      .news-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero {
+        margin-bottom: 2rem;
+      }
+    }
+
+    /* Phones */
+    @media (max-width: 480px) {
+      .wrap {
+        padding-top: 1.25rem;
+        padding-bottom: 2.5rem;
+      }
+      header {
+        margin-bottom: 1.75rem;
+      }
+      .brand h1 {
+        font-size: 0.9rem;
+      }
+      .tiles {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .metric-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .clock-add {
+        font-size: 0.68rem;
+      }
+      .hero-unit {
+        font-size: 0.82rem;
+      }
+      .tile .lbl {
+        font-size: 0.58rem;
+      }
+      .news-filters {
+        width: 100%;
+      }
+      .news-filter {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+      .proj-bar-row {
+        grid-template-columns: 58px 1fr 36px;
+      }
+      .stock-bar-label {
+        font-size: 0.5rem;
+      }
+    }
+
+    /* Very small */
+    @media (max-width: 360px) {
+      .tiles {
+        grid-template-columns: 1fr 1fr;
+      }
+      .header-actions .badge {
+        display: none;
+      }
+    }
+
+    /* Tablet landscape / laptop comfort */
+    @media (min-width: 900px) {
+      .wrap {
+        padding-top: 2.1rem;
+      }
+      .ring-section {
+        grid-template-columns: 0.85fr 1.35fr;
+      }
+    }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .pulse-dot { animation: none; }
+    }
+
+    /* Print-friendly minimal */
+    @media print {
+      .theme-btn, .accent, .pulse-dot { display: none; }
+      body { background: #fff; color: #000; }
+      .panel, .tile, .news-item { break-inside: avoid; }
+    }
+
+
+    /* Intro animation */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .intro-overlay.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--brand-grad);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: -0.03em;
+      color: #fff;
+      box-shadow: 0 12px 40px rgba(239, 68, 68, 0.25);
+      animation: introPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .intro-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      opacity: 0;
+      animation: introFade 0.55s ease 0.2s both;
+    }
+
+    .intro-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: introFade 0.55s ease 0.35s both;
+    }
+
+    .intro-line {
+      width: 48px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--red), var(--green));
+      margin-top: 0.25rem;
+      transform: scaleX(0);
+      transform-origin: center;
+      animation: introLine 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+    }
+
+    @keyframes introPop {
+      from { opacity: 0; transform: scale(0.7); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes introFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes introLine {
+      from { transform: scaleX(0); opacity: 0; }
+      to   { transform: scaleX(1); opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-overlay { display: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="intro-overlay" id="intro">
+    <div class="intro-mark">MW</div>
+    <div class="intro-title">Malawi Debt</div>
+    <div class="intro-sub">Public debt · GDP · macro</div>
+    <div class="intro-line"></div>
+  </div>
+  <div class="accent"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">MW</div>
+        <div>
+          <h1>Malawi Debt</h1>
+          <p>Public debt vs GDP</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="badge">End-Dec 2025</div>
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle light/dark">
+          <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="display:none">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-label">Total public debt · live</div>
+      <div class="clock-face">
+        <div class="clock-main">
+          <span class="clock-prefix">K</span><span class="clock-digits" id="debtClock">24.329227</span><span class="clock-suffix">tn</span>
+        </div>
+        <div class="clock-add" id="addPop">+90,000</div>
+      </div>
+      <div class="hero-unit" id="debtUsd">≈ US$14.032 billion</div>
+      <div class="hero-meta">
+        <span class="pulse-dot"></span>
+        Rising by K90,000 every second
+      </div>
+    </section>
+
+    <section class="ring-section">
+      <div class="panel">
+        <div class="ring-wrap">
+          <div class="ring">
+            <div class="ring-value">
+              <strong>93.2%</strong>
+              <span>of GDP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="bars">
+          <div class="bar-group">
+            <label><span>Debt</span><strong>93.2%</strong></label>
+            <div class="track"><div class="fill r" id="barDebt"></div></div>
+          </div>
+          <div class="bar-group">
+            <label><span>SADC limit</span><strong>60%</strong></label>
+            <div class="track"><div class="fill a" id="barSadc"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tiles">
+      <div class="tile">
+        <div class="num red">K16.0tn</div>
+        <div class="lbl">Domestic</div>
+      </div>
+      <div class="tile">
+        <div class="num green">$4.8bn</div>
+        <div class="lbl">External</div>
+      </div>
+      <div class="tile">
+        <div class="num amber">K2.79tn</div>
+        <div class="lbl">Interest / yr</div>
+      </div>
+      <div class="tile">
+        <div class="num">K1.07m</div>
+        <div class="lbl">Per person</div>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="panel">
+        <h3>Composition</h3>
+        <div class="donut-row">
+          <div class="mini-donut-wrap">
+            <canvas id="donut"></canvas>
+          </div>
+          <div class="legend">
+            <div class="leg-item active" data-seg="0">
+              <span class="leg-dot" style="background:var(--red)"></span>
+              Domestic
+              <strong>66%</strong>
+            </div>
+            <div class="leg-item" data-seg="1">
+              <span class="leg-dot" style="background:var(--green)"></span>
+              External
+              <strong>34%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Interest burden</h3>
+        <div class="interest-vis">
+          <div>
+            <div class="interest-big">34%</div>
+            <div class="interest-sub">of revenue goes to interest</div>
+          </div>
+          <div>
+            <div class="pie-bar">
+              <div class="seg1"></div>
+              <div class="seg2"></div>
+            </div>
+            <div class="pie-labels">
+              <span>Interest</span>
+              <span>Everything else</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline" id="timeline">
+      <div class="tl-card" data-year="2020" data-val="54">
+        <div class="yr">2020</div>
+        <div class="val">54%</div>
+      </div>
+      <div class="tl-card" data-year="2021" data-val="67">
+        <div class="yr">2021</div>
+        <div class="val">67%</div>
+      </div>
+      <div class="tl-card" data-year="2022" data-val="76">
+        <div class="yr">2022</div>
+        <div class="val">76%</div>
+      </div>
+      <div class="tl-card" data-year="2023" data-val="87">
+        <div class="yr">2023</div>
+        <div class="val">87%</div>
+      </div>
+      <div class="tl-card" data-year="2024" data-val="88">
+        <div class="yr">2024</div>
+        <div class="val">88%</div>
+      </div>
+      <div class="tl-card active" data-year="2025" data-val="93">
+        <div class="yr">2025</div>
+        <div class="val">93%</div>
+      </div>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="chart-header">
+        <h3>Debt-to-GDP · 2010–2025</h3>
+        <div class="chart-toggles">
+          <button class="toggle-btn active" data-mode="ratio">Ratio %</button>
+          <button class="toggle-btn" data-mode="index">Index</button>
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="c"></canvas>
+      </div>
+      <div class="chart-tooltip-info" id="chartInfo">
+        <span class="dot"></span>
+        <span>Hover the chart or select a year above</span>
+      </div>
+    </section>
+
+
+
+
+    <section class="macro-grid">
+      <div class="panel">
+        <div class="chart-header">
+          <h3>Inflation</h3>
+          <div class="chart-toggles" id="infToggles">
+            <button class="toggle-btn active" data-series="headline">Headline</button>
+            <button class="toggle-btn" data-series="food">Food</button>
+            <button class="toggle-btn" data-series="nonfood">Non-food</button>
+          </div>
+        </div>
+        <div class="metric-row">
+          <div class="metric" data-tip="headline">
+            <div class="m-val red" id="mHeadline">18.6%</div>
+            <div class="m-lbl">Headline YoY</div>
+          </div>
+          <div class="metric" data-tip="food">
+            <div class="m-val amber" id="mFood">12.8%</div>
+            <div class="m-lbl">Food</div>
+          </div>
+          <div class="metric" data-tip="nonfood">
+            <div class="m-val red" id="mNonfood">28.7%</div>
+            <div class="m-lbl">Non-food</div>
+          </div>
+          <div class="metric">
+            <div class="m-val" id="mMom">+1.5%</div>
+            <div class="m-lbl">Month-on-month</div>
+          </div>
+        </div>
+        <div class="inf-chart-box" style="height:170px">
+          <canvas id="infChart"></canvas>
+        </div>
+        <div class="essentials" id="essList">
+          <div class="ess-row ess-click" data-item="fuel">
+            <span class="ess-name">Transport / fuel</span>
+            <span class="ess-val">~35%+ YoY</span>
+          </div>
+          <div class="ess-row ess-click" data-item="housing">
+            <span class="ess-name">Housing &amp; utilities</span>
+            <span class="ess-val">~33% YoY</span>
+          </div>
+          <div class="ess-row ess-click" data-item="food">
+            <span class="ess-name">Food (maize, rice, sugar)</span>
+            <span class="ess-val">12.8% · rising</span>
+          </div>
+          <div class="ess-row ess-click" data-item="policy">
+            <span class="ess-name">RBM policy rate</span>
+            <span class="ess-val">24%</span>
+          </div>
+        </div>
+        <div class="ess-detail" id="essDetail">Tap an essential above for context</div>
+        <div class="proj-bars" id="projBars">
+          <div class="proj-bar-row">
+            <span class="proj-label">Now</span>
+            <div class="proj-track"><div class="proj-fill" style="width:62%"></div></div>
+            <span class="proj-num">18.6%</span>
+          </div>
+          <div class="proj-bar-row">
+            <span class="proj-label">RBM 2026</span>
+            <div class="proj-track"><div class="proj-fill amber" style="width:73%"></div></div>
+            <span class="proj-num">22%</span>
+          </div>
+          <div class="proj-bar-row">
+            <span class="proj-label">RBM 2027</span>
+            <div class="proj-track"><div class="proj-fill amber" style="width:67%"></div></div>
+            <span class="proj-num">20%</span>
+          </div>
+          <div class="proj-bar-row">
+            <span class="proj-label">Gov Mar'27</span>
+            <div class="proj-track"><div class="proj-fill green" style="width:50%"></div></div>
+            <span class="proj-num">15%</span>
+          </div>
+        </div>
+        <p class="stock-note">NSO CPI Oct 2026 · Auto-refreshed monthly (NSO/RBM) · Click series or essentials</p>
+      </div>
+
+      <div class="panel">
+        <div class="chart-header">
+          <h3>MSE stocks</h3>
+          <div class="chart-toggles" id="stockToggles">
+            <button class="toggle-btn active" data-filter="all">All</button>
+            <button class="toggle-btn" data-filter="bank">Banks</button>
+            <button class="toggle-btn" data-filter="other">Other</button>
+          </div>
+        </div>
+        <div class="stock-viz" id="stockViz"></div>
+        <table class="stock-table" id="stockTable">
+          <thead>
+            <tr>
+              <th>Stock</th>
+              <th style="text-align:right">Price</th>
+              <th style="text-align:right">52w</th>
+            </tr>
+          </thead>
+          <tbody id="stockBody"></tbody>
+        </table>
+        <div class="stock-detail" id="stockDetail">Select a stock for detail</div>
+        <p class="stock-note">Indicative early Dec 2026 · Auto-refreshed monthly · Banks dominate market cap · Not investment advice</p>
+      </div>
+    </section>
+
+    <div class="briefing-card">
+      <div class="briefing-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div class="briefing-body">
+        <div class="briefing-title">Daily economics briefing</div>
+        <div class="briefing-text">
+          This dashboard is maintained automatically: a daily economics briefing at <strong>08:00 EAT</strong>, a full site refresh every Monday, and a monthly inflation &amp; MSE data pass after NSO releases.
+        </div>
+        <div class="briefing-meta">
+          <span class="briefing-pill live">Auto-updating</span>
+          <span class="briefing-pill">Daily briefing</span>
+          <span class="briefing-pill">Weekly site refresh</span>
+          <span class="briefing-pill">Monthly CPI / MSE</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="news-section panel">
+      <div class="news-header">
+        <h3>Economics news</h3>
+        <div class="news-filters">
+          <button class="news-filter active" data-filter="all">All</button>
+          <button class="news-filter" data-filter="local">Malawi</button>
+          <button class="news-filter" data-filter="imf">IMF</button>
+          <button class="news-filter" data-filter="wb">World Bank</button>
+          <button class="news-filter" data-filter="intl">Intl</button>
+        </div>
+      </div>
+      <div class="news-list" id="newsList">
+        <a class="news-item" data-tags="local intl" href="https://mwnation.com/treasury-restructures-k10-98-trillion-domestic-debt/" target="_blank" rel="noopener">
+          <div class="news-meta">
+            <span class="news-source local">Nation</span>
+            <span class="news-date">4 Dec 2026</span>
+          </div>
+          <div class="news-title">Treasury restructures K10.98 trillion domestic debt</div>
+          <div class="news-summary">Reprofiling aims to cut debt service by over K3.4 trillion through 2030; average interest on covered notes falls from 31.2% to 16%.</div>
+        </a>
+        <a class="news-item" data-tags="intl local" href="https://www.reuters.com/world/africa/malawi-extend-repayment-periods-about-64-billion-domestic-debt-2026-12-04/" target="_blank" rel="noopener">
+          <div class="news-meta">
+            <span class="news-source intl">Reuters</span>
+            <span class="news-date">4 Dec 2026</span>
+          </div>
+          <div class="news-title">Malawi to extend repayment periods on about $6.4bn of domestic debt</div>
+          <div class="news-summary">Covers nearly 80% of domestic stock; quarterly service savings of more than K200bn expected from Q4 2026.</div>
+        </a>
+        <a class="news-item" data-tags="local" href="https://www.nyasatimes.com/mwanamvekha-k200bn-debt-relief-is-the-first-step-to-fixing-malawis-finances/" target="_blank" rel="noopener">
+          <div class="news-meta">
+            <span class="news-source local">Nyasa Times</span>
+            <span class="news-date">3 Dec 2026</span>
+          </div>
+          <div class="news-title">Mwanamvekha: K200bn debt relief is the first step to fixing finances</div>
+          <div class="news-summary">Finance Minister says public debt is “highly elevated and unsustainable”; reprofiling part of National Economic Recovery Plan.</div>
+        </a>
+        <a class="news-item" data-tags="local" href="https://mwnation.com/fiscal-deficit-narrows-by-60-8-in-h1-rbm-data/" target="_blank" rel="noopener">
+          <div class="news-meta">
+            <span class="news-source local">Nation</span>
+            <span class="news-date">2 Dec 2026</span>
+          </div>
+          <div class="news-title">Fiscal deficit narrows by 60.8% in H1 — RBM data</div>
+          <div class="news-summary">Cumulative deficit down to K531bn in first half of 2026/27; interest payments still up 32% year on year.</div>
+        </a>
+        <a class="news-item" data-tags="local" href="https://times.mw/domestic-debt-restructuring-talks-advance-treasury-says/" target="_blank" rel="noopener">
+          <div class="news-meta">
+            <span class="news-source local">Times Group</span>
+            <span class="news-date">1 Dec 2026</span>
+          </div>
+          <div class="news-title">Domestic debt restructuring talks advance, Treasury says</div>
+          <div class="news-summary">Agreement reached with RBM and commercial banks on modalities; formal announcement expected soon.</div>
+        </a>
+        <a class="news-item" data-tags="local" href="https://mwnation.com/budget-committee-explains-government-borrowing/" target="_blank" rel="noopener">
+          <div class="news-meta">
+            <span class="news-source local">Nation</span>
+            <span class="news-date">27 Nov 2026</span>
+          </div>
+          <div class="news-title">Budget Committee explains government borrowing</div>
+          <div class="news-summary">Of K2tn gross borrowing, about K1.4tn rolled maturing T-bills; net borrowing nearer K600bn.</div>
+        </a>
+        <a class="news-item" data-tags="wb local" href="https://www.nyasatimes.com/world-bank-credits-malawi-with-fiscal-discipline-as-mwanamvekha-hails-candid-report/" target="_blank" rel="noopener">
+          <div class="news-meta">
+            <span class="news-source wb">World Bank</span>
+            <span class="news-date">24 Sep 2026</span>
+          </div>
+          <div class="news-title">World Bank credits Malawi with fiscal discipline</div>
+          <div class="news-summary">Malawi Economic Monitor: deficit narrowed to 8.8% of GDP in 2025/26; first time in 5+ years spending stayed within approved envelope.</div>
+        </a>
+        <a class="news-item" data-tags="wb" href="https://mwnation.com/world-bank-outlines-hurdles-to-debt-talks/" target="_blank" rel="noopener">
+          <div class="news-meta">
+            <span class="news-source wb">World Bank</span>
+            <span class="news-date">13 Oct 2026</span>
+          </div>
+          <div class="news-title">World Bank outlines hurdles to external debt talks</div>
+          <div class="news-summary">Africa Economic Update: stalled restructuring linked to lack of sustained IMF programme after ECF ended May 2025.</div>
+        </a>
+        <a class="news-item" data-tags="imf" href="https://www.imf.org/en/News/Articles/2025/07/22/pr25261-malawi-imf-executive-board-concludes-2025-article-iv-consultation" target="_blank" rel="noopener">
+          <div class="news-meta">
+            <span class="news-source imf">IMF</span>
+            <span class="news-date">Jul 2025</span>
+          </div>
+          <div class="news-title">IMF concludes 2025 Article IV consultation with Malawi</div>
+          <div class="news-summary">Public debt assessed unsustainable; total public debt around 88% of GDP end-2024; interest bill near 7% of GDP.</div>
+        </a>
+        <a class="news-item" data-tags="local" href="https://times.mw/malawis-public-debt-situation/" target="_blank" rel="noopener">
+          <div class="news-meta">
+            <span class="news-source local">Times Group</span>
+            <span class="news-date">12 Nov 2026</span>
+          </div>
+          <div class="news-title">Malawi’s public debt situation — analysis</div>
+          <div class="news-summary">Debt at K24.3tn (93.2% of GDP); debt service ~25% of expenditure; domestic interest dominates the burden.</div>
+        </a>
+      </div>
+      <p class="news-note">Curated economics coverage · links open original sources · updated Dec 2026</p>
+    </section>
+
+    <footer>
+      Ministry of Finance · IMF · NSO · MSE · Auto-maintained
+    </footer>
+  </div>
+
+  <script>
+
+    // Intro animation
+    (function () {
+      const intro = document.getElementById('intro');
+      const targets = document.querySelectorAll(
+        'header, .hero, .ring-section, .tiles, .split, .timeline, .chart-panel, .macro-grid, .briefing-card, .news-section, footer'
+      );
+      targets.forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.transitionDelay = (0.04 * i) + 's';
+      });
+
+      const finish = () => {
+        if (intro) intro.classList.add('done');
+        requestAnimationFrame(() => {
+          targets.forEach(el => el.classList.add('in'));
+        });
+      };
+
+      // Prefer reduced motion: skip
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (intro) intro.classList.add('done');
+        targets.forEach(el => el.classList.add('in'));
+        return;
+      }
+
+      // Hold splash briefly, then reveal page
+      setTimeout(finish, 1100);
+    })();
+
+    // Animate bars
+    requestAnimationFrame(() => {
+      document.getElementById('barDebt').style.width = '93.2%';
+            document.getElementById('barSadc').style.width = '60%';
+    });
+
+    // Chart data
+    const years = [2010, 2012, 2014, 2016, 2018, 2020, 2021, 2022, 2023, 2024, 2025];
+    const ratios = [20.5, 28, 35, 37, 41, 54, 67, 76, 87, 88, 93.2];
+    const labels = years.map(String);
+    let currentMode = 'ratio';
+
+    const chart = new Chart(document.getElementById('c'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Debt-to-GDP',
+          data: ratios,
+          borderColor: '#ef4444',
+          backgroundColor: (c) => {
+            const g = c.chart.ctx.createLinearGradient(0, 0, 0, 240);
+            g.addColorStop(0, 'rgba(239,68,68,0.22)');
+            g.addColorStop(1, 'rgba(239,68,68,0)');
+            return g;
+          },
+          fill: true,
+          tension: 0.35,
+          pointRadius: 0,
+          pointHoverRadius: 6,
+          pointHoverBackgroundColor: '#ef4444',
+          pointHoverBorderColor: '#fff',
+          pointHoverBorderWidth: 2,
+          borderWidth: 2.2
+        }, {
+          label: 'SADC 60%',
+          data: years.map(() => 60),
+          borderColor: 'rgba(255,255,255,0.12)',
+          borderDash: [5, 4],
+          borderWidth: 1.2,
+          pointRadius: 0,
+          pointHoverRadius: 0,
+          fill: false
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            enabled: true,
+            backgroundColor: '#1a1a1f',
+            titleColor: '#71717a',
+            bodyColor: '#fafafa',
+            borderColor: 'rgba(255,255,255,0.06)',
+            borderWidth: 1,
+            padding: 10,
+            displayColors: false,
+            callbacks: {
+              title: (items) => items[0].label,
+              label: (c) => {
+                if (c.datasetIndex === 1) return 'SADC limit: 60%';
+                return currentMode === 'ratio'
+                  ? c.parsed.y + '% of GDP'
+                  : 'Index: ' + Math.round(c.parsed.y);
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            min: 0,
+            max: 100,
+            ticks: {
+              color: '#3f3f46',
+              font: { size: 10 },
+              callback: v => v + '%'
+            },
+            grid: { color: 'rgba(255,255,255,0.03)' },
+            border: { display: false }
+          },
+          x: {
+            ticks: { color: '#3f3f46', font: { size: 10 } },
+            grid: { display: false },
+            border: { display: false }
+          }
+        },
+        interaction: { intersect: false, mode: 'index' },
+        onHover: (e, els) => {
+          const info = document.getElementById('chartInfo');
+          if (els.length) {
+            const i = els[0].index;
+            const v = ratios[i];
+            const over = v > 60 ? ` <span style="color:var(--red)">(+${(v - 60).toFixed(1)} pts over SADC)</span>` : '';
+            info.innerHTML = `<span class="dot"></span><span><strong>${labels[i]}</strong> — <strong>${v}%</strong> of GDP${over}</span>`;
+          }
+        }
+      }
+    });
+
+    // Toggle ratio / index
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.mode;
+
+        if (currentMode === 'ratio') {
+          chart.data.datasets[0].data = ratios;
+          chart.data.datasets[1].data = years.map(() => 60);
+          chart.data.datasets[1].hidden = false;
+          chart.options.scales.y.max = 100;
+          chart.options.scales.y.ticks.callback = v => v + '%';
+        } else {
+          const base = ratios[5];
+          chart.data.datasets[0].data = ratios.map(r => (r / base) * 100);
+          chart.data.datasets[1].hidden = true;
+          chart.options.scales.y.max = 200;
+          chart.options.scales.y.ticks.callback = v => v;
+        }
+        chart.update();
+      });
+    });
+
+    // Timeline cards
+    document.querySelectorAll('.tl-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.tl-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        const yr = card.dataset.year;
+        const idx = labels.indexOf(yr);
+        if (idx === -1) return;
+        const v = ratios[idx];
+        const over = v > 60 ? ` <span style="color:var(--red)">(+${(v - 60).toFixed(1)} pts over SADC)</span>` : '';
+        document.getElementById('chartInfo').innerHTML =
+          `<span class="dot"></span><span><strong>${yr}</strong> — <strong>${v}%</strong> of GDP${over}</span>`;
+        chart.setActiveElements([{ datasetIndex: 0, index: idx }]);
+        chart.update();
+      });
+    });
+
+    // Donut
+    const donut = new Chart(document.getElementById('donut'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Domestic', 'External'],
+        datasets: [{
+          data: [66, 34],
+          backgroundColor: ['#ef4444', '#22c55e'],
+          borderWidth: 0,
+          hoverOffset: 5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        cutout: '64%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#1a1a1f',
+            bodyColor: '#fafafa',
+            borderColor: 'rgba(255,255,255,0.06)',
+            borderWidth: 1,
+            padding: 8,
+            displayColors: false,
+            callbacks: { label: c => c.label + ': ' + c.parsed + '%' }
+          }
+        },
+        onHover: (e, els) => {
+          document.querySelectorAll('.leg-item').forEach((el, i) => {
+            el.classList.toggle('active', els.length && els[0].index === i);
+          });
+        }
+      }
+    });
+
+    document.querySelectorAll('.leg-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const seg = +item.dataset.seg;
+        document.querySelectorAll('.leg-item').forEach(el => el.classList.remove('active'));
+        item.classList.add('active');
+        donut.setActiveElements([{ datasetIndex: 0, index: seg }]);
+        donut.update();
+      });
+    });
+
+
+    // Theme toggle
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const iconSun = document.getElementById('iconSun');
+    const iconMoon = document.getElementById('iconMoon');
+
+    function getTheme() {
+      return root.getAttribute('data-theme') || 'dark';
+    }
+
+    function setTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('malawi-debt-theme', theme);
+      iconSun.style.display = theme === 'dark' ? 'block' : 'none';
+      iconMoon.style.display = theme === 'light' ? 'block' : 'none';
+      updateChartTheme(theme);
+    }
+
+    function updateChartTheme(theme) {
+      const isDark = theme === 'dark';
+      const tick = isDark ? '#3f3f46' : '#a1a1aa';
+      const grid = isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.05)';
+      const tipBg = isDark ? '#1a1a1f' : '#ffffff';
+      const tipBody = isDark ? '#fafafa' : '#18181b';
+      const tipTitle = '#71717a';
+      const tipBorder = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)';
+      const line = isDark ? '#ef4444' : '#dc2626';
+      const sadc = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.15)';
+      const fillTop = isDark ? 'rgba(239,68,68,0.22)' : 'rgba(220,38,38,0.12)';
+
+      chart.data.datasets[0].borderColor = line;
+      chart.data.datasets[0].pointHoverBackgroundColor = line;
+      chart.data.datasets[0].backgroundColor = (c) => {
+        const g = c.chart.ctx.createLinearGradient(0, 0, 0, 240);
+        g.addColorStop(0, fillTop);
+        g.addColorStop(1, 'rgba(239,68,68,0)');
+        return g;
+      };
+      chart.data.datasets[1].borderColor = sadc;
+      chart.options.scales.y.ticks.color = tick;
+      chart.options.scales.x.ticks.color = tick;
+      chart.options.scales.y.grid.color = grid;
+      chart.options.plugins.tooltip.backgroundColor = tipBg;
+      chart.options.plugins.tooltip.bodyColor = tipBody;
+      chart.options.plugins.tooltip.titleColor = tipTitle;
+      chart.options.plugins.tooltip.borderColor = tipBorder;
+      chart.update('none');
+
+      donut.data.datasets[0].backgroundColor = isDark ? ['#ef4444', '#22c55e'] : ['#dc2626', '#16a34a'];
+      donut.options.plugins.tooltip.backgroundColor = tipBg;
+      donut.options.plugins.tooltip.bodyColor = tipBody;
+      donut.options.plugins.tooltip.borderColor = tipBorder;
+      donut.update('none');
+    }
+
+    // Init from localStorage or prefer dark
+    const saved = localStorage.getItem('malawi-debt-theme');
+    setTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
+
+    themeBtn.addEventListener('click', () => {
+      setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    });
+
+
+
+
+
+    // --- Inflation interactive ---
+    const infLabels = ['Oct\'25','Dec\'25','Feb\'26','Apr\'26','Jun\'26','Aug\'26','Oct\'26'];
+    const infSeries = {
+      headline: [29.1, 26.0, 24.1, 24.3, 21.1, 20.0, 18.6],
+      food:     [32.4, 22.0, 18.5, 17.0, 14.7, 13.4, 12.8],
+      nonfood:  [23.8, 30.5, 31.0, 33.0, 32.1, 31.8, 28.7]
+    };
+    const infColors = { headline: '#ef4444', food: '#f59e0b', nonfood: '#a78bfa' };
+    let infMode = 'headline';
+
+    const infChart = new Chart(document.getElementById('infChart'), {
+      type: 'line',
+      data: {
+        labels: infLabels,
+        datasets: [{
+          data: infSeries.headline,
+          borderColor: infColors.headline,
+          backgroundColor: (c) => {
+            const g = c.chart.ctx.createLinearGradient(0, 0, 0, 170);
+            g.addColorStop(0, 'rgba(239,68,68,0.22)');
+            g.addColorStop(1, 'rgba(239,68,68,0)');
+            return g;
+          },
+          fill: true,
+          tension: 0.35,
+          pointRadius: 3,
+          pointHoverRadius: 6,
+          pointBackgroundColor: infColors.headline,
+          borderWidth: 2.2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#1a1a1f', bodyColor: '#fafafa', titleColor: '#71717a',
+            borderColor: 'rgba(255,255,255,0.06)', borderWidth: 1, padding: 8, displayColors: false,
+            callbacks: { label: c => c.parsed.y + '% YoY' }
+          }
+        },
+        scales: {
+          y: {
+            min: 10, max: 36,
+            ticks: { color: '#3f3f46', font: { size: 9 }, callback: v => v + '%' },
+            grid: { color: 'rgba(255,255,255,0.03)' },
+            border: { display: false }
+          },
+          x: {
+            ticks: { color: '#3f3f46', font: { size: 9 } },
+            grid: { display: false },
+            border: { display: false }
+          }
+        },
+        onClick: (_, els) => {
+          if (!els.length) return;
+          const v = infSeries[infMode][els[0].index];
+          document.getElementById('essDetail').textContent =
+            infLabels[els[0].index] + ' — ' + infMode + ' inflation: ' + v + '% YoY';
+        }
+      }
+    });
+
+    document.querySelectorAll('#infToggles .toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#infToggles .toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        infMode = btn.dataset.series;
+        const col = infColors[infMode];
+        infChart.data.datasets[0].data = infSeries[infMode];
+        infChart.data.datasets[0].borderColor = col;
+        infChart.data.datasets[0].pointBackgroundColor = col;
+        infChart.data.datasets[0].backgroundColor = (c) => {
+          const g = c.chart.ctx.createLinearGradient(0, 0, 0, 170);
+          const rgb = infMode === 'food' ? '245,158,11' : infMode === 'nonfood' ? '167,139,250' : '239,68,68';
+          g.addColorStop(0, 'rgba(' + rgb + ',0.22)');
+          g.addColorStop(1, 'rgba(' + rgb + ',0)');
+          return g;
+        };
+        infChart.update();
+      });
+    });
+
+    const essCopy = {
+      fuel: 'Transport inflation remains elevated (~35%+). Fuel and imported inputs keep non-food sticky even as headline eases.',
+      housing: 'Housing, water and electricity ~33% YoY — energy tariffs and utility costs are a major household pressure.',
+      food: 'Food inflation 12.8% in Oct (up from 12.5%). Maize and rice prices rising into lean season; still well below 2025 peaks.',
+      policy: 'RBM policy rate held at 24% (Lombard 26%). Aims to anchor expectations while non-food stays high. Average 2026 inflation projected ~22%.'
+    };
+    document.querySelectorAll('.ess-click').forEach(row => {
+      row.addEventListener('click', () => {
+        document.querySelectorAll('.ess-click').forEach(r => r.classList.remove('active'));
+        row.classList.add('active');
+        document.getElementById('essDetail').textContent = essCopy[row.dataset.item] || '';
+      });
+    });
+
+    // --- MSE interactive ---
+    const stocks = [
+      { sym: 'NBM', price: 8800, sector: 'bank', ret52: -28, note: 'National Bank of Malawi — largest pure bank by brand; soft YTD on high rates.' },
+      { sym: 'STANDARD', price: 3465, sector: 'bank', ret52: -28, note: 'Standard Bank Malawi — top market-cap name; defensive franchise, weaker 52w.' },
+      { sym: 'FMBCH', price: 1624, sector: 'bank', ret52: -29, note: 'FMB Capital Holdings — major banking group; volatile, large free float.' },
+      { sym: 'ILLOVO', price: 3502, sector: 'other', ret52: 50, note: 'Illovo Sugar — strongest major 52w performer (~+50%); agri/hard-asset hedge.' },
+      { sym: 'FDHB', price: 441, sector: 'bank', ret52: -28, note: 'FDH Bank — large-cap bank; pressure from tight liquidity and rates.' },
+      { sym: 'NBS', price: 601, sector: 'bank', ret52: -40, note: 'NBS Bank — higher dividend yield profile; sharper 52w drawdown.' },
+      { sym: 'NICO', price: 1304, sector: 'other', ret52: -24, note: 'NICO Holdings — diversified financials/insurance.' },
+      { sym: 'AIRTEL', price: 101, sector: 'other', ret52: -25, note: 'Airtel Malawi — telecom; steady volume, rate-sensitive multiples.' },
+      { sym: 'PCL', price: 291, sector: 'other', ret52: 25, note: 'Press Corporation — conglomerate; positive 52w among non-sugar names.' }
+    ];
+
+    const maxAbs = Math.max(...stocks.map(s => Math.abs(s.ret52)));
+    const viz = document.getElementById('stockViz');
+    const body = document.getElementById('stockBody');
+
+    function renderStocks(filter) {
+      viz.innerHTML = '';
+      body.innerHTML = '';
+      const list = filter === 'all' ? stocks : stocks.filter(s => s.sector === filter);
+      list.forEach((s, i) => {
+        const h = Math.max(8, (Math.abs(s.ret52) / maxAbs) * 72);
+        const wrap = document.createElement('div');
+        wrap.className = 'stock-bar-wrap';
+        wrap.dataset.sym = s.sym;
+        wrap.innerHTML = '<div class="stock-bar ' + s.sector + '" style="height:' + h + 'px;opacity:' + (s.ret52 >= 0 ? '1' : '0.55') + '"></div>' +
+          '<div class="stock-bar-label">' + s.sym + '</div>';
+        wrap.addEventListener('click', () => selectStock(s.sym));
+        viz.appendChild(wrap);
+
+        const tr = document.createElement('tr');
+        tr.dataset.sym = s.sym;
+        const chgClass = s.ret52 > 2 ? 'up' : s.ret52 < -2 ? 'dn' : 'flat';
+        const chgTxt = (s.ret52 > 0 ? '+' : '') + s.ret52 + '%';
+        tr.innerHTML = '<td class="sym">' + s.sym + '</td>' +
+          '<td class="px">' + s.price.toLocaleString() + '</td>' +
+          '<td class="chg ' + chgClass + '">' + chgTxt + '</td>';
+        tr.addEventListener('click', () => selectStock(s.sym));
+        body.appendChild(tr);
+      });
+    }
+
+    function selectStock(sym) {
+      const s = stocks.find(x => x.sym === sym);
+      if (!s) return;
+      document.querySelectorAll('.stock-bar-wrap').forEach(w => w.classList.toggle('active', w.dataset.sym === sym));
+      document.querySelectorAll('#stockBody tr').forEach(r => r.classList.toggle('active', r.dataset.sym === sym));
+      document.getElementById('stockDetail').innerHTML =
+        '<strong>' + s.sym + '</strong> · K' + s.price.toLocaleString() +
+        ' · 52w ' + (s.ret52 > 0 ? '+' : '') + s.ret52 + '% — ' + s.note;
+    }
+
+    document.querySelectorAll('#stockToggles .toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#stockToggles .toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderStocks(btn.dataset.filter);
+        document.getElementById('stockDetail').textContent = 'Select a stock for detail';
+      });
+    });
+
+    renderStocks('all');
+
+    // News filters
+    document.querySelectorAll('.news-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.news-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.news-item').forEach(item => {
+          const tags = (item.dataset.tags || '').split(/\s+/);
+          item.classList.toggle('hidden', f !== 'all' && !tags.includes(f));
+        });
+      });
+    });
+
+    // Live debt clock
+    const BASE_DEBT = 24330000000000;
+    const PER_SECOND = 90000;
+    const BASE_DATE = new Date('2025-12-31T21:00:00Z');
+    let lastSecond = -1;
+
+    function tickDebt() {
+      const elapsed = Math.max(0, (Date.now() - BASE_DATE.getTime()) / 1000);
+      const whole = Math.floor(elapsed);
+      const current = BASE_DEBT + elapsed * PER_SECOND;
+
+      const digits = document.getElementById('debtClock');
+      const usd = document.getElementById('debtUsd');
+      const addEl = document.getElementById('addPop');
+
+      if (digits) digits.textContent = (current / 1e12).toFixed(6);
+      if (usd) usd.textContent = '≈ US$' + (current / 1734 / 1e9).toFixed(3) + ' billion';
+
+      if (whole !== lastSecond) {
+        lastSecond = whole;
+        if (addEl) {
+          addEl.classList.add('visible');
+          setTimeout(() => addEl.classList.remove('visible'), 700);
+        }
+        if (digits) {
+          digits.classList.add('tick');
+          setTimeout(() => digits.classList.remove('tick'), 130);
+        }
+      }
+    }
+
+    tickDebt();
+    setInterval(tickDebt, 80);
+  </script>
+</body>
+</html>
