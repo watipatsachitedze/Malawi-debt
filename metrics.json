@@ -1,0 +1,41 @@
+{
+  "updated": "2026-12-09",
+  "as_of": "End-Dec 2025 debt stock · CPI Oct 2026",
+  "source_note": "Treasury / RBM / NSO / budget documents. Updated monthly.",
+  "overview": [
+    {"id": "total", "label": "Total debt", "value": "K24.3tn", "sub": "≈93.2% of GDP", "tone": "red"},
+    {"id": "dtd", "label": "Debt / GDP", "value": "93.2%", "sub": "Elevated", "tone": "amber"},
+    {"id": "dom", "label": "Domestic", "value": "K16.0tn", "sub": "~66% of total", "tone": "neutral"},
+    {"id": "ext", "label": "External", "value": "~$4.8bn", "sub": "~34% of total", "tone": "neutral"},
+    {"id": "interest", "label": "Interest 26/27", "value": "K2.79tn", "sub": "~K7.6bn / day", "tone": "amber"},
+    {"id": "cpi", "label": "Inflation", "value": "18.6%", "sub": "Headline YoY", "tone": "amber"},
+    {"id": "relief", "label": "Qtrly relief", "value": "K200bn+", "sub": "From reprofiling", "tone": "green"},
+    {"id": "rev", "label": "Interest / revenue", "value": "~42%", "sub": "Of domestic revenue", "tone": "red"}
+  ],
+  "debt_mix": {
+    "domestic_share_pct": 66,
+    "external_share_pct": 34,
+    "domestic_total": "K16.01tn",
+    "external_total": "~US$4.8bn",
+    "reprofiled": "K10.98tn",
+    "reprofiled_note": "Treasury Notes; target rate cut ~31% → ~16%",
+    "external_multilateral_pct": 80,
+    "external_bilateral_pct": 10,
+    "external_note": "World Bank IDA largest single creditor"
+  },
+  "interest": {
+    "projected": "K2.79tn",
+    "per_day": "~K7.6bn",
+    "of_revenue_pct": 42,
+    "domestic_interest": "K2.73tn",
+    "note": "Almost all interest is on domestic debt. Reprofiling aims to save >K200bn per quarter."
+  },
+  "inflation": {
+    "headline": 18.6,
+    "food": 12.8,
+    "non_food": 28.7,
+    "mom": 1.5,
+    "period": "NSO · Oct 2026",
+    "note": "Non-food (energy, transport, housing) is the main driver."
+  }
+}
