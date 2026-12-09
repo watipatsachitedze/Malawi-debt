@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-09",
   "as_of": "End-Dec 2025 debt stock · CPI Oct 2026",
-  "source_note": "Treasury / RBM / NSO / budget documents. Updated monthly.",
+  "source_note": "Treasury / RBM / NSO / budget documents. Updated monthly; fiscal flow & quarterly refreshed each financial quarter.",
   "overview": [
     {"id": "total", "label": "Total debt", "value": "K24.3tn", "sub": "≈93.2% of GDP", "tone": "red"},
     {"id": "dtd", "label": "Debt / GDP", "value": "93.2%", "sub": "Elevated", "tone": "amber"},
@@ -47,12 +47,47 @@
   },
   "daily_flow": {
     "updated": "2026-12-09",
-    "note": "Illustrative day rates from the 2026/27 interest bill (~K2.79tn) and interest ≈42% of domestic revenue. Not official daily cash accounts.",
+    "note": "Illustrative day rates from the 2026/27 interest bill (~K2.79tn) and interest ≈42% of domestic revenue. Not official daily cash accounts. Refreshed each financial quarter.",
     "interest_per_year_kwacha": 2790000000000,
     "interest_per_day_kwacha": 7643835616,
     "revenue_share_of_interest_pct": 42,
     "revenue_per_day_kwacha": 18200084800,
     "interest_next_30d_kwacha": 229315068493,
     "interest_next_365d_kwacha": 2790000000000
+  },
+  "quarterly": {
+    "updated": "2026-12-09",
+    "fy": "2026/27",
+    "quarter": "Q2",
+    "period": "Oct–Dec 2026 (FY 2026/27 Q2)",
+    "note": "Malawi financial year runs 1 July – 30 June. Figures are illustrative from annual rates / published stock; not official quarterly cash accounts.",
+    "interest_this_quarter_kwacha": 699041095890,
+    "revenue_this_quarter_kwacha": 1664757753425,
+    "interest_share_of_revenue_pct": 42,
+    "debt_stock_end_q": "K24.3tn",
+    "reprofiling_relief_q": "K200bn+",
+    "highlights": [
+      "Interest bill runs ~K7.6bn per day; quarter pro-rata ~K699bn",
+      "Domestic debt remains ~66% of stock after Treasury Note reprofiling",
+      "External stock ~US$4.8bn; multilateral (esp. IDA) dominant"
+    ]
+  },
+  "debt_comparison": {
+    "updated": "2026-12-09",
+    "as_of": "End-Dec 2025 stock",
+    "domestic": {
+      "label": "Domestic (internal)",
+      "amount": "K16.0tn",
+      "share_pct": 66,
+      "note": "Mostly Treasury bills & notes; interest-heavy"
+    },
+    "external": {
+      "label": "External",
+      "amount": "~US$4.8bn",
+      "share_pct": 34,
+      "note": "~80% multilateral · ~10% bilateral"
+    },
+    "total": "K24.3tn",
+    "reprofiled_domestic": "K10.98tn"
   }
 }
