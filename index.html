@@ -1,492 +1,133 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)" />
-  <meta name="color-scheme" content="dark light" />
-  <title>Malawi Debt</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root, [data-theme="light"] {
-      --bg: #f4f4f5; --surface: #ffffff; --surface2: #f0f0f2; --border: rgba(0,0,0,0.07);
-      --text: #18181b; --muted: #71717a; --red: #dc2626; --green: #16a34a; --amber: #d97706;
-      --ring-track: #e4e4e7; --bar-track: #e4e4e7; --footer: #a1a1aa;
-      --digit-tick: #b91c1c; --brand-grad: linear-gradient(145deg, #ef4444, #991b1b);
-      --accent-line: linear-gradient(90deg, transparent, #dc2626 30%, #16a34a 70%, transparent);
-      --chart-grid: rgba(0,0,0,0.06); --chart-tick: #a1a1aa;
-    }
-    [data-theme="dark"] {
-      --bg: #09090b; --surface: #131316; --surface2: #1a1a1f; --border: rgba(255,255,255,0.06);
-      --text: #fafafa; --muted: #71717a; --red: #ef4444; --green: #22c55e; --amber: #f59e0b;
-      --ring-track: #1a1a1f; --bar-track: #1a1a1f; --footer: #3f3f46;
-      --digit-tick: #fca5a5; --brand-grad: linear-gradient(145deg, #ef4444, #991b1b);
-      --accent-line: linear-gradient(90deg, transparent, #ef4444 30%, #22c55e 70%, transparent);
-      --chart-grid: rgba(255,255,255,0.04); --chart-tick: #52525b;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
-    .accent { height: 2px; background: var(--accent-line); }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.15rem 2.75rem; }
-
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.25rem; }
-    .brand { display: flex; align-items: center; gap: 0.6rem; }
-    .brand-icon {
-      width: 32px; height: 32px; border-radius: 8px; background: var(--brand-grad);
-      display: grid; place-items: center; font-weight: 800; font-size: 0.65rem; color: #fff;
-    }
-    .brand h1 { font-size: 0.95rem; font-weight: 700; letter-spacing: -0.03em; }
-    .brand p { font-size: 0.65rem; color: var(--muted); margin-top: 1px; }
-    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
-    .badge {
-      font-size: 0.62rem; color: var(--muted); background: var(--surface);
-      border: 1px solid var(--border); padding: 0.28rem 0.55rem; border-radius: 999px; font-weight: 500;
-    }
-    .theme-btn {
-      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); cursor: pointer; display: grid; place-items: center;
-    }
-    .theme-btn:hover { color: var(--text); }
-    .theme-btn svg { width: 16px; height: 16px; }
-
-    .hero { text-align: center; margin-bottom: 2rem; }
-    .hero-label {
-      font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.14em;
-      color: var(--muted); font-weight: 600; margin-bottom: 0.9rem;
-    }
-    .clock-face { display: inline-flex; flex-direction: column; align-items: center; }
-    .clock-main { display: flex; align-items: baseline; font-variant-numeric: tabular-nums; line-height: 1; }
-    .clock-prefix { font-size: clamp(1.3rem, 3.8vw, 1.8rem); font-weight: 600; color: var(--muted); margin-right: 0.06em; }
-    .clock-digits {
-      font-size: clamp(2.4rem, 7.5vw, 3.7rem); font-weight: 800; letter-spacing: -0.04em;
-      color: var(--text); transition: color 0.15s ease;
-    }
-    .clock-digits.tick { color: var(--digit-tick); }
-    .clock-suffix { font-size: clamp(0.9rem, 2.6vw, 1.25rem); font-weight: 600; color: var(--muted); margin-left: 0.1em; }
-    .clock-add {
-      font-size: 0.7rem; font-weight: 700; color: var(--red); letter-spacing: 0.03em;
-      height: 1.15em; margin-top: 0.4rem; opacity: 0; transition: opacity 0.2s ease;
-    }
-    .clock-add.visible { opacity: 1; }
-    .hero-unit { font-size: 0.86rem; font-weight: 500; color: var(--muted); margin-top: 0.55rem; }
-    .hero-asof { font-size: 0.68rem; color: var(--muted); margin-top: 0.35rem; opacity: 0.9; }
-    .hero-meta {
-      display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.7rem;
-      font-size: 0.64rem; color: var(--muted);
-    }
-    .pulse-dot {
-      width: 5px; height: 5px; border-radius: 50%; background: var(--red);
-      animation: livePulse 2s ease-out infinite;
-    }
-    @keyframes livePulse {
-      0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.5); }
-      70% { box-shadow: 0 0 0 7px rgba(239,68,68,0); }
-      100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
-    }
-
-    .tiles {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem; margin-bottom: 1.1rem;
-    }
-    @media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
-    .tile {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 0.95rem 0.75rem; text-align: center;
-    }
-    .tile .num {
-      font-size: 1.12rem; font-weight: 800; letter-spacing: -0.03em;
-      margin-bottom: 0.12rem; font-variant-numeric: tabular-nums;
-    }
-    .tile .lbl { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .tile .num.red { color: var(--red); }
-    .tile .num.green { color: var(--green); }
-    .tile .num.amber { color: var(--amber); }
-
-    .panel {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 1.25rem; margin-bottom: 1rem;
-    }
-    .panel h3 {
-      font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.09em;
-      color: var(--muted); font-weight: 600; margin-bottom: 0.9rem;
-    }
-
-    .bars { display: flex; flex-direction: column; gap: 1.05rem; }
-    .bar-group label {
-      display: flex; justify-content: space-between; font-size: 0.74rem;
-      margin-bottom: 0.32rem; color: var(--muted);
-    }
-    .bar-group label strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-    .track { height: 8px; background: var(--bar-track); border-radius: 999px; overflow: hidden; }
-    .fill { height: 100%; border-radius: 999px; }
-    .fill.r { background: var(--red); width: 93.2%; }
-    .fill.g { background: var(--green); width: 80%; }
-
-    .chart-box { height: 220px; position: relative; }
-    .chart-note { font-size: 0.62rem; color: var(--muted); margin-top: 0.55rem; }
-
-    .briefing-card {
-      display: flex; gap: 0.95rem; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 1.2rem 1.25rem; margin-bottom: 1.15rem;
-    }
-    .briefing-icon {
-      width: 38px; height: 38px; border-radius: 10px; background: rgba(239,68,68,0.12);
-      color: var(--red); display: grid; place-items: center; flex-shrink: 0;
-    }
-    .briefing-icon svg { width: 18px; height: 18px; }
-    .briefing-body { flex: 1; min-width: 0; }
-    .briefing-title { font-size: 0.78rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.4rem; }
-    .briefing-text { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
-    .briefing-text strong { color: var(--text); }
-    .briefing-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.7rem; }
-    .briefing-pill {
-      font-size: 0.58rem; font-weight: 600; padding: 0.2rem 0.45rem; border-radius: 999px;
-      background: var(--surface2); color: var(--muted);
-    }
-    .briefing-pill.live { background: rgba(34,197,94,0.12); color: var(--green); }
-    .briefing-section { margin-top: 0.75rem; }
-    .briefing-section h4 {
-      font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--muted); margin-bottom: 0.3rem; font-weight: 600;
-    }
-    .briefing-section ul { padding-left: 1.05rem; margin: 0; }
-    .briefing-section li { font-size: 0.76rem; color: var(--muted); margin-bottom: 0.22rem; line-height: 1.4; }
-    .briefing-loading { font-size: 0.8rem; color: var(--muted); }
-
-    .news-section { margin-bottom: 1.25rem; }
-    .news-list { display: flex; flex-direction: column; gap: 0.55rem; }
-    .news-item {
-      display: block; padding: 0.8rem 0.85rem; border-radius: 12px;
-      border: 1px solid var(--border); text-decoration: none; color: inherit;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .news-item:hover { border-color: rgba(127,127,127,0.25); background: var(--surface2); }
-    .news-meta { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem; }
-    .news-source {
-      font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-      padding: 0.14rem 0.38rem; border-radius: 4px; background: var(--surface2); color: var(--muted);
-    }
-    .news-source.local { color: var(--green); background: rgba(34,197,94,0.1); }
-    .news-source.intl { color: var(--red); background: rgba(239,68,68,0.1); }
-    .news-title { font-size: 0.82rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
-
-    footer {
-      text-align: center; font-size: 0.64rem; color: var(--footer); line-height: 1.55; padding-top: 0.35rem;
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Malawi Debt</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme=light]{--bg:#f4f4f5;--surface:#fff;--surface2:#f0f0f2;--border:rgba(0,0,0,.07);--text:#18181b;--muted:#71717a;--red:#dc2626;--green:#16a34a;--amber:#d97706;--bar-track:#e4e4e7;--footer:#a1a1aa;--digit-tick:#b91c1c;--brand-grad:linear-gradient(145deg,#ef4444,#991b1b);--accent-line:linear-gradient(90deg,transparent,#dc2626 30%,#16a34a 70%,transparent)}
+[data-theme=dark]{--bg:#09090b;--surface:#131316;--surface2:#1a1a1f;--border:rgba(255,255,255,.06);--text:#fafafa;--muted:#71717a;--red:#ef4444;--green:#22c55e;--amber:#f59e0b;--bar-track:#1a1a1f;--footer:#3f3f46;--digit-tick:#fca5a5;--brand-grad:linear-gradient(145deg,#ef4444,#991b1b);--accent-line:linear-gradient(90deg,transparent,#ef4444 30%,#22c55e 70%,transparent)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.45;-webkit-font-smoothing:antialiased}
+.accent{height:2px;background:var(--accent-line)}.wrap{max-width:860px;margin:0 auto;padding:1.5rem 1.15rem 2.75rem}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.25rem}.brand{display:flex;align-items:center;gap:.6rem}.brand-icon{width:32px;height:32px;border-radius:8px;background:var(--brand-grad);display:grid;place-items:center;font-weight:800;font-size:.65rem;color:#fff}.brand h1{font-size:.95rem;font-weight:700;letter-spacing:-.03em}.brand p{font-size:.65rem;color:var(--muted);margin-top:1px}.header-actions{display:flex;align-items:center;gap:.5rem}.badge{font-size:.62rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:.28rem .55rem;border-radius:999px;font-weight:500}.theme-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;display:grid;place-items:center}.theme-btn:hover{color:var(--text)}.theme-btn svg{width:16px;height:16px}
+.hero{text-align:center;margin-bottom:2rem}.hero-label{font-size:.66rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:600;margin-bottom:.9rem}.clock-face{display:inline-flex;flex-direction:column;align-items:center}.clock-main{display:flex;align-items:baseline;font-variant-numeric:tabular-nums;line-height:1}.clock-prefix{font-size:clamp(1.3rem,3.8vw,1.8rem);font-weight:600;color:var(--muted);margin-right:.06em}.clock-digits{font-size:clamp(2.4rem,7.5vw,3.7rem);font-weight:800;letter-spacing:-.04em;color:var(--text);transition:color .15s}.clock-digits.tick{color:var(--digit-tick)}.clock-suffix{font-size:clamp(.9rem,2.6vw,1.25rem);font-weight:600;color:var(--muted);margin-left:.1em}.clock-add{font-size:.7rem;font-weight:700;color:var(--red);letter-spacing:.03em;height:1.15em;margin-top:.4rem;opacity:0;transition:opacity .2s}.clock-add.visible{opacity:1}.hero-unit{font-size:.86rem;font-weight:500;color:var(--muted);margin-top:.55rem}.hero-asof{font-size:.68rem;color:var(--muted);margin-top:.35rem;opacity:.9}.hero-meta{display:inline-flex;align-items:center;gap:.4rem;margin-top:.7rem;font-size:.64rem;color:var(--muted)}.pulse-dot{width:5px;height:5px;border-radius:50%;background:var(--red);animation:livePulse 2s ease-out infinite}@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-bottom:1.1rem}@media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}}.tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.95rem .75rem;text-align:center}.tile .num{font-size:1.12rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.12rem;font-variant-numeric:tabular-nums}.tile .lbl{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.tile .num.red{color:var(--red)}.tile .num.green{color:var(--green)}.tile .num.amber{color:var(--amber)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.25rem;margin-bottom:1rem}.panel h3{font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600;margin-bottom:.9rem}
+.bars{display:flex;flex-direction:column;gap:1.05rem}.bar-group label{display:flex;justify-content:space-between;font-size:.74rem;margin-bottom:.32rem;color:var(--muted)}.bar-group label strong{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}.track{height:8px;background:var(--bar-track);border-radius:999px;overflow:hidden}.fill{height:100%;border-radius:999px}.fill.r{background:var(--red);width:93.2%}.fill.g{background:var(--green);width:80%}.fill.a{background:#a1a1aa}
+.chart-box{height:220px;position:relative}.chart-note{font-size:.62rem;color:var(--muted);margin-top:.55rem}
+.breakdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem}@media(max-width:640px){.breakdown-grid{grid-template-columns:repeat(2,1fr)}}.bd-item{background:var(--surface2);border-radius:10px;padding:.7rem .5rem;text-align:center}.bd-val{font-size:1.05rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.bd-val.red{color:var(--red)}.bd-val.green{color:var(--green)}.bd-val.amber{color:var(--amber)}.bd-lbl{font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:.15rem}
+.split-panels{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1rem}@media(max-width:640px){.split-panels{grid-template-columns:1fr}}
+.briefing-card{display:flex;gap:.95rem;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.25rem;margin-bottom:1.15rem}.briefing-icon{width:38px;height:38px;border-radius:10px;background:rgba(239,68,68,.12);color:var(--red);display:grid;place-items:center;flex-shrink:0}.briefing-icon svg{width:18px;height:18px}.briefing-body{flex:1;min-width:0}.briefing-title{font-size:.78rem;font-weight:700;margin-bottom:.4rem}.briefing-text{font-size:.8rem;color:var(--muted);line-height:1.5}.briefing-text strong{color:var(--text)}.briefing-meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}.briefing-pill{font-size:.58rem;font-weight:600;padding:.2rem .45rem;border-radius:999px;background:var(--surface2);color:var(--muted)}.briefing-pill.live{background:rgba(34,197,94,.12);color:var(--green)}.briefing-section{margin-top:.75rem}.briefing-section h4{font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem;font-weight:600}.briefing-section ul{padding-left:1.05rem;margin:0}.briefing-section li{font-size:.76rem;color:var(--muted);margin-bottom:.22rem;line-height:1.4}.briefing-loading{font-size:.8rem;color:var(--muted)}
+.news-section{margin-bottom:1.25rem}.news-list{display:flex;flex-direction:column;gap:.55rem}.news-item{display:block;padding:.8rem .85rem;border-radius:12px;border:1px solid var(--border);text-decoration:none;color:inherit;transition:border-color .15s,background .15s}.news-item:hover{border-color:rgba(127,127,127,.25);background:var(--surface2)}.news-meta{display:flex;align-items:center;gap:.4rem;margin-bottom:.25rem}.news-source{font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.14rem .38rem;border-radius:4px;background:var(--surface2);color:var(--muted)}.news-source.local{color:var(--green);background:rgba(34,197,94,.1)}.news-source.intl{color:var(--red);background:rgba(239,68,68,.1)}.news-title{font-size:.82rem;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+footer{text-align:center;font-size:.64rem;color:var(--footer);line-height:1.55;padding-top:.35rem}
+</style>
 </head>
 <body>
-  <div class="accent"></div>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <div class="brand-icon">MW</div>
-        <div>
-          <h1>Malawi Debt</h1>
-          <p>Public debt tracker</p>
-        </div>
-      </div>
-      <div class="header-actions">
-        <span class="badge">Live</span>
-        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
-      </div>
-    </header>
+<div class="accent"></div>
+<div class="wrap">
+<header>
+<div class="brand"><div class="brand-icon">MW</div><div><h1>Malawi Debt</h1><p>Public debt tracker</p></div></div>
+<div class="header-actions"><span class="badge">Live</span>
+<button class="theme-btn" id="themeBtn" aria-label="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></button>
+</div></header>
 
-    <section class="hero">
-      <div class="hero-label">Estimated public debt</div>
-      <div class="clock-face">
-        <div class="clock-main">
-          <span class="clock-prefix">K</span><span class="clock-digits" id="debtClock">24.329000</span><span class="clock-suffix">tn</span>
-        </div>
-        <div class="clock-add" id="addPop">+90,000</div>
-      </div>
-      <div class="hero-unit">≈ 93.2% of GDP · Domestic-heavy</div>
-      <div class="hero-asof">As of early Dec 2026 · Treasury / RBM estimates</div>
-      <div class="hero-meta">
-        <span class="pulse-dot"></span>
-        <span>Live estimate · Continuously updated</span>
-      </div>
-    </section>
+<section class="hero">
+<div class="hero-label">Estimated public debt</div>
+<div class="clock-face">
+<div class="clock-main"><span class="clock-prefix">K</span><span class="clock-digits" id="debtClock">24.329000</span><span class="clock-suffix">tn</span></div>
+<div class="clock-add" id="addPop">+90,000</div>
+</div>
+<div class="hero-unit">≈ 93.2% of GDP · Domestic-heavy</div>
+<div class="hero-asof">As of end-Dec 2025 · Treasury / RBM · +≈K90,000/sec estimate</div>
+<div class="hero-meta"><span class="pulse-dot"></span><span>Live estimate · Continuously updated</span></div>
+</section>
 
-    <div class="tiles">
-      <div class="tile">
-        <div class="num red">K24.3tn</div>
-        <div class="lbl">Total debt</div>
-      </div>
-      <div class="tile">
-        <div class="num">93.2%</div>
-        <div class="lbl">Debt-to-GDP</div>
-      </div>
-      <div class="tile">
-        <div class="num green">K200bn+</div>
-        <div class="lbl">Qtrly relief</div>
-      </div>
-      <div class="tile">
-        <div class="num amber">18–19%</div>
-        <div class="lbl">Inflation</div>
-      </div>
-    </div>
+<div class="tiles">
+<div class="tile"><div class="num red">K24.3tn</div><div class="lbl">Total debt</div></div>
+<div class="tile"><div class="num">93.2%</div><div class="lbl">Debt-to-GDP</div></div>
+<div class="tile"><div class="num green">K200bn+</div><div class="lbl">Qtrly relief</div></div>
+<div class="tile"><div class="num amber">18.6%</div><div class="lbl">Inflation</div></div>
+</div>
 
-    <div class="panel">
-      <h3>Composition</h3>
-      <div class="bars">
-        <div class="bar-group">
-          <label><span>Debt / GDP</span><strong>93.2%</strong></label>
-          <div class="track"><div class="fill r"></div></div>
-        </div>
-        <div class="bar-group">
-          <label><span>Domestic share (approx.)</span><strong>~80%</strong></label>
-          <div class="track"><div class="fill g"></div></div>
-        </div>
-      </div>
-    </div>
+<div class="panel"><h3>Composition</h3>
+<div class="bars">
+<div class="bar-group"><label><span>Debt / GDP</span><strong>93.2%</strong></label><div class="track"><div class="fill r"></div></div></div>
+<div class="bar-group"><label><span>Domestic share</span><strong>~66%</strong></label><div class="track"><div class="fill g" style="width:66%"></div></div></div>
+</div></div>
 
-    <div class="panel">
-      <h3>Debt-to-GDP trend (2016–2025)</h3>
-      <div class="chart-box">
-        <canvas id="debtChart"></canvas>
-      </div>
-      <p class="chart-note">Indicative series compiled from RBM, Treasury and IMF staff reports. Not official continuous series.</p>
-    </div>
+<div class="panel"><h3>Interest burden (2026/27)</h3>
+<div class="breakdown-grid">
+<div class="bd-item"><div class="bd-val amber">K2.79tn</div><div class="bd-lbl">Projected interest</div></div>
+<div class="bd-item"><div class="bd-val">~K7.6bn</div><div class="bd-lbl">Interest per day</div></div>
+<div class="bd-item"><div class="bd-val red">~42%</div><div class="bd-lbl">Of domestic revenue</div></div>
+<div class="bd-item"><div class="bd-val">K2.73tn</div><div class="bd-lbl">Domestic interest</div></div>
+</div>
+<p class="chart-note" style="margin-top:.75rem">Almost all interest is on domestic debt. Reprofiling aims to cut the average rate on K10.98tn of notes from ~31% to ~16% and save >K200bn per quarter.</p>
+</div>
 
-    <div class="briefing-card" id="briefingCard">
-      <div class="briefing-icon" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      </div>
-      <div class="briefing-body">
-        <div class="briefing-title" id="briefingTitle">Daily economics briefing</div>
-        <div class="briefing-text" id="briefingContent">
-          <span class="briefing-loading">Loading latest briefing…</span>
-        </div>
-        <div class="briefing-meta" id="briefingMeta">
-          <span class="briefing-pill live">Auto-updating</span>
-        </div>
-      </div>
-    </div>
+<div class="split-panels">
+<div class="panel"><h3>Domestic debt · K16.01tn</h3>
+<div class="bars">
+<div class="bar-group"><label><span>Share of total debt</span><strong>~66%</strong></label><div class="track"><div class="fill r" style="width:66%"></div></div></div>
+<div class="bar-group"><label><span>Reprofiled (Treasury Notes)</span><strong>K10.98tn</strong></label><div class="track"><div class="fill g" style="width:69%"></div></div></div>
+</div>
+<p class="chart-note" style="margin-top:.7rem">Mainly Treasury Notes & Bills held by commercial banks, RBM and pension funds. High coupon rates drove the interest bill.</p>
+</div>
+<div class="panel"><h3>External debt · ~US$4.8bn</h3>
+<div class="bars">
+<div class="bar-group"><label><span>Multilateral (WB, AfDB, IMF…)</span><strong>~70–90%</strong></label><div class="track"><div class="fill g" style="width:80%"></div></div></div>
+<div class="bar-group"><label><span>Bilateral (China, India…)</span><strong>~8–10%</strong></label><div class="track"><div class="fill a" style="width:10%"></div></div></div>
+</div>
+<p class="chart-note" style="margin-top:.7rem">World Bank IDA is the largest single creditor. External service is small vs domestic interest.</p>
+</div>
+</div>
 
-    <section class="news-section panel">
-      <h3>Key recent coverage</h3>
-      <div class="news-list" id="newsList"></div>
-    </section>
+<div class="panel"><h3>Inflation (NSO · Oct 2026)</h3>
+<div class="breakdown-grid">
+<div class="bd-item"><div class="bd-val">18.6%</div><div class="bd-lbl">Headline YoY</div></div>
+<div class="bd-item"><div class="bd-val green">12.8%</div><div class="bd-lbl">Food</div></div>
+<div class="bd-item"><div class="bd-val amber">28.7%</div><div class="bd-lbl">Non-food</div></div>
+<div class="bd-item"><div class="bd-val">1.5%</div><div class="bd-lbl">Month-on-month</div></div>
+</div>
+<p class="chart-note" style="margin-top:.75rem">Non-food (energy, transport, housing) is the main driver. Food inflation remains elevated into the lean season.</p>
+</div>
 
-    <footer>
-      Sources: Ministry of Finance / Treasury statements, Reserve Bank of Malawi, NSO, IMF & World Bank reports, Nation, Nyasa Times, Reuters.<br>
-      Debt clock is an estimate. Daily briefing via briefing.json · Coverage via news.json (major headlines only).<br>
-      Not official government data · For information only
-    </footer>
-  </div>
+<div class="panel"><h3>Debt-to-GDP trend (2016–2025)</h3>
+<div class="chart-box"><canvas id="debtChart"></canvas></div>
+<p class="chart-note">Indicative series from RBM, Treasury and IMF staff reports.</p>
+</div>
 
-  <script>
-    const root = document.documentElement;
-    const saved = localStorage.getItem('mw-theme');
-    if (saved) root.setAttribute('data-theme', saved);
-    else if (window.matchMedia('(prefers-color-scheme: light)').matches) root.setAttribute('data-theme', 'light');
+<div class="briefing-card" id="briefingCard">
+<div class="briefing-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+<div class="briefing-body">
+<div class="briefing-title" id="briefingTitle">Daily economics briefing</div>
+<div class="briefing-text" id="briefingContent"><span class="briefing-loading">Loading latest briefing…</span></div>
+<div class="briefing-meta" id="briefingMeta"><span class="briefing-pill live">Auto-updating</span></div>
+</div></div>
 
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      localStorage.setItem('mw-theme', next);
-      if (window.debtChartInstance) updateChartColors();
-    });
+<section class="news-section panel"><h3>Key recent coverage</h3><div class="news-list" id="newsList"></div></section>
 
-    const base = 24.329;
-    const perSecond = 0.0000045;
-    let t0 = Date.now();
-    const clockEl = document.getElementById('debtClock');
-    const addEl = document.getElementById('addPop');
+<footer>Sources: Ministry of Finance / Treasury, RBM, NSO, IMF & World Bank, Nation, Nyasa Times, Reuters.<br>
+Debt clock starts from official end-Dec 2025 stock (K24.329tn) and adds ≈K90,000 per second. Daily briefing via briefing.json · Coverage via news.json.<br>
+Not official government data · For information only</footer>
+</div>
 
-    function tickDebt() {
-      const elapsed = (Date.now() - t0) / 1000;
-      const val = base + elapsed * perSecond;
-      clockEl.textContent = val.toFixed(6);
-      if (Math.random() < 0.07) {
-        clockEl.classList.add('tick');
-        addEl.classList.add('visible');
-        setTimeout(() => {
-          clockEl.classList.remove('tick');
-          addEl.classList.remove('visible');
-        }, 380);
-      }
-    }
-    tickDebt();
-    setInterval(tickDebt, 90);
-
-    const years = ['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
-    const ratios = [37, 41, 48, 54, 67, 76, 82, 87, 90, 93.2];
-
-    function getChartColors() {
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      return {
-        grid: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.06)',
-        tick: isDark ? '#52525b' : '#a1a1aa',
-        line: isDark ? '#ef4444' : '#dc2626',
-        fill: isDark ? 'rgba(239,68,68,0.12)' : 'rgba(220,38,38,0.08)'
-      };
-    }
-
-    let debtChartInstance = null;
-
-    function createChart() {
-      const ctx = document.getElementById('debtChart').getContext('2d');
-      const colors = getChartColors();
-      debtChartInstance = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: years,
-          datasets: [{
-            label: 'Debt-to-GDP %',
-            data: ratios,
-            borderColor: colors.line,
-            backgroundColor: colors.fill,
-            borderWidth: 2.5,
-            fill: true,
-            tension: 0.3,
-            pointRadius: 3,
-            pointHoverRadius: 5,
-            pointBackgroundColor: colors.line
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label: (ctx) => ` ${ctx.parsed.y}% of GDP`
-              }
-            }
-          },
-          scales: {
-            x: {
-              grid: { color: colors.grid },
-              ticks: { color: colors.tick, font: { size: 11 } }
-            },
-            y: {
-              min: 0,
-              max: 100,
-              grid: { color: colors.grid },
-              ticks: {
-                color: colors.tick,
-                font: { size: 11 },
-                callback: (v) => v + '%'
-              }
-            }
-          }
-        }
-      });
-      window.debtChartInstance = debtChartInstance;
-    }
-
-    function updateChartColors() {
-      if (!debtChartInstance) return;
-      const colors = getChartColors();
-      debtChartInstance.data.datasets[0].borderColor = colors.line;
-      debtChartInstance.data.datasets[0].backgroundColor = colors.fill;
-      debtChartInstance.data.datasets[0].pointBackgroundColor = colors.line;
-      debtChartInstance.options.scales.x.grid.color = colors.grid;
-      debtChartInstance.options.scales.y.grid.color = colors.grid;
-      debtChartInstance.options.scales.x.ticks.color = colors.tick;
-      debtChartInstance.options.scales.y.ticks.color = colors.tick;
-      debtChartInstance.update();
-    }
-
-    createChart();
-
-    async function loadBriefing() {
-      const titleEl = document.getElementById('briefingTitle');
-      const contentEl = document.getElementById('briefingContent');
-      const metaEl = document.getElementById('briefingMeta');
-
-      try {
-        const res = await fetch('briefing.json?t=' + Date.now());
-        if (!res.ok) throw new Error('No briefing file');
-        const data = await res.json();
-
-        titleEl.textContent = data.title || 'Daily Economics Briefing';
-
-        let html = '';
-        if (data.headline) {
-          html += `<p style="margin-bottom:0.55rem"><strong>${data.headline}</strong></p>`;
-        }
-
-        const sections = data.sections || {};
-        if (sections.debt_fiscal?.length) {
-          html += `<div class="briefing-section"><h4>Debt & fiscal</h4><ul>`;
-          sections.debt_fiscal.forEach(item => { html += `<li>${item}</li>`; });
-          html += `</ul></div>`;
-        }
-        if (sections.macro?.length) {
-          html += `<div class="briefing-section"><h4>Macro</h4><ul>`;
-          sections.macro.forEach(item => { html += `<li>${item}</li>`; });
-          html += `</ul></div>`;
-        }
-        if (sections.institutions?.length) {
-          html += `<div class="briefing-section"><h4>Institutions</h4><ul>`;
-          sections.institutions.forEach(item => { html += `<li>${item}</li>`; });
-          html += `</ul></div>`;
-        }
-
-        contentEl.innerHTML = html || '<p>Briefing loaded.</p>';
-
-        metaEl.innerHTML = `
-          <span class="briefing-pill live">Updated ${data.date || 'today'}</span>
-          <span class="briefing-pill">Daily briefing</span>
-        `;
-      } catch (err) {
-        contentEl.innerHTML = `
-          <p><strong>Domestic debt reprofiling of K10.98 trillion remains the central fiscal development.</strong></p>
-          <p style="margin-top:0.45rem">Public debt ≈ K24.3 tn (≈93% of GDP). Quarterly relief expected above K200 bn. Inflation still in the high teens.</p>
-        `;
-        metaEl.innerHTML = `<span class="briefing-pill">Fallback</span>`;
-      }
-    }
-
-    loadBriefing();
-
-    async function loadNews() {
-      const newsEl = document.getElementById('newsList');
-      if (!newsEl) return;
-      try {
-        const res = await fetch('news.json?t=' + Date.now());
-        if (!res.ok) throw new Error('No news file');
-        const data = await res.json();
-        const items = data.items || data.links || [];
-        if (!items.length) {
-          newsEl.innerHTML = '<p style="font-size:0.78rem;color:var(--muted)">No major headlines at the moment.</p>';
-          return;
-        }
-        newsEl.innerHTML = items.map(link => {
-          const src = (link.source || '').toLowerCase();
-          const srcClass = src.includes('reuters') || src.includes('bloomberg') ? 'intl' : 'local';
-          const date = link.date ? `<span style="font-size:0.58rem;color:var(--muted);margin-left:0.35rem">${link.date}</span>` : '';
-          return `
-            <a class="news-item" href="${link.url}" target="_blank" rel="noopener">
-              <div class="news-meta">
-                <span class="news-source ${srcClass}">${link.source || 'Source'}</span>${date}
-              </div>
-              <div class="news-title">${link.title}</div>
-            </a>`;
-        }).join('');
-      } catch (err) {
-        newsEl.innerHTML = '<p style="font-size:0.78rem;color:var(--muted)">Coverage list will appear when major headlines are available.</p>';
-      }
-    }
-
-    loadNews();
-  </script>
+<script>
+const root=document.documentElement;const saved=localStorage.getItem('mw-theme');
+if(saved)root.setAttribute('data-theme',saved);else if(window.matchMedia('(prefers-color-scheme: light)').matches)root.setAttribute('data-theme','light');
+document.getElementById('themeBtn').addEventListener('click',()=>{const next=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',next);localStorage.setItem('mw-theme',next);if(window.debtChartInstance)updateChartColors()});
+const base=24.329;const perSecond=0.00000009;let t0=Date.now();
+const clockEl=document.getElementById('debtClock');const addEl=document.getElementById('addPop');
+function tickDebt(){const elapsed=(Date.now()-t0)/1000;const val=base+elapsed*perSecond;clockEl.textContent=val.toFixed(6);if(Math.random()<0.15){clockEl.classList.add('tick');addEl.classList.add('visible');setTimeout(()=>{clockEl.classList.remove('tick');addEl.classList.remove('visible')},400)}}tickDebt();setInterval(tickDebt,90);
+const years=['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];const ratios=[37,41,48,54,67,76,82,87,90,93.2];
+function getChartColors(){const isDark=root.getAttribute('data-theme')==='dark';return{grid:isDark?'rgba(255,255,255,0.04)':'rgba(0,0,0,0.06)',tick:isDark?'#52525b':'#a1a1aa',line:isDark?'#ef4444':'#dc2626',fill:isDark?'rgba(239,68,68,0.12)':'rgba(220,38,38,0.08)'}}
+let debtChartInstance=null;
+function createChart(){const ctx=document.getElementById('debtChart').getContext('2d');const colors=getChartColors();debtChartInstance=new Chart(ctx,{type:'line',data:{labels:years,datasets:[{label:'Debt-to-GDP %',data:ratios,borderColor:colors.line,backgroundColor:colors.fill,borderWidth:2.5,fill:true,tension:0.3,pointRadius:3,pointHoverRadius:5,pointBackgroundColor:colors.line}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y}% of GDP`}}},scales:{x:{grid:{color:colors.grid},ticks:{color:colors.tick,font:{size:11}}},y:{min:0,max:100,grid:{color:colors.grid},ticks:{color:colors.tick,font:{size:11},callback:v=>v+'%'}}}});window.debtChartInstance=debtChartInstance}
+function updateChartColors(){if(!debtChartInstance)return;const colors=getChartColors();debtChartInstance.data.datasets[0].borderColor=colors.line;debtChartInstance.data.datasets[0].backgroundColor=colors.fill;debtChartInstance.data.datasets[0].pointBackgroundColor=colors.line;debtChartInstance.options.scales.x.grid.color=colors.grid;debtChartInstance.options.scales.y.grid.color=colors.grid;debtChartInstance.options.scales.x.ticks.color=colors.tick;debtChartInstance.options.scales.y.ticks.color=colors.tick;debtChartInstance.update()}createChart();
+async function loadBriefing(){const titleEl=document.getElementById('briefingTitle');const contentEl=document.getElementById('briefingContent');const metaEl=document.getElementById('briefingMeta');try{const res=await fetch('briefing.json?t='+Date.now());if(!res.ok)throw new Error('x');const data=await res.json();titleEl.textContent=data.title||'Daily Economics Briefing';let html='';if(data.headline)html+=`<p style="margin-bottom:0.55rem"><strong>${data.headline}</strong></p>`;const s=data.sections||{};if(s.debt_fiscal?.length){html+=`<div class="briefing-section"><h4>Debt & fiscal</h4><ul>`;s.debt_fiscal.forEach(i=>html+=`<li>${i}</li>`);html+=`</ul></div>`}if(s.macro?.length){html+=`<div class="briefing-section"><h4>Macro</h4><ul>`;s.macro.forEach(i=>html+=`<li>${i}</li>`);html+=`</ul></div>`}if(s.institutions?.length){html+=`<div class="briefing-section"><h4>Institutions</h4><ul>`;s.institutions.forEach(i=>html+=`<li>${i}</li>`);html+=`</ul></div>`}contentEl.innerHTML=html||'<p>Briefing loaded.</p>';metaEl.innerHTML=`<span class="briefing-pill live">Updated ${data.date||'today'}</span><span class="briefing-pill">Daily briefing</span>`}catch(e){contentEl.innerHTML='<p><strong>Domestic debt reprofiling of K10.98 trillion remains the central fiscal development.</strong></p>';metaEl.innerHTML='<span class="briefing-pill">Fallback</span>'}}loadBriefing();
+async function loadNews(){const newsEl=document.getElementById('newsList');if(!newsEl)return;try{const res=await fetch('news.json?t='+Date.now());if(!res.ok)throw new Error('x');const data=await res.json();const items=data.items||[];if(!items.length){newsEl.innerHTML='<p style="font-size:0.78rem;color:var(--muted)">No major headlines at the moment.</p>';return}newsEl.innerHTML=items.map(link=>{const src=(link.source||'').toLowerCase();const srcClass=src.includes('reuters')||src.includes('bloomberg')?'intl':'local';const date=link.date?`<span style="font-size:0.58rem;color:var(--muted);margin-left:0.35rem">${link.date}</span>`:'';return `<a class="news-item" href="${link.url}" target="_blank" rel="noopener"><div class="news-meta"><span class="news-source ${srcClass}">${link.source||'Source'}</span>${date}</div><div class="news-title">${link.title}</div></a>`}).join('')}catch(e){newsEl.innerHTML='<p style="font-size:0.78rem;color:var(--muted)">Coverage appears when major headlines emerge.</p>'}}loadNews();
+</script>
 </body>
 </html>
