@@ -105,6 +105,7 @@ footer{text-align:center;font-size:.64rem;color:var(--footer);line-height:1.55;p
 </div>
 <div class="chart-box"><canvas id="debtChart"></canvas></div>
 <p class="chart-readout" id="chartReadout">Hover or tap a year for detail</p>
+<p class="tv-asof" id="chartSeriesAsOf">Series auto-updates yearly from metrics.json</p>
 </div>
 <div class="panel" id="msePanel">
 <h3>Malawi Stock Exchange · Main Board</h3>
@@ -131,7 +132,7 @@ footer{text-align:center;font-size:.64rem;color:var(--footer);line-height:1.55;p
 <div class="briefing-meta" id="briefingMeta"><span class="briefing-pill live">Auto-updating</span></div>
 </div></div>
 <section class="panel"><h3>Key recent coverage</h3><div class="news-list" id="newsList">Loading…</div></section>
-<footer>Sources: Treasury, RBM, NSO, IMF, World Bank, MSE, Nation, Reuters.<br>Debt clock +≈K90k/sec · metrics.json + mse.json (monthly) · debt-gdp.json (yearly) · briefing.json (daily) · news.json<br>Not official government data · v-red-top</footer>
+<footer>Sources: Treasury, RBM, NSO, IMF, World Bank, MSE, Nation, Reuters.<br>Debt clock +≈K90k/sec · metrics.json (monthly + yearly debt/GDP series) · mse.json (monthly) · briefing.json (daily) · news.json<br>Not official government data</footer>
 </div>
 <script>
 var root=document.documentElement;var saved=localStorage.getItem('mw-theme');
@@ -142,15 +143,14 @@ function tickDebt(){var elapsed=(Date.now()-t0)/1000;clockEl.textContent=((baseK
 var debtChartInstance=null;
 var debtGdpYears=['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
 var debtGdpRatios=[37,41,48,54,67,76,82,87,90,93.2];
-var debtGdpRange='all';
 function getChartColors(){var isDark=root.getAttribute('data-theme')==='dark';return{grid:isDark?'rgba(255,255,255,0.04)':'rgba(0,0,0,0.06)',tick:isDark?'#52525b':'#a1a1aa',line:isDark?'#ef4444':'#dc2626',fill:isDark?'rgba(239,68,68,0.12)':'rgba(220,38,38,0.08)',point:isDark?'#fca5a5':'#dc2626'}}
 function createChart(range){
 if(typeof Chart==='undefined'){setTimeout(function(){createChart(range)},150);return}
 var canvas=document.getElementById('debtChart');if(!canvas)return;
-debtGdpRange=range||debtGdpRange||'all';
-var allYears=debtGdpYears,allRatios=debtGdpRatios;
+range=range||'all';
+var allYears=debtGdpYears.slice(),allRatios=debtGdpRatios.slice();
 var n=allYears.length,slice=n;
-if(debtGdpRange==='3')slice=Math.min(3,n);else if(debtGdpRange==='5')slice=Math.min(5,n);
+if(range==='3')slice=3;else if(range==='5')slice=5;
 var labels=allYears.slice(-slice),data=allRatios.slice(-slice);
 var colors=getChartColors();
 if(debtChartInstance){debtChartInstance.destroy();debtChartInstance=null}
@@ -167,13 +167,7 @@ scales:{x:{grid:{color:colors.grid,drawBorder:false},ticks:{color:colors.tick,fo
 window.debtChartInstance=debtChartInstance;
 }
 function updateChartColors(){if(!debtChartInstance)return;var colors=getChartColors();debtChartInstance.data.datasets[0].borderColor=colors.line;debtChartInstance.data.datasets[0].backgroundColor=colors.fill;debtChartInstance.data.datasets[0].pointBackgroundColor=colors.point;debtChartInstance.options.scales.x.grid.color=colors.grid;debtChartInstance.options.scales.y.grid.color=colors.grid;debtChartInstance.options.scales.x.ticks.color=colors.tick;debtChartInstance.options.scales.y.ticks.color=colors.tick;debtChartInstance.update()}
-function loadDebtGdp(){
-fetch('debt-gdp.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('x');return r.json()}).then(function(d){
-if(d.years&&d.years.length&&d.ratios&&d.ratios.length===d.years.length){debtGdpYears=d.years.map(String);debtGdpRatios=d.ratios.map(Number)}
-createChart(debtGdpRange);
-}).catch(function(){createChart(debtGdpRange)});
-}
-loadDebtGdp();
+createChart('all');
 document.querySelectorAll('.chart-range').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.chart-range').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');createChart(btn.getAttribute('data-range'));var el=document.getElementById('chartReadout');if(el)el.textContent='Hover or tap a year for detail'})});
 function loadBriefing(){var titleEl=document.getElementById('briefingTitle'),contentEl=document.getElementById('briefingContent'),metaEl=document.getElementById('briefingMeta');
 fetch('briefing.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('x');return r.json()}).then(function(data){titleEl.textContent=data.title||'Daily Economics Briefing';var html='';if(data.headline)html+='<p style="margin-bottom:0.55rem"><strong>'+data.headline+'</strong></p>';var s=data.sections||{};if(s.debt_fiscal&&s.debt_fiscal.length){html+='<div class="briefing-section"><h4>Debt & fiscal</h4><ul>';s.debt_fiscal.forEach(function(i){html+='<li>'+i+'</li>'});html+='</ul></div>'}if(s.macro&&s.macro.length){html+='<div class="briefing-section"><h4>Macro</h4><ul>';s.macro.forEach(function(i){html+='<li>'+i+'</li>'});html+='</ul></div>'}if(s.institutions&&s.institutions.length){html+='<div class="briefing-section"><h4>Institutions</h4><ul>';s.institutions.forEach(function(i){html+='<li>'+i+'</li>'});html+='</ul></div>'}contentEl.innerHTML=html||'<p>Briefing loaded.</p>';metaEl.innerHTML='<span class="briefing-pill live">Updated '+(data.date||'today')+'</span>'}).catch(function(){contentEl.innerHTML='<p><strong>Domestic debt reprofiling of K10.98 trillion remains the central fiscal development.</strong></p>';metaEl.innerHTML='<span class="briefing-pill">Fallback</span>'})}loadBriefing();
@@ -190,6 +184,13 @@ function loadMse(){fetch('mse.json?t='+Date.now()).then(function(r){if(!r.ok)thr
 document.querySelectorAll('.tv-tab').forEach(function(tab){tab.addEventListener('click',function(){document.querySelectorAll('.tv-tab').forEach(function(t){t.classList.remove('active')});document.querySelectorAll('.tv-pane').forEach(function(p){p.classList.remove('active')});tab.classList.add('active');var pane=document.getElementById('pane-'+tab.getAttribute('data-pane'));if(pane)pane.classList.add('active')})});
 function toneClass(t){if(t==='red'||t==='down')return 'down';if(t==='green'||t==='up')return 'up';if(t==='amber'||t==='warn')return 'warn';return 'neutral'}
 function loadMetrics(){fetch('metrics.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('x');return r.json()}).then(function(data){var ov=data.overview||[];var grid=document.getElementById('tvOverview');if(grid){var h='';ov.forEach(function(m){h+='<div class="tv-metric"><div class="k">'+m.label+'</div><div class="v '+toneClass(m.tone)+'">'+m.value+'</div><div class="s">'+(m.sub||'')+'</div></div>'});grid.innerHTML=h}var asof=document.getElementById('tvAsOf');if(asof)asof.textContent=(data.as_of||'')+(data.updated?' · Updated '+data.updated:'');
+      if(data.debt_to_gdp&&data.debt_to_gdp.years&&data.debt_to_gdp.ratios){
+        debtGdpYears=data.debt_to_gdp.years.map(String);
+        debtGdpRatios=data.debt_to_gdp.ratios.map(Number);
+        var active=document.querySelector('.chart-range.active');
+        createChart(active?active.getAttribute('data-range'):'all');
+        var sa=document.getElementById('chartSeriesAsOf');if(sa)sa.textContent='Series · '+(data.debt_to_gdp.as_of||'')+(data.debt_to_gdp.updated?' · Updated '+data.debt_to_gdp.updated:'')+' · auto yearly';
+      }
 var dm=data.debt_mix||{};var set=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v};
 set('domShareLbl',dm.domestic_share_pct!=null?dm.domestic_share_pct+'%':'—');set('extShareLbl',dm.external_share_pct!=null?dm.external_share_pct+'%':'—');
 var db=document.getElementById('domShareBar');if(db)db.style.width=(dm.domestic_share_pct||0)+'%';var eb=document.getElementById('extShareBar');if(eb)eb.style.width=(dm.external_share_pct||0)+'%';
