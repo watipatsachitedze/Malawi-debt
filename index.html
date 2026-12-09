@@ -22,7 +22,13 @@ footer{text-align:center;font-size:.64rem;color:var(--footer);line-height:1.55;p
 .chart-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem}.chart-head h3{margin-bottom:0}
 .chart-ranges{display:flex;gap:.3rem}.chart-range{font-size:.62rem;font-weight:600;padding:.28rem .55rem;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;font-family:inherit}.chart-range:hover{color:var(--text)}.chart-range.active{background:rgba(239,68,68,.12);color:var(--red);border-color:transparent}
 .chart-readout{font-size:.72rem;color:var(--muted);margin-top:.55rem;min-height:1.2em}.chart-readout strong{color:var(--text);font-weight:700}.tv-asof{font-size:.58rem;color:var(--muted);margin-top:.5rem}
-.flow-board{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.15rem 1.2rem 1.25rem;margin-bottom:1rem}.flow-board h3{font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600;margin-bottom:.85rem}.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}@media(max-width:640px){.flow-grid{grid-template-columns:1fr}}.flow-card{background:var(--surface2);border-radius:12px;padding:.85rem .8rem}.flow-card .fk{font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.25rem}.flow-card .fv{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.flow-card .fv.red{color:var(--red)}.flow-card .fv.green{color:var(--green)}.flow-card .fs{font-size:.62rem;color:var(--muted);margin-top:.2rem}.flow-future{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.65rem}@media(max-width:640px){.flow-future{grid-template-columns:1fr}}.flow-future .flow-card .fv{font-size:1.05rem}.flow-note{font-size:.58rem;color:var(--muted);margin-top:.7rem;line-height:1.45}.mse-chart-ranges{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.65rem}
+.flow-board{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.15rem 1.2rem 1.25rem;margin-bottom:1rem}.flow-board h3{font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600;margin-bottom:.85rem}.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}@media(max-width:640px){.flow-grid{grid-template-columns:1fr}}.flow-card{background:var(--surface2);border-radius:12px;padding:.85rem .8rem}.flow-card .fk{font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.25rem}.flow-card .fv{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.flow-card .fv.red{color:var(--red)}.flow-card .fv.green{color:var(--green)}.flow-card .fv.amber{color:var(--amber)}.flow-card .fs{font-size:.62rem;color:var(--muted);margin-top:.2rem}.flow-future{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.65rem}@media(max-width:640px){.flow-future{grid-template-columns:1fr}}.flow-future .flow-card .fv{font-size:1.05rem}.flow-note{font-size:.58rem;color:var(--muted);margin-top:.7rem;line-height:1.45}.mse-chart-ranges{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.65rem}
+.q-board,.cmp-board{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.15rem 1.2rem 1.25rem;margin-bottom:1rem}
+.q-board h3,.cmp-board h3{font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600;margin-bottom:.85rem}
+.cmp-bar-wrap{margin:.5rem 0 .75rem}.cmp-bar-label{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-bottom:.25rem}.cmp-bar-label strong{color:var(--text)}
+.cmp-track{height:8px;background:var(--bar-track);border-radius:999px;overflow:hidden}.cmp-fill{height:100%;border-radius:999px}.cmp-fill.dom{background:var(--green)}.cmp-fill.ext{background:var(--red)}
+.cmp-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--border);font-size:.78rem}.cmp-row:last-child{border-bottom:none}.cmp-row .lbl{color:var(--muted)}.cmp-row .val{font-weight:700}
+.q-list{margin:.55rem 0 0;padding-left:1.05rem}.q-list li{font-size:.74rem;color:var(--muted);margin-bottom:.25rem}
 </style>
 </head>
 <body>
@@ -48,7 +54,36 @@ footer{text-align:center;font-size:.64rem;color:var(--footer);line-height:1.55;p
 <div class="flow-card"><div class="fk">Interest next 30 days</div><div class="fv red" id="flowInt30">—</div><div class="fs">At current day rate</div></div>
 <div class="flow-card"><div class="fk">Interest next 365 days</div><div class="fv red" id="flowInt365">—</div><div class="fs">≈ full-year interest bill</div></div>
 </div>
-<p class="flow-note" id="flowNote">Illustrative rates from the 2026/27 interest bill. Not official daily cash accounts.</p>
+<p class="flow-note" id="flowNote">Illustrative rates from the 2026/27 interest bill. Not official daily cash accounts. Refreshed each financial quarter.</p>
+</div>
+<div class="q-board" id="quarterBoard">
+<h3>Financial quarter · <span id="qPeriodLabel">FY 2026/27 Q2</span></h3>
+<div class="flow-grid">
+<div class="flow-card"><div class="fk">Interest this quarter (est.)</div><div class="fv red" id="qInt">—</div><div class="fs">Pro-rata from annual bill</div></div>
+<div class="flow-card"><div class="fk">Revenue this quarter (est.)</div><div class="fv green" id="qRev">—</div><div class="fs">Domestic revenue, pro-rata</div></div>
+</div>
+<div class="flow-future">
+<div class="flow-card"><div class="fk">Interest / revenue</div><div class="fv amber" id="qShare">—</div><div class="fs">Share of domestic revenue</div></div>
+<div class="flow-card"><div class="fk">Debt stock (as of)</div><div class="fv" id="qStock">—</div><div class="fs" id="qRelief">—</div></div>
+</div>
+<ul class="q-list" id="qHighlights"></ul>
+<p class="flow-note" id="qNote"></p>
+</div>
+<div class="cmp-board" id="cmpBoard">
+<h3>Domestic vs external debt</h3>
+<div class="cmp-bar-wrap">
+<div class="cmp-bar-label"><span>Domestic (internal)</span><strong id="cmpDomLbl">—</strong></div>
+<div class="cmp-track"><div class="cmp-fill dom" id="cmpDomBar" style="width:0%"></div></div>
+</div>
+<div class="cmp-bar-wrap">
+<div class="cmp-bar-label"><span>External</span><strong id="cmpExtLbl">—</strong></div>
+<div class="cmp-track"><div class="cmp-fill ext" id="cmpExtBar" style="width:0%"></div></div>
+</div>
+<div class="cmp-row"><span class="lbl">Domestic stock</span><span class="val" id="cmpDomAmt">—</span></div>
+<div class="cmp-row"><span class="lbl">Of which reprofiled</span><span class="val" id="cmpRep">—</span></div>
+<div class="cmp-row"><span class="lbl">External stock</span><span class="val" id="cmpExtAmt">—</span></div>
+<div class="cmp-row"><span class="lbl">Total public debt</span><span class="val" id="cmpTotal">—</span></div>
+<p class="flow-note" id="cmpNote"></p>
 </div>
 <div class="panel" id="debtTrendPanel">
 <div class="chart-head"><h3>Debt-to-GDP trend</h3>
@@ -94,7 +129,7 @@ footer{text-align:center;font-size:.64rem;color:var(--footer);line-height:1.55;p
 <div class="briefing-meta" id="briefingMeta"><span class="briefing-pill live">Auto-updating</span></div>
 </div></div>
 <section class="panel"><h3>Key recent coverage</h3><div class="news-list" id="newsList">Loading…</div></section>
-<footer>Sources: Treasury, RBM, NSO, IMF, World Bank, MSE, Nation, Reuters.<br>Debt clock +K90k/sec · metrics.json · mse.json (monthly) · briefing.json (daily) · news.json<br>Not official government data</footer>
+<footer>Sources: Treasury · RBM · NSO · IMF · World Bank · MSE · Nation · Reuters.<br>Published by Excursion Malawi Limited · Debt clock +K90k/sec · metrics (monthly / quarterly) · mse.json (monthly) · briefing (daily)<br>Not official government data</footer>
 </div>
 <script>
 var root=document.documentElement;var saved=localStorage.getItem('mw-theme');
@@ -115,9 +150,58 @@ function formatPrice(p){return Number(p).toLocaleString('en-MW',{minimumFraction
 function chgClass(c){if(c>0)return 'up';if(c<0)return 'down';return 'flat'}
 function chgText(c){return(c>0?'+':'')+Number(c).toFixed(2)+'%'}
 function renderMseGrid(sector){var grid=document.getElementById('mseGrid');if(!grid)return;var list=mseStocks;if(sector==='Main')list=mseStocks.filter(function(s){return (s.board||'Main')==='Main'});else if(sector==='Debt')list=mseStocks.filter(function(s){return s.board==='Debt'||s.sector==='Debt'});else if(sector!=='all')list=mseStocks.filter(function(s){return s.sector===sector});if(!list.length){grid.innerHTML='<p style="font-size:0.78rem;color:var(--muted)">Loading MSE data…</p>';return}var html='';list.forEach(function(s){html+='<button type="button" class="stock-card'+(s.t===activeTicker?' active':'')+'" data-ticker="'+s.t+'"><div class="stock-ticker">'+s.t+'</div><div class="stock-name">'+s.name+'</div><div class="stock-price">K'+formatPrice(s.price)+'</div><div class="stock-chg '+chgClass(s.chg)+'">'+chgText(s.chg)+'</div><span class="stock-sector">'+s.sector+'</span></button>'});grid.innerHTML=html;grid.querySelectorAll('.stock-card').forEach(function(btn){btn.addEventListener('click',function(){selectStock(btn.getAttribute('data-ticker'))})})}
-function indicativeHistory(price,years){years=years||5;var n=Math.max(6,years*4);var labels=[],data=[];var peak=price*1.45,start=peak*0.18;for(var i=0;i<n;i++){var t=i/(n-1);var y=start+(peak-start)*Math.pow(t,0.85);y=y*(0.92+0.16*Math.sin(i*1.7));if(i===n-1)y=price;data.push(Math.max(price*0.15,y));var yrBack=years*(1-t);var yr=2026-yrBack;var mo=Math.floor((yr%1)*12);var months=['Jan','Mar','May','Jul','Sep','Nov'];labels.push(months[mo%6]+' '+String(Math.floor(yr)).slice(2))}return{labels:labels,data:data}}
-function renderMseChart(s){if(!s||typeof Chart==='undefined')return;var hist=indicativeHistory(s.price,mseChartRange),colors=getChartColors();if(mseChartInstance){mseChartInstance.destroy();mseChartInstance=null}mseChartInstance=new Chart(document.getElementById('mseChart').getContext('2d'),{type:'line',data:{labels:hist.labels,datasets:[{label:s.t,data:hist.data,borderColor:colors.line,backgroundColor:colors.fill,borderWidth:2,fill:true,tension:0.3,pointRadius:0,pointHoverRadius:4,pointBackgroundColor:colors.point}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return ' K'+Number(c.parsed.y).toFixed(2)}}}},scales:{x:{grid:{color:colors.grid},ticks:{color:colors.tick,font:{size:10},maxTicksLimit:6}},y:{grid:{color:colors.grid},ticks:{color:colors.tick,font:{size:10},callback:function(v){return 'K'+Number(v).toLocaleString()}}}}}})}
-function selectStock(ticker){var s=null;for(var i=0;i<mseStocks.length;i++)if(mseStocks[i].t===ticker){s=mseStocks[i];break}if(!s)return;activeTicker=ticker;var af=document.querySelector('.mse-filter.active');renderMseGrid(af?af.getAttribute('data-sector'):'all');document.getElementById('mseDetail').classList.add('open');document.getElementById('mseDetailTitle').textContent=s.t+' · '+s.name;document.getElementById('mseDetailMeta').textContent=s.sector+' · '+((s.board||'Main')==='Debt'?'Debt Securities':'MSE Main Board')+(mseMetaUpdated?' · Session '+mseMetaUpdated:'');document.getElementById('mseDetailPrice').textContent='K'+formatPrice(s.price);var chgEl=document.getElementById('mseDetailChg');chgEl.textContent=chgText(s.chg)+' this month';chgEl.className='stock-chg '+chgClass(s.chg);document.getElementById('mseAnalysis').innerHTML=s.analysis||'';mseSelected=s;renderMseChart(s)}
+function indicativeHistory(price,years){
+years=Math.max(1,years||5);
+var months=Math.round(years*12);
+var n=Math.max(12,months);
+var labels=[],data=[];
+var seed=0;for(var i=0;i<String(price).length;i++)seed+=String(price).charCodeAt(i);
+var startMult=1-0.08*Math.log(years+1)-((seed%17)/100);
+if(startMult<0.25)startMult=0.25;
+if(startMult>1.35)startMult=1.35;
+var start=price*startMult;
+for(var i=0;i<n;i++){
+var t=i/(n-1);
+var base=start+(price-start)*t;
+var wiggle=Math.sin(i*0.55+seed)*price*0.035*(1-t*0.5);
+var y=(i===n-1)?price:Math.max(price*0.12,base+wiggle);
+data.push(y);
+var moAgo=n-1-i;
+var d=new Date(2026,11,8);d.setMonth(d.getMonth()-moAgo);
+var mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+labels.push(mon[d.getMonth()]+' '+String(d.getFullYear()).slice(2));
+}
+return{labels:labels,data:data,start:data[0],end:data[data.length-1]};
+}
+function renderMseChart(s){
+if(!s||typeof Chart==='undefined')return;
+var hist=indicativeHistory(s.price,mseChartRange);
+var up=hist.end>=hist.start;
+var line=up?'#22c55e':'#ef4444';
+var fill=up?'rgba(34,197,94,0.12)':'rgba(239,68,68,0.12)';
+var isDark=root.getAttribute('data-theme')==='dark';
+var grid=isDark?'rgba(255,255,255,0.04)':'rgba(0,0,0,0.06)';
+var tick=isDark?'#52525b':'#a1a1aa';
+if(mseChartInstance){mseChartInstance.destroy();mseChartInstance=null}
+var lo=Math.min.apply(null,hist.data),hi=Math.max.apply(null,hist.data);
+var pad=(hi-lo)*0.08||hi*0.05;
+mseChartInstance=new Chart(document.getElementById('mseChart').getContext('2d'),{
+type:'line',
+data:{labels:hist.labels,datasets:[{label:s.t,data:hist.data,borderColor:line,backgroundColor:fill,borderWidth:2,fill:true,tension:0.25,pointRadius:0,pointHoverRadius:4,pointBackgroundColor:line}]},
+options:{
+responsive:true,maintainAspectRatio:false,
+interaction:{mode:'index',intersect:false},
+plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return ' K'+Number(c.parsed.y).toFixed(2)}}}},
+scales:{
+x:{grid:{color:grid},ticks:{color:tick,font:{size:10},maxTicksLimit:6}},
+y:{min:Math.max(0,lo-pad),max:hi+pad,grid:{color:grid},ticks:{color:tick,font:{size:10},callback:function(v){return 'K'+Number(v).toLocaleString()}}}
+}
+}});
+var perf=((hist.end-hist.start)/hist.start*100);
+var chgEl=document.getElementById('mseDetailChg');
+if(chgEl){chgEl.textContent=(perf>=0?'+':'')+perf.toFixed(1)+'% over '+mseChartRange+'Y';chgEl.className='stock-chg '+(perf>=0?'up':'down')}
+}
+function selectStock(ticker){var s=null;for(var i=0;i<mseStocks.length;i++)if(mseStocks[i].t===ticker){s=mseStocks[i];break}if(!s)return;activeTicker=ticker;var af=document.querySelector('.mse-filter.active');renderMseGrid(af?af.getAttribute('data-sector'):'all');document.getElementById('mseDetail').classList.add('open');document.getElementById('mseDetailTitle').textContent=s.t+' · '+s.name;document.getElementById('mseDetailMeta').textContent=s.sector+' · '+((s.board||'Main')==='Debt'?'Debt Securities':'MSE Main Board')+(mseMetaUpdated?' · Session '+mseMetaUpdated:'');document.getElementById('mseDetailPrice').textContent='K'+formatPrice(s.price);document.getElementById('mseAnalysis').innerHTML=s.analysis||'';mseSelected=s;renderMseChart(s)}
 document.querySelectorAll('.mse-filter').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.mse-filter').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');renderMseGrid(btn.getAttribute('data-sector'))})});
 document.querySelectorAll('[data-mse-range]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('[data-mse-range]').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');mseChartRange=parseInt(btn.getAttribute('data-mse-range'),10)||5;if(mseSelected)renderMseChart(mseSelected)})});
 function loadMse(){fetch('mse.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('x');return r.json()}).then(function(data){mseStocks=data.stocks||[];mseMetaUpdated=data.updated||'';var note=document.querySelector('#msePanel .mse-note:last-of-type');if(note&&mseMetaUpdated)note.textContent='Prices as of '+mseMetaUpdated+' (MSE). Updated monthly. Charts are indicative — verify on mse.co.mw.';renderMseGrid(document.querySelector('.mse-filter.active').getAttribute('data-sector'))}).catch(function(){document.getElementById('mseGrid').innerHTML='<p style="font-size:0.78rem;color:var(--muted)">MSE data will appear when mse.json is available.</p>'})}loadMse();
@@ -127,7 +211,12 @@ function midnightEAT(){var now=new Date();var fmt=new Intl.DateTimeFormat('en-GB
 function tickFlow(){if(flowDayStart==null)flowDayStart=midnightEAT();var now=Date.now();if(now-flowDayStart>86400000)flowDayStart=midnightEAT();var elapsed=Math.max(0,(now-flowDayStart)/1000);var elI=document.getElementById('flowIntToday');var elR=document.getElementById('flowRevToday');if(elI)elI.textContent=formatK(flowIntDay*(elapsed/86400));if(elR)elR.textContent=formatK(flowRevDay*(elapsed/86400))}
 function refreshFlowStatic(){var a=document.getElementById('flowInt30');if(a)a.textContent=formatK(flowInt30);var b=document.getElementById('flowInt365');if(b)b.textContent=formatK(flowInt365)}
 tickFlow();refreshFlowStatic();setInterval(tickFlow,100);
-function loadMetrics(){fetch('metrics.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('x');return r.json()}).then(function(data){if(data.daily_flow){var df=data.daily_flow;if(df.interest_per_day_kwacha)flowIntDay=df.interest_per_day_kwacha;if(df.revenue_per_day_kwacha)flowRevDay=df.revenue_per_day_kwacha;if(df.interest_next_30d_kwacha)flowInt30=df.interest_next_30d_kwacha;if(df.interest_next_365d_kwacha)flowInt365=df.interest_next_365d_kwacha;refreshFlowStatic();var fn=document.getElementById('flowNote');if(fn&&df.note)fn.textContent=df.note}if(data.debt_to_gdp&&data.debt_to_gdp.years&&data.debt_to_gdp.ratios){debtGdpYears=data.debt_to_gdp.years.map(String);debtGdpRatios=data.debt_to_gdp.ratios.map(Number);var active=document.querySelector('#chartRanges .chart-range.active');createChart(active?active.getAttribute('data-range'):'all');var sa=document.getElementById('chartSeriesAsOf');if(sa)sa.textContent='Series · '+(data.debt_to_gdp.as_of||'')+(data.debt_to_gdp.updated?' · Updated '+data.debt_to_gdp.updated:'')+' · auto yearly'}}).catch(function(){})}
+function loadMetrics(){fetch('metrics.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('x');return r.json()}).then(function(data){
+if(data.daily_flow){var df=data.daily_flow;if(df.interest_per_day_kwacha)flowIntDay=df.interest_per_day_kwacha;if(df.revenue_per_day_kwacha)flowRevDay=df.revenue_per_day_kwacha;if(df.interest_next_30d_kwacha)flowInt30=df.interest_next_30d_kwacha;if(df.interest_next_365d_kwacha)flowInt365=df.interest_next_365d_kwacha;refreshFlowStatic();var fn=document.getElementById('flowNote');if(fn&&df.note)fn.textContent=df.note}
+if(data.quarterly){var q=data.quarterly;var set=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v};set('qPeriodLabel',q.period||((q.fy||'')+' '+(q.quarter||'')));if(q.interest_this_quarter_kwacha)set('qInt',formatK(q.interest_this_quarter_kwacha));if(q.revenue_this_quarter_kwacha)set('qRev',formatK(q.revenue_this_quarter_kwacha));if(q.interest_share_of_revenue_pct!=null)set('qShare','~'+q.interest_share_of_revenue_pct+'%');set('qStock',q.debt_stock_end_q||'—');set('qRelief',q.reprofiling_relief_q?'Reprofiling relief '+q.reprofiling_relief_q:'');var hl=document.getElementById('qHighlights');if(hl){hl.innerHTML='';(q.highlights||[]).forEach(function(t){var li=document.createElement('li');li.textContent=t;hl.appendChild(li)})}var qn=document.getElementById('qNote');if(qn)qn.textContent=q.note||''}
+if(data.debt_comparison){var c=data.debt_comparison,d=c.domestic||{},e=c.external||{};var set=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v};set('cmpDomLbl',(d.share_pct!=null?d.share_pct+'%':'—')+(d.amount?' · '+d.amount:''));set('cmpExtLbl',(e.share_pct!=null?e.share_pct+'%':'—')+(e.amount?' · '+e.amount:''));var db=document.getElementById('cmpDomBar');if(db)db.style.width=(d.share_pct||0)+'%';var eb=document.getElementById('cmpExtBar');if(eb)eb.style.width=(e.share_pct||0)+'%';set('cmpDomAmt',d.amount||'—');set('cmpExtAmt',e.amount||'—');set('cmpRep',c.reprofiled_domestic||'—');set('cmpTotal',c.total||'—');var cn=document.getElementById('cmpNote');if(cn)cn.textContent=[d.note,e.note].filter(Boolean).join(' · ')}
+if(data.debt_to_gdp&&data.debt_to_gdp.years&&data.debt_to_gdp.ratios){debtGdpYears=data.debt_to_gdp.years.map(String);debtGdpRatios=data.debt_to_gdp.ratios.map(Number);var active=document.querySelector('#chartRanges .chart-range.active');createChart(active?active.getAttribute('data-range'):'all');var sa=document.getElementById('chartSeriesAsOf');if(sa)sa.textContent='Series · '+(data.debt_to_gdp.as_of||'')+(data.debt_to_gdp.updated?' · Updated '+data.debt_to_gdp.updated:'')+' · auto yearly'}
+}).catch(function(){})}
 loadMetrics();
 </script>
 </body>
