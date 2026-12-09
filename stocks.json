@@ -1,0 +1,152 @@
+{
+  "updated": "2026-12-08",
+  "source": "MSE / public market summaries (indicative)",
+  "note": "Prices are approximate last-trade levels. Charts are illustrative monthly paths for context, not official OHLC series. Always verify on mse.co.mw before trading.",
+  "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  "stocks": [
+    {
+      "ticker": "NBM",
+      "name": "National Bank of Malawi",
+      "sector": "Banking",
+      "price": 8799.65,
+      "change": 0.0,
+      "volume": 5992,
+      "mcap": "K4.1tn",
+      "ytd": -26.6,
+      "analysis": "Largest pure Malawi bank by assets; part of Press / Old Mutual orbit. Strong deposit franchise and corporate lending. 2025 rally left valuations elevated; 2026 has seen a pullback from year-end peaks as liquidity and FX constraints weigh. Dividend yield still attractive relative to peers.",
+      "history": [11995, 11200, 10500, 9800, 9400, 9100, 8950, 8850, 8800, 8790, 8800, 8799]
+    },
+    {
+      "ticker": "STANDARD",
+      "name": "Standard Bank Malawi",
+      "sector": "Banking",
+      "price": 3464.77,
+      "change": 0.0,
+      "volume": 56,
+      "mcap": "K4.1tn",
+      "ytd": -18.4,
+      "analysis": "Subsidiary of Standard Bank Group. One of the two largest banks. Thin free float and low daily volumes mean prices can move sharply on small trades. Benefits from group risk systems and trade finance; exposed to local credit and FX risk like peers.",
+      "history": [4240, 4100, 3950, 3800, 3700, 3650, 3600, 3550, 3500, 3480, 3470, 3465]
+    },
+    {
+      "ticker": "FMBCH",
+      "name": "FMB Capital Holdings",
+      "sector": "Banking",
+      "price": 1595.68,
+      "change": -1.73,
+      "volume": 60,
+      "mcap": "K4.0tn",
+      "ytd": -49.2,
+      "analysis": "Holding company for First Capital Bank and related interests. Among the largest MSE names by market cap after the 2025 rally. Steep 2026 correction reflects mean-reversion after extreme gains and thinner liquidity. Watch earnings quality and dividend policy.",
+      "history": [3380, 3100, 2800, 2500, 2200, 2000, 1850, 1750, 1680, 1620, 1600, 1596]
+    },
+    {
+      "ticker": "FDHB",
+      "name": "FDH Bank",
+      "sector": "Banking",
+      "price": 441.13,
+      "change": -0.01,
+      "volume": 935,
+      "mcap": "K3.1tn",
+      "ytd": -26.5,
+      "analysis": "Retail-focused commercial bank with a large branch and agency network. Part of the 2025 banking-led MSE surge. 2026 price action tracks sector pullback. Sensitive to interest-margin trends and asset quality in a high-inflation environment.",
+      "history": [600, 580, 550, 520, 500, 480, 470, 460, 450, 445, 442, 441]
+    },
+    {
+      "ticker": "NBS",
+      "name": "NBS Bank",
+      "sector": "Banking",
+      "price": 600.79,
+      "change": 0.0,
+      "volume": 3316,
+      "mcap": "K1.7tn",
+      "ytd": -34.3,
+      "analysis": "Listed commercial bank with a growing retail footprint. Higher dividend yield than some larger peers. 2025 gains reversed partially in 2026. Liquidity is better than the smallest names but still thin by regional standards.",
+      "history": [914, 860, 800, 750, 700, 680, 650, 630, 620, 610, 605, 601]
+    },
+    {
+      "ticker": "ILLOVO",
+      "name": "Illovo Sugar (Malawi)",
+      "sector": "Agribusiness",
+      "price": 3501.77,
+      "change": 0.0,
+      "volume": 1265,
+      "mcap": "K2.5tn",
+      "ytd": 50.3,
+      "analysis": "Dominant sugar producer; part of the Illovo/Associated British Foods family. One of the few MSE stocks with positive YTD performance into late 2026, supported by commodity pricing and local demand. Less of a pure inflation-hedge story than banks; more operational leverage to agriculture and FX for imported inputs.",
+      "history": [2330, 2450, 2600, 2800, 3000, 3100, 3200, 3300, 3400, 3450, 3490, 3502]
+    },
+    {
+      "ticker": "NICO",
+      "name": "NICO Holdings",
+      "sector": "Insurance",
+      "price": 1302.99,
+      "change": -0.08,
+      "volume": 2639,
+      "mcap": "K1.4tn",
+      "ytd": -25.0,
+      "analysis": "Diversified financial services and insurance group. Earnings tied to underwriting cycles, investment returns and subsidiaries. 2025 rally and 2026 pullback mirror the broader MSE financials complex. Watch investment book exposure to domestic debt and equities.",
+      "history": [1740, 1650, 1550, 1480, 1420, 1380, 1350, 1330, 1320, 1310, 1305, 1303]
+    },
+    {
+      "ticker": "AIRTEL",
+      "name": "Airtel Malawi",
+      "sector": "Telecom",
+      "price": 100.86,
+      "change": -0.01,
+      "volume": 11250,
+      "mcap": "K0.65tn",
+      "ytd": -16.5,
+      "analysis": "Mobile network operator; among the more liquid MSE names. Revenue growth linked to data, mobile money and subscriber growth. Less volatile than banks in 2025-26 but still affected by FX for equipment and hard-currency costs.",
+      "history": [124, 120, 115, 112, 110, 108, 106, 104, 103, 102, 101, 101]
+    },
+    {
+      "ticker": "TNM",
+      "name": "Telekom Networks Malawi",
+      "sector": "Telecom",
+      "price": 18.95,
+      "change": 0.0,
+      "volume": 417964,
+      "mcap": "K0.14tn",
+      "ytd": -39.8,
+      "analysis": "Incumbent telecom with high trading volumes relative to market cap. Competitive pressure from Airtel and pricing. One of the more actively traded counters; useful for price discovery but still a small, illiquid market by global standards.",
+      "history": [31.5, 29, 27, 25, 23, 22, 21, 20, 19.5, 19.2, 19.0, 18.95]
+    },
+    {
+      "ticker": "PCL",
+      "name": "Press Corporation",
+      "sector": "Conglomerate",
+      "price": 288.98,
+      "change": -0.53,
+      "volume": 4761,
+      "mcap": "K0.73tn",
+      "ytd": -96.7,
+      "analysis": "Historic conglomerate with interests spanning banking (NBM link), consumer and industrial assets. Extreme YTD move may reflect corporate actions, splits or data artefacts — treat headline % with caution and verify against MSE disclosures. Still a core local holding company.",
+      "history": [8700, 5000, 2500, 1200, 800, 500, 400, 350, 320, 300, 295, 289]
+    },
+    {
+      "ticker": "SUNBIRD",
+      "name": "Sunbird Tourism",
+      "sector": "Tourism",
+      "price": 3399.74,
+      "change": 0.0,
+      "volume": 588,
+      "mcap": "K0.5tn",
+      "ytd": 247.8,
+      "analysis": "Hotel and tourism group. Strong 2025-26 performance relative to the market, supported by travel recovery narratives. Low liquidity; large percentage moves can occur on small volume.",
+      "history": [750, 900, 1200, 1500, 1800, 2200, 2600, 2900, 3100, 3200, 3300, 3400]
+    },
+    {
+      "ticker": "ICON",
+      "name": "ICON Properties",
+      "sector": "Property",
+      "price": 16.95,
+      "change": 0.0,
+      "volume": 0,
+      "mcap": "K0.07tn",
+      "ytd": 5.9,
+      "analysis": "Property company. Thinly traded. Sensitive to commercial occupancy, rental growth and interest rates. Limited free float.",
+      "history": [16.0, 16.2, 16.4, 16.5, 16.6, 16.7, 16.8, 16.9, 16.9, 16.95, 16.95, 16.95]
+    }
+  ]
+}
