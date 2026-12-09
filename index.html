@@ -12,17 +12,30 @@
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.45}
 .accent{height:2px;background:var(--accent-line)}.wrap{max-width:860px;margin:0 auto;padding:1.5rem 1.15rem 2.75rem}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.25rem}.brand{display:flex;align-items:center;gap:.6rem}.brand-icon{width:32px;height:32px;border-radius:8px;background:var(--brand-grad);display:grid;place-items:center;font-weight:800;font-size:.65rem;color:#fff}.brand h1{font-size:.95rem;font-weight:700}.brand p{font-size:.65rem;color:var(--muted)}.badge{font-size:.62rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:.28rem .55rem;border-radius:999px}.theme-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;display:grid;place-items:center}.theme-btn svg{width:16px;height:16px}
-.hero{text-align:center;margin-bottom:2rem}.hero-label{font-size:.66rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:600;margin-bottom:.9rem}.clock-face{display:inline-flex;flex-direction:column;align-items:center}.clock-main{display:flex;align-items:baseline;font-variant-numeric:tabular-nums;line-height:1}.clock-prefix{font-size:clamp(1.3rem,3.8vw,1.8rem);font-weight:600;color:var(--muted)}.clock-digits{font-size:clamp(2.4rem,7.5vw,3.7rem);font-weight:800;letter-spacing:-.04em;color:var(--text);transition:color .15s}.clock-digits.tick{color:var(--digit-tick)}.clock-suffix{font-size:clamp(.9rem,2.6vw,1.25rem);font-weight:600;color:var(--muted)}.clock-add{font-size:.75rem;font-weight:700;color:var(--red);height:1.2em;margin-top:.4rem;opacity:0;transition:opacity .2s}.clock-add.visible{opacity:1}.hero-unit{font-size:.86rem;color:var(--muted);margin-top:.55rem}.hero-asof{font-size:.68rem;color:var(--muted);margin-top:.35rem}.hero-meta{display:inline-flex;align-items:center;gap:.4rem;margin-top:.7rem;font-size:.64rem;color:var(--muted)}.pulse-dot{width:5px;height:5px;border-radius:50%;background:var(--red);animation:livePulse 2s ease-out infinite}@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-bottom:1.1rem}@media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}}.tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.95rem .75rem;text-align:center}.tile .num{font-size:1.12rem;font-weight:800;margin-bottom:.12rem}.tile .lbl{font-size:.6rem;color:var(--muted);text-transform:uppercase}.tile .num.red{color:var(--red)}.tile .num.green{color:var(--green)}.tile .num.amber{color:var(--amber)}
+.hero{text-align:center;margin-bottom:2rem}.hero-label{font-size:.66rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:600;margin-bottom:.9rem}.clock-face{display:inline-flex;flex-direction:column;align-items:center}.clock-main{display:flex;align-items:baseline;font-variant-numeric:tabular-nums;line-height:1}.clock-prefix{font-size:clamp(1.3rem,3.8vw,1.8rem);font-weight:600;color:var(--muted)}.clock-digits{font-size:clamp(2.4rem,7.5vw,3.7rem);font-weight:800;letter-spacing:-.04em;color:var(--text);transition:color .15s}.clock-digits.tick{color:var(--digit-tick)}.clock-suffix{font-size:clamp(.9rem,2.6vw,1.25rem);font-weight:600;color:var(--muted)}.clock-add{font-size:.75rem;font-weight:700;color:var(--red);height:1.2em;margin-top:.4rem;opacity:0;transition:opacity .2s}.clock-add.visible{opacity:1}.hero-unit{font-size:.86rem;color:var(--muted);margin-top:.55rem}.hero-asof{font-size:.68rem;color:var(--muted);margin-top:.35rem}.hero-meta{display:inline-flex;align-items:center;gap:.4rem;margin-top:.7rem;font-size:.64rem;color:var(--muted)}.pulse-dot{width:5px;height:5px;border-radius:50%;background:var(--red);animation:livePulse 2s ease-out infinite}@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}70%{box-shadow:0 0 0 7px transparent}}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.25rem;margin-bottom:1rem}.panel h3{font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600;margin-bottom:.9rem}
-.bars{display:flex;flex-direction:column;gap:1.05rem}.bar-group label{display:flex;justify-content:space-between;font-size:.74rem;margin-bottom:.32rem;color:var(--muted)}.bar-group label strong{color:var(--text)}.track{height:8px;background:var(--bar-track);border-radius:999px;overflow:hidden}.fill{height:100%;border-radius:999px}.fill.r{background:var(--red)}.fill.g{background:var(--green)}.fill.a{background:#a1a1aa}
 .chart-box{height:220px;position:relative}.chart-note{font-size:.62rem;color:var(--muted);margin-top:.55rem}
-.breakdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem}@media(max-width:640px){.breakdown-grid{grid-template-columns:repeat(2,1fr)}}.bd-item{background:var(--surface2);border-radius:10px;padding:.7rem .5rem;text-align:center}.bd-val{font-size:1.05rem;font-weight:800}.bd-val.red{color:var(--red)}.bd-val.green{color:var(--green)}.bd-val.amber{color:var(--amber)}.bd-lbl{font-size:.58rem;color:var(--muted);text-transform:uppercase;margin-top:.15rem}
-.split-panels{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1rem}@media(max-width:640px){.split-panels{grid-template-columns:1fr}}
 .briefing-card{display:flex;gap:.95rem;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.25rem;margin-bottom:1.15rem}.briefing-icon{width:38px;height:38px;border-radius:10px;background:rgba(239,68,68,.12);color:var(--red);display:grid;place-items:center}.briefing-icon svg{width:18px;height:18px}.briefing-title{font-size:.78rem;font-weight:700;margin-bottom:.4rem}.briefing-text{font-size:.8rem;color:var(--muted);line-height:1.5}.briefing-text strong{color:var(--text)}.briefing-meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}.briefing-pill{font-size:.58rem;font-weight:600;padding:.2rem .45rem;border-radius:999px;background:var(--surface2);color:var(--muted)}.briefing-pill.live{background:rgba(34,197,94,.12);color:var(--green)}.briefing-section{margin-top:.75rem}.briefing-section h4{font-size:.64rem;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}.briefing-section ul{padding-left:1.05rem}.briefing-section li{font-size:.76rem;color:var(--muted);margin-bottom:.22rem}
 .news-list{display:flex;flex-direction:column;gap:.55rem}.news-item{display:block;padding:.8rem .85rem;border-radius:12px;border:1px solid var(--border);text-decoration:none;color:inherit}.news-item:hover{background:var(--surface2)}.news-source{font-size:.58rem;font-weight:700;text-transform:uppercase;padding:.14rem .38rem;border-radius:4px;background:var(--surface2);color:var(--muted)}.news-source.local{color:var(--green);background:rgba(34,197,94,.1)}.news-source.intl{color:var(--red);background:rgba(239,68,68,.1)}.news-title{font-size:.82rem;font-weight:600}
 footer{text-align:center;font-size:.64rem;color:var(--footer);line-height:1.55;padding-top:.35rem}
 .mse-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.55rem}.stock-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.75rem .65rem;cursor:pointer;text-align:left}.stock-card:hover,.stock-card.active{border-color:var(--red);background:var(--surface)}.stock-ticker{font-size:.72rem;font-weight:800}.stock-name{font-size:.58rem;color:var(--muted);margin-top:.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stock-price{font-size:.88rem;font-weight:700;margin-top:.35rem}.stock-chg{font-size:.62rem;font-weight:600}.stock-chg.up{color:var(--green)}.stock-chg.down{color:var(--red)}.stock-chg.flat{color:var(--muted)}.stock-sector{display:inline-block;font-size:.52rem;text-transform:uppercase;padding:.1rem .35rem;border-radius:4px;background:var(--surface);color:var(--muted);margin-top:.35rem}.mse-detail{display:none;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}.mse-detail.open{display:block}.mse-detail-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin-bottom:.75rem}.mse-detail-head h4{font-size:.95rem;font-weight:700}.mse-detail-meta{font-size:.7rem;color:var(--muted)}.mse-chart-box{height:180px;margin-bottom:.75rem}.mse-analysis{font-size:.76rem;color:var(--muted);line-height:1.5;background:var(--surface2);border-radius:10px;padding:.75rem .85rem}.mse-analysis strong{color:var(--text)}.mse-note{font-size:.58rem;color:var(--muted);margin-top:.55rem}.mse-filters{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem}.mse-filter{font-size:.62rem;font-weight:600;padding:.25rem .55rem;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer}.mse-filter.active,.mse-filter:hover{border-color:var(--red);color:var(--text)}
+.tv-board{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:0;margin-bottom:1rem;overflow:hidden}
+.tv-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);overflow-x:auto}
+.tv-tab{flex:0 0 auto;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--muted);font-family:inherit;font-size:.72rem;font-weight:600;padding:.75rem 1rem;cursor:pointer}
+.tv-tab:hover{color:var(--text)}.tv-tab.active{color:var(--text);border-bottom-color:var(--red)}
+.tv-body{padding:1rem 1.1rem 1.15rem}
+.tv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem}@media(max-width:640px){.tv-grid{grid-template-columns:repeat(2,1fr)}}
+.tv-metric{background:var(--surface2);border-radius:10px;padding:.7rem .65rem;border:1px solid transparent}
+.tv-metric .k{font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.2rem}
+.tv-metric .v{font-size:1.05rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tv-metric .v.red{color:var(--red)}.tv-metric .v.green{color:var(--green)}.tv-metric .v.amber{color:var(--amber)}
+.tv-metric .s{font-size:.62rem;color:var(--muted);margin-top:.15rem}
+.tv-pane{display:none}.tv-pane.active{display:block}
+.tv-row{display:flex;justify-content:space-between;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--border);font-size:.78rem}
+.tv-row:last-child{border-bottom:none}.tv-row .lbl{color:var(--muted)}.tv-row .val{font-weight:700;font-variant-numeric:tabular-nums}
+.tv-bar-wrap{margin:.55rem 0 .85rem}.tv-bar-label{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-bottom:.25rem}.tv-bar-label strong{color:var(--text);font-weight:600}
+.tv-track{height:7px;background:var(--bar-track);border-radius:999px;overflow:hidden}.tv-fill{height:100%;border-radius:999px}.tv-fill.r{background:var(--red)}.tv-fill.g{background:var(--green)}
+.tv-note{font-size:.62rem;color:var(--muted);margin-top:.65rem;line-height:1.45}.tv-asof{font-size:.58rem;color:var(--muted);margin-top:.5rem}
 </style>
 </head>
 <body>
@@ -39,38 +52,47 @@ footer{text-align:center;font-size:.64rem;color:var(--footer);line-height:1.55;p
 <div class="hero-asof">As of end-Dec 2025 · +≈K90,000 every second</div>
 <div class="hero-meta"><span class="pulse-dot"></span><span>Live estimate · Continuously updated</span></div>
 </section>
-<div class="tiles">
-<div class="tile"><div class="num red">K24.3tn</div><div class="lbl">Total debt</div></div>
-<div class="tile"><div class="num">93.2%</div><div class="lbl">Debt-to-GDP</div></div>
-<div class="tile"><div class="num green">K200bn+</div><div class="lbl">Qtrly relief</div></div>
-<div class="tile"><div class="num amber">18.6%</div><div class="lbl">Inflation</div></div>
+
+<div class="tv-board" id="metricsBoard">
+<div class="tv-tabs" role="tablist">
+<button type="button" class="tv-tab active" data-pane="overview">Overview</button>
+<button type="button" class="tv-tab" data-pane="debt">Debt mix</button>
+<button type="button" class="tv-tab" data-pane="interest">Interest</button>
+<button type="button" class="tv-tab" data-pane="inflation">Inflation</button>
 </div>
-<div class="panel"><h3>Composition</h3><div class="bars">
-<div class="bar-group"><label><span>Debt / GDP</span><strong>93.2%</strong></label><div class="track"><div class="fill r" style="width:93.2%"></div></div></div>
-<div class="bar-group"><label><span>Domestic share</span><strong>~66%</strong></label><div class="track"><div class="fill g" style="width:66%"></div></div></div>
-</div></div>
-<div class="panel"><h3>Interest burden (2026/27)</h3><div class="breakdown-grid">
-<div class="bd-item"><div class="bd-val amber">K2.79tn</div><div class="bd-lbl">Projected interest</div></div>
-<div class="bd-item"><div class="bd-val">~K7.6bn</div><div class="bd-lbl">Interest per day</div></div>
-<div class="bd-item"><div class="bd-val red">~42%</div><div class="bd-lbl">Of domestic revenue</div></div>
-<div class="bd-item"><div class="bd-val">K2.73tn</div><div class="bd-lbl">Domestic interest</div></div>
-</div><p class="chart-note">Almost all interest is on domestic debt. Reprofiling aims to cut rates on K10.98tn of notes from ~31% to ~16%.</p></div>
-<div class="split-panels">
-<div class="panel"><h3>Domestic debt · K16.01tn</h3><div class="bars">
-<div class="bar-group"><label><span>Share of total</span><strong>~66%</strong></label><div class="track"><div class="fill r" style="width:66%"></div></div></div>
-<div class="bar-group"><label><span>Reprofiled</span><strong>K10.98tn</strong></label><div class="track"><div class="fill g" style="width:69%"></div></div></div>
-</div></div>
-<div class="panel"><h3>External debt · ~US$4.8bn</h3><div class="bars">
-<div class="bar-group"><label><span>Multilateral</span><strong>~70–90%</strong></label><div class="track"><div class="fill g" style="width:80%"></div></div></div>
-<div class="bar-group"><label><span>Bilateral</span><strong>~8–10%</strong></label><div class="track"><div class="fill a" style="width:10%"></div></div></div>
-</div></div></div>
-<div class="panel"><h3>Inflation (NSO · Oct 2026)</h3><div class="breakdown-grid">
-<div class="bd-item"><div class="bd-val">18.6%</div><div class="bd-lbl">Headline</div></div>
-<div class="bd-item"><div class="bd-val green">12.8%</div><div class="bd-lbl">Food</div></div>
-<div class="bd-item"><div class="bd-val amber">28.7%</div><div class="bd-lbl">Non-food</div></div>
-<div class="bd-item"><div class="bd-val">1.5%</div><div class="bd-lbl">MoM</div></div>
-</div></div>
+<div class="tv-body">
+<div class="tv-pane active" id="pane-overview"><div class="tv-grid" id="tvOverview"></div><p class="tv-asof" id="tvAsOf">Loading metrics…</p></div>
+<div class="tv-pane" id="pane-debt">
+<div class="tv-bar-wrap"><div class="tv-bar-label"><span>Domestic share</span><strong id="domShareLbl">—</strong></div><div class="tv-track"><div class="tv-fill g" id="domShareBar" style="width:0%"></div></div></div>
+<div class="tv-bar-wrap"><div class="tv-bar-label"><span>External share</span><strong id="extShareLbl">—</strong></div><div class="tv-track"><div class="tv-fill r" id="extShareBar" style="width:0%"></div></div></div>
+<div class="tv-row"><span class="lbl">Domestic stock</span><span class="val" id="domTotal">—</span></div>
+<div class="tv-row"><span class="lbl">Of which reprofiled</span><span class="val" id="reprofiled">—</span></div>
+<div class="tv-row"><span class="lbl">External stock</span><span class="val" id="extTotal">—</span></div>
+<div class="tv-row"><span class="lbl">Multilateral (approx.)</span><span class="val" id="multiPct">—</span></div>
+<div class="tv-row"><span class="lbl">Bilateral (approx.)</span><span class="val" id="biPct">—</span></div>
+<p class="tv-note" id="debtNote"></p>
+</div>
+<div class="tv-pane" id="pane-interest">
+<div class="tv-row"><span class="lbl">Projected interest 2026/27</span><span class="val" id="intProjected">—</span></div>
+<div class="tv-row"><span class="lbl">≈ per day</span><span class="val" id="intDay">—</span></div>
+<div class="tv-row"><span class="lbl">Share of domestic revenue</span><span class="val" id="intRev">—</span></div>
+<div class="tv-row"><span class="lbl">Domestic interest</span><span class="val" id="intDom">—</span></div>
+<p class="tv-note" id="intNote"></p>
+</div>
+<div class="tv-pane" id="pane-inflation">
+<div class="tv-grid" style="margin-bottom:.5rem">
+<div class="tv-metric"><div class="k">Headline YoY</div><div class="v" id="cpiHead">—</div><div class="s" id="cpiPeriod"></div></div>
+<div class="tv-metric"><div class="k">Food</div><div class="v green" id="cpiFood">—</div></div>
+<div class="tv-metric"><div class="k">Non-food</div><div class="v amber" id="cpiNon">—</div></div>
+<div class="tv-metric"><div class="k">Month-on-month</div><div class="v" id="cpiMom">—</div></div>
+</div>
+<p class="tv-note" id="cpiNote"></p>
+</div>
+</div>
+</div>
+
 <div class="panel"><h3>Debt-to-GDP trend (2016–2025)</h3><div class="chart-box"><canvas id="debtChart"></canvas></div></div>
+
 <div class="panel" id="msePanel">
 <h3>Malawi Stock Exchange · Main Board</h3>
 <div class="mse-filters">
@@ -88,6 +110,7 @@ footer{text-align:center;font-size:.64rem;color:var(--footer);line-height:1.55;p
 <div class="mse-analysis" id="mseAnalysis"></div>
 <p class="mse-note">Updated monthly from official MSE session data via mse.json. Charts are indicative. Verify on mse.co.mw.</p>
 </div></div>
+
 <div class="briefing-card" id="briefingCard">
 <div class="briefing-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
 <div class="briefing-body">
@@ -96,7 +119,7 @@ footer{text-align:center;font-size:.64rem;color:var(--footer);line-height:1.55;p
 <div class="briefing-meta" id="briefingMeta"><span class="briefing-pill live">Auto-updating</span></div>
 </div></div>
 <section class="panel"><h3>Key recent coverage</h3><div class="news-list" id="newsList">Loading…</div></section>
-<footer>Sources: Treasury, RBM, NSO, IMF, World Bank, MSE, Nation, Reuters.<br>Debt clock +≈K90k/sec · MSE via mse.json (monthly) · briefing.json (daily) · news.json<br>Not official government data</footer>
+<footer>Sources: Treasury, RBM, NSO, IMF, World Bank, MSE, Nation, Reuters.<br>Debt clock +≈K90k/sec · metrics.json + mse.json (monthly) · briefing.json (daily) · news.json<br>Not official government data</footer>
 </div>
 <script>
 var root=document.documentElement;var saved=localStorage.getItem('mw-theme');
@@ -120,6 +143,21 @@ function indicativeHistory(price){var labels=['Jan 24','Jul 24','Jan 25','Jul 25
 function selectStock(ticker){var s=null;for(var i=0;i<mseStocks.length;i++)if(mseStocks[i].t===ticker){s=mseStocks[i];break}if(!s)return;activeTicker=ticker;var af=document.querySelector('.mse-filter.active');renderMseGrid(af?af.getAttribute('data-sector'):'all');document.getElementById('mseDetail').classList.add('open');document.getElementById('mseDetailTitle').textContent=s.t+' · '+s.name;document.getElementById('mseDetailMeta').textContent=s.sector+' · MSE Main Board'+(mseMetaUpdated?' · Session '+mseMetaUpdated:'');document.getElementById('mseDetailPrice').textContent='K'+formatPrice(s.price);var chgEl=document.getElementById('mseDetailChg');chgEl.textContent=chgText(s.chg)+' on day';chgEl.className='stock-chg '+chgClass(s.chg);document.getElementById('mseAnalysis').innerHTML=s.analysis||'';var hist=indicativeHistory(s.price),colors=getChartColors();if(mseChartInstance){mseChartInstance.destroy();mseChartInstance=null}if(typeof Chart==='undefined')return;mseChartInstance=new Chart(document.getElementById('mseChart').getContext('2d'),{type:'line',data:{labels:hist.labels,datasets:[{label:s.t,data:hist.data,borderColor:colors.line,backgroundColor:colors.fill,borderWidth:2,fill:true,tension:0.3,pointRadius:2,pointBackgroundColor:colors.line}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return ' K'+Number(c.parsed.y).toFixed(2)}}}},scales:{x:{grid:{color:colors.grid},ticks:{color:colors.tick,font:{size:10}}},y:{grid:{color:colors.grid},ticks:{color:colors.tick,font:{size:10},callback:function(v){return 'K'+Number(v).toLocaleString()}}}}}})}
 document.querySelectorAll('.mse-filter').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.mse-filter').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');renderMseGrid(btn.getAttribute('data-sector'))})});
 function loadMse(){fetch('mse.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('x');return r.json()}).then(function(data){mseStocks=data.stocks||[];mseMetaUpdated=data.updated||'';var note=document.querySelector('#msePanel .mse-note');if(note&&mseMetaUpdated)note.textContent='Prices as of '+mseMetaUpdated+' (MSE). Updated monthly from official session data. Charts are indicative — verify on mse.co.mw.';renderMseGrid(document.querySelector('.mse-filter.active').getAttribute('data-sector'))}).catch(function(){document.getElementById('mseGrid').innerHTML='<p style="font-size:0.78rem;color:var(--muted)">MSE data will appear when mse.json is available.</p>'})}loadMse();
+
+document.querySelectorAll('.tv-tab').forEach(function(tab){tab.addEventListener('click',function(){document.querySelectorAll('.tv-tab').forEach(function(t){t.classList.remove('active')});document.querySelectorAll('.tv-pane').forEach(function(p){p.classList.remove('active')});tab.classList.add('active');var pane=document.getElementById('pane-'+tab.getAttribute('data-pane'));if(pane)pane.classList.add('active')})});
+function toneClass(t){if(t==='red'||t==='green'||t==='amber')return t;return ''}
+function loadMetrics(){fetch('metrics.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('x');return r.json()}).then(function(data){var ov=data.overview||[];var grid=document.getElementById('tvOverview');if(grid){var h='';ov.forEach(function(m){h+='<div class="tv-metric"><div class="k">'+m.label+'</div><div class="v '+toneClass(m.tone)+'">'+m.value+'</div><div class="s">'+(m.sub||'')+'</div></div>'});grid.innerHTML=h}var asof=document.getElementById('tvAsOf');if(asof)asof.textContent=(data.as_of||'')+(data.updated?' · Updated '+data.updated:'');
+var dm=data.debt_mix||{};var set=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v};
+set('domShareLbl',dm.domestic_share_pct!=null?dm.domestic_share_pct+'%':'—');set('extShareLbl',dm.external_share_pct!=null?dm.external_share_pct+'%':'—');
+var db=document.getElementById('domShareBar');if(db)db.style.width=(dm.domestic_share_pct||0)+'%';var eb=document.getElementById('extShareBar');if(eb)eb.style.width=(dm.external_share_pct||0)+'%';
+set('domTotal',dm.domestic_total||'—');set('reprofiled',dm.reprofiled||'—');set('extTotal',dm.external_total||'—');
+set('multiPct',dm.external_multilateral_pct!=null?'~'+dm.external_multilateral_pct+'%':'—');set('biPct',dm.external_bilateral_pct!=null?'~'+dm.external_bilateral_pct+'%':'—');
+var dn=document.getElementById('debtNote');if(dn)dn.textContent=[dm.reprofiled_note,dm.external_note].filter(Boolean).join(' · ');
+var it=data.interest||{};set('intProjected',it.projected||'—');set('intDay',it.per_day||'—');set('intRev',it.of_revenue_pct!=null?'~'+it.of_revenue_pct+'%':'—');set('intDom',it.domestic_interest||'—');
+var inn=document.getElementById('intNote');if(inn)inn.textContent=it.note||'';
+var inf=data.inflation||{};set('cpiHead',inf.headline!=null?inf.headline+'%':'—');set('cpiFood',inf.food!=null?inf.food+'%':'—');set('cpiNon',inf.non_food!=null?inf.non_food+'%':'—');set('cpiMom',inf.mom!=null?inf.mom+'%':'—');set('cpiPeriod',inf.period||'');
+var cn=document.getElementById('cpiNote');if(cn)cn.textContent=inf.note||''}).catch(function(){var asof=document.getElementById('tvAsOf');if(asof)asof.textContent='Metrics unavailable — check metrics.json'})}
+loadMetrics();
 </script>
 </body>
 </html>
