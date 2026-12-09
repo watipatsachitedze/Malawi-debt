@@ -118,25 +118,7 @@
       color: var(--muted); font-weight: 600; margin-bottom: 0.9rem;
     }
 
-    .ring-section {
-      display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 0.9rem; margin-bottom: 1rem;
-    }
-    @media (max-width: 600px) { .ring-section { grid-template-columns: 1fr; } }
-    .ring-wrap { display: flex; align-items: center; justify-content: center; min-height: 145px; }
-    .ring {
-      width: 132px; height: 132px; border-radius: 50%;
-      background: conic-gradient(var(--red) 0deg calc(93.2 * 3.6deg), var(--ring-track) calc(93.2 * 3.6deg) 360deg);
-      display: grid; place-items: center; position: relative;
-    }
-    .ring::after {
-      content: ''; width: 94px; height: 94px; border-radius: 50%;
-      background: var(--surface); position: absolute;
-    }
-    .ring-value { position: relative; z-index: 1; text-align: center; }
-    .ring-value strong { display: block; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.04em; color: var(--red); }
-    .ring-value span { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
-
-    .bars { display: flex; flex-direction: column; gap: 1.05rem; justify-content: center; height: 100%; }
+    .bars { display: flex; flex-direction: column; gap: 1.05rem; }
     .bar-group label {
       display: flex; justify-content: space-between; font-size: 0.74rem;
       margin-bottom: 0.32rem; color: var(--muted);
@@ -225,7 +207,7 @@
       <div class="hero-label">Estimated public debt</div>
       <div class="clock-face">
         <div class="clock-main">
-          <span class="clock-prefix">K</span><span class="clock-digits" id="debtClock">24.329</span><span class="clock-suffix">tn</span>
+          <span class="clock-prefix">K</span><span class="clock-digits" id="debtClock">24.329000</span><span class="clock-suffix">tn</span>
         </div>
         <div class="clock-add" id="addPop">+90,000</div>
       </div>
@@ -256,29 +238,16 @@
       </div>
     </div>
 
-    <div class="ring-section">
-      <div class="panel">
-        <h3>Debt-to-GDP</h3>
-        <div class="ring-wrap">
-          <div class="ring">
-            <div class="ring-value">
-              <strong>93.2%</strong>
-              <span>of GDP</span>
-            </div>
-          </div>
+    <div class="panel">
+      <h3>Composition</h3>
+      <div class="bars">
+        <div class="bar-group">
+          <label><span>Debt / GDP</span><strong>93.2%</strong></label>
+          <div class="track"><div class="fill r"></div></div>
         </div>
-      </div>
-      <div class="panel">
-        <h3>Composition</h3>
-        <div class="bars">
-          <div class="bar-group">
-            <label><span>Debt / GDP</span><strong>93.2%</strong></label>
-            <div class="track"><div class="fill r"></div></div>
-          </div>
-          <div class="bar-group">
-            <label><span>Domestic share (approx.)</span><strong>~80%</strong></label>
-            <div class="track"><div class="fill g"></div></div>
-          </div>
+        <div class="bar-group">
+          <label><span>Domestic share (approx.)</span><strong>~80%</strong></label>
+          <div class="track"><div class="fill g"></div></div>
         </div>
       </div>
     </div>
@@ -315,7 +284,7 @@
 
     <footer>
       Sources: Ministry of Finance / Treasury statements, Reserve Bank of Malawi, NSO, IMF & World Bank reports, Nation, Nyasa Times, Reuters.<br>
-      Debt clock is an estimate. Daily briefing updates automatically via briefing.json.<br>
+      Debt clock is an estimate. Daily briefing via briefing.json · Coverage via news.json (major headlines only).<br>
       Not official government data · For information only
     </footer>
   </div>
@@ -334,7 +303,7 @@
     });
 
     const base = 24.329;
-    const perSecond = 0.0000018;
+    const perSecond = 0.0000045;
     let t0 = Date.now();
     const clockEl = document.getElementById('debtClock');
     const addEl = document.getElementById('addPop');
@@ -342,7 +311,7 @@
     function tickDebt() {
       const elapsed = (Date.now() - t0) / 1000;
       const val = base + elapsed * perSecond;
-      clockEl.textContent = val.toFixed(3);
+      clockEl.textContent = val.toFixed(6);
       if (Math.random() < 0.07) {
         clockEl.classList.add('tick');
         addEl.classList.add('visible');
@@ -441,7 +410,6 @@
       const titleEl = document.getElementById('briefingTitle');
       const contentEl = document.getElementById('briefingContent');
       const metaEl = document.getElementById('briefingMeta');
-      const newsEl = document.getElementById('newsList');
 
       try {
         const res = await fetch('briefing.json?t=' + Date.now());
@@ -478,20 +446,6 @@
           <span class="briefing-pill live">Updated ${data.date || 'today'}</span>
           <span class="briefing-pill">Daily briefing</span>
         `;
-
-        if (data.links?.length && newsEl) {
-          newsEl.innerHTML = data.links.map(link => {
-            const src = (link.source || '').toLowerCase();
-            const srcClass = src.includes('reuters') || src.includes('bloomberg') ? 'intl' : 'local';
-            return `
-              <a class="news-item" href="${link.url}" target="_blank" rel="noopener">
-                <div class="news-meta">
-                  <span class="news-source ${srcClass}">${link.source || 'Source'}</span>
-                </div>
-                <div class="news-title">${link.title}</div>
-              </a>`;
-          }).join('');
-        }
       } catch (err) {
         contentEl.innerHTML = `
           <p><strong>Domestic debt reprofiling of K10.98 trillion remains the central fiscal development.</strong></p>
@@ -502,6 +456,37 @@
     }
 
     loadBriefing();
+
+    async function loadNews() {
+      const newsEl = document.getElementById('newsList');
+      if (!newsEl) return;
+      try {
+        const res = await fetch('news.json?t=' + Date.now());
+        if (!res.ok) throw new Error('No news file');
+        const data = await res.json();
+        const items = data.items || data.links || [];
+        if (!items.length) {
+          newsEl.innerHTML = '<p style="font-size:0.78rem;color:var(--muted)">No major headlines at the moment.</p>';
+          return;
+        }
+        newsEl.innerHTML = items.map(link => {
+          const src = (link.source || '').toLowerCase();
+          const srcClass = src.includes('reuters') || src.includes('bloomberg') ? 'intl' : 'local';
+          const date = link.date ? `<span style="font-size:0.58rem;color:var(--muted);margin-left:0.35rem">${link.date}</span>` : '';
+          return `
+            <a class="news-item" href="${link.url}" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="news-source ${srcClass}">${link.source || 'Source'}</span>${date}
+              </div>
+              <div class="news-title">${link.title}</div>
+            </a>`;
+        }).join('');
+      } catch (err) {
+        newsEl.innerHTML = '<p style="font-size:0.78rem;color:var(--muted)">Coverage list will appear when major headlines are available.</p>';
+      }
+    }
+
+    loadNews();
   </script>
 </body>
 </html>
