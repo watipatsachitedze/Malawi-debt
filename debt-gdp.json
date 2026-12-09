@@ -1,0 +1,7 @@
+{
+  "updated": "2026-12-09",
+  "source": "Treasury / IMF / World Bank staff estimates",
+  "note": "Updated yearly when official year-end debt-to-GDP is published.",
+  "years": ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+  "ratios": [37, 41, 48, 54, 67, 76, 82, 87, 90, 93.2]
+}
