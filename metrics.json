@@ -37,5 +37,12 @@
     "mom": 1.5,
     "period": "NSO · Oct 2026",
     "note": "Non-food (energy, transport, housing) is the main driver."
+  },
+  "debt_to_gdp": {
+    "updated": "2026-12-09",
+    "as_of": "End-2025",
+    "source": "Treasury / IMF DSA estimates",
+    "years": ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+    "ratios": [37, 41, 48, 54, 67, 76, 82, 87, 90, 93.2]
   }
 }
