@@ -44,5 +44,15 @@
     "source": "Treasury / IMF DSA estimates",
     "years": ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
     "ratios": [37, 41, 48, 54, 67, 76, 82, 87, 90, 93.2]
+  },
+  "daily_flow": {
+    "updated": "2026-12-09",
+    "note": "Illustrative day rates from the 2026/27 interest bill (~K2.79tn) and interest ≈42% of domestic revenue. Not official daily cash accounts.",
+    "interest_per_year_kwacha": 2790000000000,
+    "interest_per_day_kwacha": 7643835616,
+    "revenue_share_of_interest_pct": 42,
+    "revenue_per_day_kwacha": 18200084800,
+    "interest_next_30d_kwacha": 229315068493,
+    "interest_next_365d_kwacha": 2790000000000
   }
 }
