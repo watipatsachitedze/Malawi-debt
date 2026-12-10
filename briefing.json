@@ -1,47 +1,56 @@
 {
-  "date": "2026-12-09",
-  "title": "Daily Economics Briefing — 9 December 2026",
-  "headline": "Domestic debt reprofiling of K10.98 trillion is the dominant near-term fiscal development, with expected quarterly debt-service relief of more than K200 billion.",
+  "date": "2026-12-10",
+  "title": "Daily Economics Briefing — 10 December 2026",
+  "headline": "Fiscal discipline will determine whether the K10.98 trillion domestic debt reprofiling delivers lasting relief, as inflation eases modestly to 18.6% and recovery remains constrained by FX shortages.",
   "sections": {
     "debt_fiscal": [
-      "Public debt remains elevated at approximately K24.3 trillion (≈93% of GDP).",
-      "Domestic debt dominates the stock; the recent reprofiling covers K10.98 tn (about 80% of domestic debt).",
-      "Average interest on the restructured notes is reported to fall from ~31% to ~16%.",
-      "Expected quarterly interest savings > K200 bn from Q4 2026; cumulative relief > K3.4 tn through 2030 (Treasury / press reports).",
-      "Interest burden remains high (interest payments still rising year-on-year in H1 2026/27 data)."
+      "Public debt stock stood at approximately K24 trillion at end-2025 (≈90–93% of GDP); domestic debt ~K16 trillion (about 65% of total).",
+      "Completed reprofiling covers K10.98 trillion (79.2% of domestic debt / Treasury notes issued before end-2025 held by banks, RBM and Discount House).",
+      "Average maturity extended from 4.97 years to 9.70 years; weighted average interest rate reduced from 31.24% to 15.98%.",
+      "Expected to cut scheduled debt-service payments by more than K200 billion per quarter on average from Q4 2026 to Q4 2030 (cumulative relief ~K3.4 trillion versus prior schedule).",
+      "Interest burden remains high: K2.79 trillion allocated for interest in the 2026/27 budget (~42–43% of projected revenue); H1 FY (Apr–Sep) interest payments reached K1.29 trillion.",
+      "Economists stress that reprofiling is not debt forgiveness; success depends on sustained fiscal discipline, stronger revenue collection and controlled spending."
     ],
     "macro": [
-      "Inflation still elevated in the high teens (latest prints around 18–19%).",
-      "Growth outlook constrained by debt service, FX scarcity and agricultural risks.",
-      "Reserves remain thin (commonly cited near 2–2.5 months of import cover)."
+      "Headline inflation eased to 18.6% year-on-year in October 2026 (from 19.4% in September), driven by non-food prices; food inflation edged up to 12.8% from 12.5%.",
+      "2027 growth forecasts vary widely: Bridgepath Capital 1.8–3.8%, World Bank 2.8%, AfDB 3.3%, EIU 2.3%, Oxford Economics 0.2% (citing currency risks and possible El Niño impact on agriculture).",
+      "Official kwacha selling rate around K1,751 per USD (as of 9 December); FX shortages persist and reserves remain thin (frequently cited below safe import-cover levels).",
+      "RBM policy rate held at 24%; commercial banks’ reference rate rose to about 22.7% for November 2026."
     ],
     "institutions": [
-      "Ministry of Finance / Treasury leading the domestic debt reprofiling under the National Economic Recovery Plan.",
-      "RBM data show the fiscal deficit narrowed sharply in H1 of the fiscal year, though interest costs remain elevated.",
-      "IMF and World Bank engagement continues; programme monitoring and external financing remain critical."
+      "Ministry of Finance presents the reprofiling as creating fiscal space for essential services and supporting negotiations for a new IMF programme.",
+      "IMF previous ECF (approved 2023) lapsed in May 2025 after incomplete reviews; October 2026 staff visit noted progress on debt-reduction measures but no staff-level agreement announced; emphasis on protecting social spending and financial-sector stability.",
+      "RBM maintains tight monetary stance; publishes latest inflation, FX rates and liquidity data; government securities still account for a large share of banking-sector assets (~39% in mid-2026 report).",
+      "Government moving to reform state-owned enterprises (performance assessments via Malawi Development Corporation Holdings) and tighten cash management through the Treasury Single Account to reduce fiscal risks and domestic borrowing dependence.",
+      "World Bank and IMF provided technical support for the domestic reprofiling exercise; earlier World Bank Economic Monitor had called for action on high domestic interest costs."
     ]
   },
   "links": [
     {
-      "title": "Treasury restructures K10.98 trillion domestic debt",
-      "url": "https://mwnation.com/treasury-restructures-k10-98-trillion-domestic-debt/",
+      "title": "Fiscal discipline will determine debt reprofiling success",
+      "url": "https://mwnation.com/fiscal-discipline-will-determine-debt-reprofiling-success/",
       "source": "Nation"
     },
     {
-      "title": "Malawi to extend repayment periods on about $6.4bn of domestic debt",
-      "url": "https://www.reuters.com/world/africa/malawi-extend-repayment-periods-about-64bn-domestic-debt-2026-12-04/",
-      "source": "Reuters"
-    },
-    {
-      "title": "Mwanamvekha: K200bn debt relief is the first step",
-      "url": "https://www.nyasatimes.com/mwanamvekha-k200bn-debt-relief-is-the-first-step-to-fixing-malawis-finances/",
+      "title": "Malawi’s recovery stalls as inflation, debt and forex shortages persist, says Bridgepath report",
+      "url": "https://www.nyasatimes.com/malawis-recovery-stalls-as-inflation-debt-and-forex-shortages-persist-says-bridgepath-report/",
       "source": "Nyasa Times"
     },
     {
-      "title": "Fiscal deficit narrows by 60.8% in H1 — RBM data",
-      "url": "https://mwnation.com/fiscal-deficit-narrows-by-60-8-in-h1-rbm-data/",
+      "title": "Debt relief hinges on reforms, experts say",
+      "url": "https://times.mw/debt-relief-hinges-on-reforms-experts-say/",
+      "source": "Times Group"
+    },
+    {
+      "title": "Malawi to extend repayment periods on about $6.4 billion of domestic debt",
+      "url": "https://www.reuters.com/world/africa/malawi-extend-repayment-periods-about-64-billion-domestic-debt-2026-12-04/",
+      "source": "Reuters"
+    },
+    {
+      "title": "Govt targets SoEs to curb fiscal risks",
+      "url": "https://mwnation.com/govt-targets-soes-to-curb-fiscal-risks/",
       "source": "Nation"
     }
   ],
-  "sources_checked": ["Nation Online", "Nyasa Times", "Reuters", "RBM", "Ministry of Finance statements"]
+  "sources_checked": ["Nation Online", "Nyasa Times", "Times Group", "Reuters", "Bridgepath Capital", "RBM", "Ministry of Finance", "World Bank", "IMF"]
 }
