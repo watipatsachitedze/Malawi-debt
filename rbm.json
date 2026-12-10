@@ -1,0 +1,64 @@
+{
+  "updated": "2026-12-10",
+  "as_of": "MPC Oct 2026 · rates & reserves latest available",
+  "source": "Reserve Bank of Malawi (rbm.mw) · MPC statements",
+  "source_url": "https://www.rbm.mw/",
+  "sentiment": {
+    "stance": "Restrictive / hold",
+    "tone": "amber",
+    "summary": "MPC kept the Policy Rate at 24% (Oct 2026) while raising the Lombard Rate to 26% to tighten liquidity management. Inflation is easing but still far above the 5% medium-term objective; growth remains subdued. Stance balances disinflation against weak private credit and forex pressure.",
+    "next_mpc": "28–29 January 2027"
+  },
+  "policy": {
+    "policy_rate": 24.0,
+    "policy_rate_effective": "Mar 2026 (held Oct 2026)",
+    "lombard_rate": 26.0,
+    "lombard_note": "Raised to +2.0 pp above Policy Rate (from +0.2 pp)",
+    "lrr_local": 12.0,
+    "lrr_fx": 3.75,
+    "reference_rate": 20.80,
+    "reference_effective": "Aug 2026"
+  },
+  "market_rates": {
+    "lending_min": 20.80,
+    "lending_max": 31.80,
+    "savings_deposit": 4.27,
+    "savings_note": "Indicative; last published Oct 2023 on RBM site",
+    "interbank_note": "Interbank has traded outside the previous narrow corridor; Lombard facility usage elevated"
+  },
+  "reserves": {
+    "fx_gross_usd_m": null,
+    "fx_note": "Official reserves remain under pressure and below comfortable import-cover levels; fuel and forex shortages persist in late 2026.",
+    "import_cover_months": "~1.3 (recent reports)",
+    "gold": null,
+    "gold_note": "No recent public gold stockpile figure published by RBM in the latest releases reviewed.",
+    "liquidity_note": "Excess reserves tightened; average recourse to Lombard facility rose sharply in the period before the Oct MPC."
+  },
+  "inflation_context": {
+    "headline_latest": 18.6,
+    "headline_period": "Oct 2026 (NSO / site metrics)",
+    "q3_2026": 20.1,
+    "projection_2026": 22.0,
+    "projection_2027": 20.0,
+    "target": 5.0
+  },
+  "exchange": {
+    "usd_mid_approx": 1734,
+    "usd_buying": 1717.02,
+    "usd_selling": 1751.00,
+    "as_of": "10 Dec 2026 (RBM published rates)"
+  },
+  "highlights": [
+    "Policy Rate held at 24% — highest in the region, prioritising inflation control",
+    "Lombard Rate lifted to 26% to strengthen the operational framework and liquidity management",
+    "Headline inflation still ~4× the 5% medium-term objective despite sequential declines",
+    "Forex reserves and import cover remain the binding constraint on growth and fuel supply"
+  ],
+  "briefings": [
+    {
+      "date": "2026-10-28",
+      "title": "MPC Statement – Fourth Meeting 2026",
+      "text": "Maintained Policy Rate at 24.0%. Raised Lombard Rate to 26.0% (+2.0 pp spread). LRR unchanged (12% local / 3.75% FX). Next meeting Jan 2027."
+    }
+  ]
+}
