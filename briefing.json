@@ -1,40 +1,44 @@
 {
-  "date": "2026-12-10",
-  "title": "Daily Economics Briefing — 10 December 2026",
-  "headline": "Fiscal discipline will determine whether the K10.98 trillion domestic debt reprofiling delivers lasting relief, as inflation eases modestly to 18.6% and recovery remains constrained by FX shortages.",
+  "date": "2026-12-11",
+  "title": "Daily Economics Briefing — 11 December 2026",
+  "headline": "Q3 2026 fiscal deficit widened to K536.6 billion as domestic debt reprofiling of K10.98 trillion aims to ease interest burden, while inflation moderated to 18.6% in October.",
   "sections": {
     "debt_fiscal": [
-      "Public debt stock stood at approximately K24 trillion at end-2025 (≈90–93% of GDP); domestic debt ~K16 trillion (about 65% of total).",
-      "Completed reprofiling covers K10.98 trillion (79.2% of domestic debt / Treasury notes issued before end-2025 held by banks, RBM and Discount House).",
-      "Average maturity extended from 4.97 years to 9.70 years; weighted average interest rate reduced from 31.24% to 15.98%.",
-      "Expected to cut scheduled debt-service payments by more than K200 billion per quarter on average from Q4 2026 to Q4 2030 (cumulative relief ~K3.4 trillion versus prior schedule).",
-      "Interest burden remains high: K2.79 trillion allocated for interest in the 2026/27 budget (~42–43% of projected revenue); H1 FY (Apr–Sep) interest payments reached K1.29 trillion.",
-      "Economists stress that reprofiling is not debt forgiveness; success depends on sustained fiscal discipline, stronger revenue collection and controlled spending."
+      "Public debt stock approximately K24 trillion at end-2025 (≈90–93% of GDP); domestic ≈K16 trillion (about 65% of total).",
+      "Completed reprofiling covers K10.98 trillion (79.2% of domestic debt / eligible Treasury notes pre-end-2025 held by banks, RBM and Discount House).",
+      "Average maturity extended from 4.97 to 9.70 years; average interest rate cut from 31.24% to 15.98%.",
+      "Projected to reduce scheduled debt-service by more than K200 billion per quarter on average from Q4 2026 to Q4 2030 (cumulative relief ~K3.4 trillion vs prior schedule).",
+      "Q3 2026 fiscal deficit reached K536.6 billion (1.7% of GDP); spending K2.29 trillion against revenue and grants of K1.75 trillion (RBM Financial and Economic Review).",
+      "Interest burden remains elevated: K2.79 trillion budgeted for 2026/27; ~K2 trillion paid in first nine months of 2026. Analysts note reprofiling is not forgiveness and requires fiscal discipline."
     ],
     "macro": [
-      "Headline inflation eased to 18.6% year-on-year in October 2026 (from 19.4% in September), driven by non-food prices; food inflation edged up to 12.8% from 12.5%.",
-      "2027 growth forecasts vary widely: Bridgepath Capital 1.8–3.8%, World Bank 2.8%, AfDB 3.3%, EIU 2.3%, Oxford Economics 0.2% (citing currency risks and possible El Niño impact on agriculture).",
-      "Official kwacha selling rate around K1,751 per USD (as of 9 December); FX shortages persist and reserves remain thin (frequently cited below safe import-cover levels).",
-      "RBM policy rate held at 24%; commercial banks’ reference rate rose to about 22.7% for November 2026."
+      "Headline inflation eased to 18.6% y/y in October 2026 (from 19.4% in September), mainly non-food; food inflation edged up to 12.8% from 12.5%.",
+      "2027 growth forecasts remain modest and divergent: World Bank 2.8%, AfDB 3.3%, Bridgepath range 1.8–3.8%, with some more pessimistic outlooks citing FX and weather risks.",
+      "Official USD selling rate around K1,751 (early December); FX shortages and thin reserves (often below 3 months import cover) continue to constrain imports and activity.",
+      "RBM policy rate held at 24% (Lombard rate adjusted higher in October); monetary stance remains tight to support disinflation."
     ],
     "institutions": [
-      "Ministry of Finance presents the reprofiling as creating fiscal space for essential services and supporting negotiations for a new IMF programme.",
-      "IMF previous ECF (approved 2023) lapsed in May 2025 after incomplete reviews; October 2026 staff visit noted progress on debt-reduction measures but no staff-level agreement announced; emphasis on protecting social spending and financial-sector stability.",
-      "RBM maintains tight monetary stance; publishes latest inflation, FX rates and liquidity data; government securities still account for a large share of banking-sector assets (~39% in mid-2026 report).",
-      "Government moving to reform state-owned enterprises (performance assessments via Malawi Development Corporation Holdings) and tighten cash management through the Treasury Single Account to reduce fiscal risks and domestic borrowing dependence.",
-      "World Bank and IMF provided technical support for the domestic reprofiling exercise; earlier World Bank Economic Monitor had called for action on high domestic interest costs."
+      "Ministry of Finance presents reprofiling as creating space for essential services and supporting path toward a new IMF programme.",
+      "IMF previous ECF lapsed in May 2025; October 2026 staff mission noted progress on debt measures but no staff-level agreement; stresses protection of social spending and financial stability.",
+      "World Bank and IMF provided technical support for the domestic reprofiling; World Bank Economic Monitor has highlighted need to address high domestic interest costs.",
+      "RBM data underpin latest fiscal and inflation figures; government securities remain a large share of banking assets (~39% mid-2026)."
     ]
   },
   "links": [
     {
-      "title": "Fiscal discipline will determine debt reprofiling success",
-      "url": "https://mwnation.com/fiscal-discipline-will-determine-debt-reprofiling-success/",
-      "source": "Nation"
+      "title": "Government deficit widens to K536.6bn",
+      "url": "https://times.mw/government-deficit-widens-to-k536-6bn/",
+      "source": "Times Group"
     },
     {
       "title": "Malawi’s recovery stalls as inflation, debt and forex shortages persist, says Bridgepath report",
       "url": "https://www.nyasatimes.com/malawis-recovery-stalls-as-inflation-debt-and-forex-shortages-persist-says-bridgepath-report/",
       "source": "Nyasa Times"
+    },
+    {
+      "title": "Fiscal discipline will determine debt reprofiling success",
+      "url": "https://mwnation.com/fiscal-discipline-will-determine-debt-reprofiling-success/",
+      "source": "Nation"
     },
     {
       "title": "Debt relief hinges on reforms, experts say",
@@ -45,12 +49,7 @@
       "title": "Malawi to extend repayment periods on about $6.4 billion of domestic debt",
       "url": "https://www.reuters.com/world/africa/malawi-extend-repayment-periods-about-64-billion-domestic-debt-2026-12-04/",
       "source": "Reuters"
-    },
-    {
-      "title": "Govt targets SoEs to curb fiscal risks",
-      "url": "https://mwnation.com/govt-targets-soes-to-curb-fiscal-risks/",
-      "source": "Nation"
     }
   ],
-  "sources_checked": ["Nation Online", "Nyasa Times", "Times Group", "Reuters", "Bridgepath Capital", "RBM", "Ministry of Finance", "World Bank", "IMF"]
+  "sources_checked": ["Times Group", "Nyasa Times", "Nation Online", "Reuters", "Bloomberg", "RBM", "Ministry of Finance", "IMF", "World Bank", "Bridgepath Capital"]
 }
