@@ -1,1 +1,41 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Malawi Debt</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme=light]{--bg:#f4f4f5;--surface:#fff;--surface2:#f0f0f2;--border:rgba(0,0,0,.07);--text:#18181b;--muted:#71717a;--red:#dc2626;--green:#16a34a;--amber:#d97706;--bar-track:#e4e4e7;--footer:#a1a1aa}
+[data-theme=dark]{--bg:#09090b;--surface:#131316;--surface2:#1a1a1f;--border:rgba(255,255,255,.06);--text:#fafafa;--muted:#71717a;--red:#ef4444;--green:#22c55e;--amber:#f59e0b;--bar-track:#1a1a1f;--footer:#3f3f46}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:1.5rem 1.15rem 2.75rem}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem}
+.brand{display:flex;align-items:center;gap:.6rem}
+.brand-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(145deg,#ef4444,#991b1b);display:grid;place-items:center;font-weight:800;font-size:.65rem;color:#fff}
+.hero{text-align:center;margin-bottom:2rem}
+.clock-digits{font-size:clamp(2.4rem,7.5vw,3.7rem);font-weight:800;letter-spacing:-.04em}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.25rem;margin-bottom:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="brand-icon">MW</div><div><h1>Malawi Debt</h1><p>Public debt tracker</p></div></div>
+<span style="font-size:.7rem;color:var(--muted)">Restoring full version…</span></header>
+<section class="hero">
+<div style="font-size:.7rem;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem">Estimated public debt</div>
+<div class="clock-digits" id="debtClock">24.329000</div>
+<div style="font-size:.75rem;color:var(--red);margin-top:.4rem">+90,000 every second</div>
+</section>
+<div class="panel">
+<p style="font-size:.85rem;color:var(--muted)">The full interactive site is being restored and redesigned. Core data files (metrics, briefing, MSE, RBM) remain intact. Please refresh in a short while for the complete experience.</p>
+<p style="font-size:.8rem;margin-top:1rem"><a href="https://github.com/watipatsachitedze/Malawi-debt" style="color:var(--red)">View repo</a></p>
+</div>
+</div>
+<script>
+var base=24329000000000,per=90000,t0=Date.now();
+function tick(){document.getElementById("debtClock").textContent=((base+(Date.now()-t0)/1000*per)/1e12).toFixed(6)}tick();setInterval(tick,100);
+</script>
+</body>
+</html>
