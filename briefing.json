@@ -1,30 +1,51 @@
 {
-  "date": "2026-12-11",
-  "title": "Daily Economics Briefing — 11 December 2026",
-  "headline": "Q3 2026 fiscal deficit widened to K536.6 billion as domestic debt reprofiling of K10.98 trillion aims to ease interest burden, while inflation moderated to 18.6% in October.",
+  "date": "2026-12-12",
+  "title": "Daily Economics Briefing — 12 December 2026",
+  "headline": "Domestic debt reprofiling of K10.98 trillion aims to ease interest costs while a $3.6 billion annual development financing gap and acute forex shortages continue to constrain public services and growth.",
   "sections": {
     "debt_fiscal": [
       "Public debt stock approximately K24 trillion at end-2025 (≈90–93% of GDP); domestic ≈K16 trillion (about 65% of total).",
       "Completed reprofiling covers K10.98 trillion (79.2% of domestic debt / eligible Treasury notes pre-end-2025 held by banks, RBM and Discount House).",
       "Average maturity extended from 4.97 to 9.70 years; average interest rate cut from 31.24% to 15.98%.",
-      "Projected to reduce scheduled debt-service by more than K200 billion per quarter on average from Q4 2026 to Q4 2030 (cumulative relief ~K3.4 trillion vs prior schedule).",
+      "Projected to reduce scheduled debt-service by more than K200 billion per quarter on average from Q4 2026 to Q4 2030 (cumulative relief ~K3.4 trillion vs prior schedule). Not a principal reduction; success depends on fiscal discipline.",
       "Q3 2026 fiscal deficit reached K536.6 billion (1.7% of GDP); spending K2.29 trillion against revenue and grants of K1.75 trillion (RBM Financial and Economic Review).",
-      "Interest burden remains elevated: K2.79 trillion budgeted for 2026/27; ~K2 trillion paid in first nine months of 2026. Analysts note reprofiling is not forgiveness and requires fiscal discipline."
+      "Interest burden remains elevated: K2.79 trillion budgeted for 2026/27; ~K2 trillion paid in first nine months of 2026.",
+      "World Bank and AfDB estimate annual development financing needs at $4.5 billion, leaving a gap of about $3.6 billion amid high debt service and declining aid."
     ],
     "macro": [
-      "Headline inflation eased to 18.6% y/y in October 2026 (from 19.4% in September), mainly non-food; food inflation edged up to 12.8% from 12.5%.",
+      "Headline inflation eased to 18.6% y/y in October 2026 (from 19.4% in September), mainly non-food; food inflation edged up to 12.8% from 12.5%. November CPI due mid-December.",
+      "Maize prices rose about 9% in November, exceeding year-ago levels for the first time in 2026, linked to kwacha weakness and import costs (Ifpri data).",
       "2027 growth forecasts remain modest and divergent: World Bank 2.8%, AfDB 3.3%, Bridgepath range 1.8–3.8%, with some more pessimistic outlooks citing FX and weather risks.",
-      "Official USD selling rate around K1,751 (early December); FX shortages and thin reserves (often below 3 months import cover) continue to constrain imports and activity.",
-      "RBM policy rate held at 24% (Lombard rate adjusted higher in October); monetary stance remains tight to support disinflation."
+      "Official USD selling rate around K1,751 (early/mid-December); FX shortages and thin reserves continue to constrain imports, with impacts on health supplies and other essentials."
     ],
     "institutions": [
       "Ministry of Finance presents reprofiling as creating space for essential services and supporting path toward a new IMF programme.",
       "IMF previous ECF lapsed in May 2025; October 2026 staff mission noted progress on debt measures but no staff-level agreement; stresses protection of social spending and financial stability.",
-      "World Bank and IMF provided technical support for the domestic reprofiling; World Bank Economic Monitor has highlighted need to address high domestic interest costs.",
-      "RBM data underpin latest fiscal and inflation figures; government securities remain a large share of banking assets (~39% mid-2026)."
+      "World Bank and IMF provided technical support for the domestic reprofiling. World Bank announced a $670 million regional irrigation financing package (Africa RISE) benefiting Malawi and others.",
+      "RBM data underpin latest fiscal and inflation figures; government securities remain a large share of banking assets (~39% mid-2026). Policy rate held at 24%."
     ]
   },
   "links": [
+    {
+      "title": "Development projects face $3bn funding gap",
+      "url": "https://times.mw/development-projects-face-3bn-funding-gap/",
+      "source": "Times Group"
+    },
+    {
+      "title": "Dollar crunch pushes Malawi's health system to the brink",
+      "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/dollar-crunch-pushes-malawis-health-system-brink-2026-12-11/",
+      "source": "Reuters"
+    },
+    {
+      "title": "Malawi to benefit from $670m World Bank irrigation package",
+      "url": "https://mbc.mw/malawi-to-benefit-from-670m-world-bank-irrigation-package/",
+      "source": "MBC"
+    },
+    {
+      "title": "Maize prices up 9% in November",
+      "url": "https://mwnation.com/maize-prices-up-9-in-november/",
+      "source": "Nation"
+    },
     {
       "title": "Government deficit widens to K536.6bn",
       "url": "https://times.mw/government-deficit-widens-to-k536-6bn/",
@@ -34,22 +55,7 @@
       "title": "Malawi’s recovery stalls as inflation, debt and forex shortages persist, says Bridgepath report",
       "url": "https://www.nyasatimes.com/malawis-recovery-stalls-as-inflation-debt-and-forex-shortages-persist-says-bridgepath-report/",
       "source": "Nyasa Times"
-    },
-    {
-      "title": "Fiscal discipline will determine debt reprofiling success",
-      "url": "https://mwnation.com/fiscal-discipline-will-determine-debt-reprofiling-success/",
-      "source": "Nation"
-    },
-    {
-      "title": "Debt relief hinges on reforms, experts say",
-      "url": "https://times.mw/debt-relief-hinges-on-reforms-experts-say/",
-      "source": "Times Group"
-    },
-    {
-      "title": "Malawi to extend repayment periods on about $6.4 billion of domestic debt",
-      "url": "https://www.reuters.com/world/africa/malawi-extend-repayment-periods-about-64-billion-domestic-debt-2026-12-04/",
-      "source": "Reuters"
     }
   ],
-  "sources_checked": ["Times Group", "Nyasa Times", "Nation Online", "Reuters", "Bloomberg", "RBM", "Ministry of Finance", "IMF", "World Bank", "Bridgepath Capital"]
+  "sources_checked": ["Times Group", "Nyasa Times", "Nation Online", "Reuters", "MBC", "RBM", "Ministry of Finance", "IMF", "World Bank", "Bridgepath Capital", "Ifpri"]
 }
