@@ -1,50 +1,46 @@
 {
-  "date": "2026-12-12",
-  "title": "Daily Economics Briefing — 12 December 2026",
-  "headline": "Domestic debt reprofiling of K10.98 trillion aims to ease interest costs while a $3.6 billion annual development financing gap and acute forex shortages continue to constrain public services and growth.",
+  "date": "2026-12-13",
+  "title": "Daily Economics Briefing — 13 December 2026",
+  "headline": "Completed domestic debt reprofiling of K10.98 trillion eases near-term interest costs, but inflation remains elevated at 18.6%, forex shortages persist, and no new IMF programme has been agreed.",
   "sections": {
     "debt_fiscal": [
-      "Public debt stock approximately K24 trillion at end-2025 (≈90–93% of GDP); domestic ≈K16 trillion (about 65% of total).",
-      "Completed reprofiling covers K10.98 trillion (79.2% of domestic debt / eligible Treasury notes pre-end-2025 held by banks, RBM and Discount House).",
-      "Average maturity extended from 4.97 to 9.70 years; average interest rate cut from 31.24% to 15.98%.",
-      "Projected to reduce scheduled debt-service by more than K200 billion per quarter on average from Q4 2026 to Q4 2030 (cumulative relief ~K3.4 trillion vs prior schedule). Not a principal reduction; success depends on fiscal discipline.",
-      "Q3 2026 fiscal deficit reached K536.6 billion (1.7% of GDP); spending K2.29 trillion against revenue and grants of K1.75 trillion (RBM Financial and Economic Review).",
-      "Interest burden remains elevated: K2.79 trillion budgeted for 2026/27; ~K2 trillion paid in first nine months of 2026.",
-      "World Bank and AfDB estimate annual development financing needs at $4.5 billion, leaving a gap of about $3.6 billion amid high debt service and declining aid."
+      "Public debt stock stood at approximately K24 trillion at end-2025 (around 90–93% of GDP); domestic debt about K16 trillion (roughly two-thirds of the total).",
+      "Ministry of Finance completed reprofiling of K10.98 trillion domestic debt (79.2% of domestic stock / eligible pre-end-2025 Treasury notes held by commercial banks, RBM and Discount House).",
+      "Average maturity extended from 4.97 to 9.70 years; average interest rate reduced from 31.24% to 15.98%.",
+      "Expected to cut scheduled debt-service payments by more than K200 billion per quarter on average from Q4 2026 to Q4 2030 (cumulative relief ~K3.4 trillion versus prior schedule). This is a maturity and rate adjustment, not principal reduction.",
+      "Q3 2026 fiscal deficit widened to K536.6 billion (1.7% of GDP), with spending of K2.29 trillion against revenue and grants of K1.75 trillion (RBM data).",
+      "Interest payments remain a heavy burden: K2.79 trillion budgeted for 2026/27 (mostly domestic); close to K2 trillion already paid in the first nine months of 2026.",
+      "Annual development financing needs estimated at $4.5 billion by World Bank and AfDB, with a financing gap of about $3.6 billion amid high debt service and constrained revenues/aid."
     ],
     "macro": [
-      "Headline inflation eased to 18.6% y/y in October 2026 (from 19.4% in September), mainly non-food; food inflation edged up to 12.8% from 12.5%. November CPI due mid-December.",
-      "Maize prices rose about 9% in November, exceeding year-ago levels for the first time in 2026, linked to kwacha weakness and import costs (Ifpri data).",
-      "2027 growth forecasts remain modest and divergent: World Bank 2.8%, AfDB 3.3%, Bridgepath range 1.8–3.8%, with some more pessimistic outlooks citing FX and weather risks.",
-      "Official USD selling rate around K1,751 (early/mid-December); FX shortages and thin reserves continue to constrain imports, with impacts on health supplies and other essentials."
+      "Headline inflation eased to 18.6% year-on-year in October 2026 (from 19.4% in September), driven by non-food prices; food inflation edged up to 12.8% from 12.5% (NSO).",
+      "RBM website still lists September overall inflation at 19.4% (food 12.5%, non-food 31.5%). November CPI data pending.",
+      "2027 growth projections remain modest and divergent: World Bank 2.8%, AfDB 3.3%, EIU 2.3%, Bridgepath range 1.8–3.8%; Oxford Economics more pessimistic at 0.2% citing FX and weather risks.",
+      "Official USD selling rate around K1,751 (as of early/mid-December). FX shortages and reserves below the three-month import cover benchmark continue to constrain activity and imports.",
+      "RBM held the policy rate at 24% at its October MPC (Lombard rate raised to 26%); commercial banks’ reference rates have since moved higher."
     ],
     "institutions": [
-      "Ministry of Finance presents reprofiling as creating space for essential services and supporting path toward a new IMF programme.",
-      "IMF previous ECF lapsed in May 2025; October 2026 staff mission noted progress on debt measures but no staff-level agreement; stresses protection of social spending and financial stability.",
-      "World Bank and IMF provided technical support for the domestic reprofiling. World Bank announced a $670 million regional irrigation financing package (Africa RISE) benefiting Malawi and others.",
-      "RBM data underpin latest fiscal and inflation figures; government securities remain a large share of banking assets (~39% mid-2026). Policy rate held at 24%."
+      "Ministry of Finance, with technical support from RBM, IMF and World Bank (advisers funded by UNDP and FCDO), completed the domestic reprofiling to create fiscal space and support reform credibility.",
+      "Previous IMF ECF (approved 2023, $175 million) lapsed in May 2025 after incomplete reviews. October 2026 staff mission noted progress on debt and reforms but no staff-level agreement on a new programme.",
+      "IMF has assessed debt as unsustainable; stresses need for fiscal discipline, social spending protection and financial sector stability. Talks continue with no announced timeline for agreement.",
+      "World Bank supported the reprofiling and has highlighted the need for domestic interest cost reduction; development financing gaps remain large."
     ]
   },
   "links": [
     {
-      "title": "Development projects face $3bn funding gap",
-      "url": "https://times.mw/development-projects-face-3bn-funding-gap/",
-      "source": "Times Group"
+      "title": "Treasury restructures K10.98 trillion domestic debt",
+      "url": "https://mwnation.com/treasury-restructures-k10-98-trillion-domestic-debt/",
+      "source": "Nation Online"
     },
     {
-      "title": "Dollar crunch pushes Malawi's health system to the brink",
-      "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/dollar-crunch-pushes-malawis-health-system-brink-2026-12-11/",
+      "title": "Malawi to extend repayment periods on about $6.4 billion of domestic debt",
+      "url": "https://www.reuters.com/world/africa/malawi-extend-repayment-periods-about-64-billion-domestic-debt-2026-12-04/",
       "source": "Reuters"
     },
     {
-      "title": "Malawi to benefit from $670m World Bank irrigation package",
-      "url": "https://mbc.mw/malawi-to-benefit-from-670m-world-bank-irrigation-package/",
-      "source": "MBC"
-    },
-    {
-      "title": "Maize prices up 9% in November",
-      "url": "https://mwnation.com/maize-prices-up-9-in-november/",
-      "source": "Nation"
+      "title": "Malawi’s recovery stalls as inflation, debt and forex shortages persist, says Bridgepath report",
+      "url": "https://www.nyasatimes.com/malawis-recovery-stalls-as-inflation-debt-and-forex-shortages-persist-says-bridgepath-report/",
+      "source": "Nyasa Times"
     },
     {
       "title": "Government deficit widens to K536.6bn",
@@ -52,10 +48,15 @@
       "source": "Times Group"
     },
     {
-      "title": "Malawi’s recovery stalls as inflation, debt and forex shortages persist, says Bridgepath report",
-      "url": "https://www.nyasatimes.com/malawis-recovery-stalls-as-inflation-debt-and-forex-shortages-persist-says-bridgepath-report/",
-      "source": "Nyasa Times"
+      "title": "Development projects face $3bn funding gap",
+      "url": "https://times.mw/development-projects-face-3bn-funding-gap/",
+      "source": "Times Group"
+    },
+    {
+      "title": "Malawi Inflation Eases to 18.6%, No IMF Deal",
+      "url": "https://www.riotimesonline.com/malawi-inflation-eases-to-18-6-percent-no-imf-deal/",
+      "source": "Rio Times"
     }
   ],
-  "sources_checked": ["Times Group", "Nyasa Times", "Nation Online", "Reuters", "MBC", "RBM", "Ministry of Finance", "IMF", "World Bank", "Bridgepath Capital", "Ifpri"]
+  "sources_checked": ["Nation Online", "Nyasa Times", "Times Group", "Reuters", "RBM", "Ministry of Finance", "IMF", "World Bank", "Bridgepath Capital"]
 }
