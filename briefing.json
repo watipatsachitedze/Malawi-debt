@@ -1,23 +1,23 @@
 {
-  "date": "2026-12-13",
-  "title": "Daily Economics Briefing — 13 December 2026",
-  "headline": "Completed domestic debt reprofiling of K10.98 trillion eases near-term interest costs, but inflation remains elevated at 18.6%, forex shortages persist, and no new IMF programme has been agreed.",
+  "date": "2026-12-14",
+  "title": "Daily Economics Briefing — 14 December 2026",
+  "headline": "Domestic debt reprofiling of K10.98 trillion has lowered near-term interest costs and extended maturities, yet public debt remains high near 90%+ of GDP, inflation is still elevated at 18.6%, forex shortages persist, and no new IMF programme has been agreed.",
   "sections": {
     "debt_fiscal": [
-      "Public debt stock stood at approximately K24 trillion at end-2025 (around 90–93% of GDP); domestic debt about K16 trillion (roughly two-thirds of the total).",
+      "Public debt stock stood at approximately K24 trillion at end-2025 (around 90–96.6% of GDP per various sources including IMF WEO); domestic debt about K16 trillion (roughly two-thirds).",
       "Ministry of Finance completed reprofiling of K10.98 trillion domestic debt (79.2% of domestic stock / eligible pre-end-2025 Treasury notes held by commercial banks, RBM and Discount House).",
-      "Average maturity extended from 4.97 to 9.70 years; average interest rate reduced from 31.24% to 15.98%.",
-      "Expected to cut scheduled debt-service payments by more than K200 billion per quarter on average from Q4 2026 to Q4 2030 (cumulative relief ~K3.4 trillion versus prior schedule). This is a maturity and rate adjustment, not principal reduction.",
+      "Average maturity extended from 4.97 to 9.70 years; average interest rate reduced from 31.24% to 15.98%. This is a maturity and rate adjustment, not principal reduction.",
+      "Expected to cut scheduled debt-service payments by more than K200 billion per quarter on average from Q4 2026 to Q4 2030 (cumulative relief ~K3.4 trillion versus prior schedule).",
       "Q3 2026 fiscal deficit widened to K536.6 billion (1.7% of GDP), with spending of K2.29 trillion against revenue and grants of K1.75 trillion (RBM data).",
       "Interest payments remain a heavy burden: K2.79 trillion budgeted for 2026/27 (mostly domestic); close to K2 trillion already paid in the first nine months of 2026.",
-      "Annual development financing needs estimated at $4.5 billion by World Bank and AfDB, with a financing gap of about $3.6 billion amid high debt service and constrained revenues/aid."
+      "Authorities have also rejected a large share of high-yield Treasury bill bids this year to contain borrowing costs."
     ],
     "macro": [
-      "Headline inflation eased to 18.6% year-on-year in October 2026 (from 19.4% in September), driven by non-food prices; food inflation edged up to 12.8% from 12.5% (NSO).",
-      "RBM website still lists September overall inflation at 19.4% (food 12.5%, non-food 31.5%). November CPI data pending.",
-      "2027 growth projections remain modest and divergent: World Bank 2.8%, AfDB 3.3%, EIU 2.3%, Bridgepath range 1.8–3.8%; Oxford Economics more pessimistic at 0.2% citing FX and weather risks.",
+      "Headline inflation eased to 18.6% year-on-year in October 2026 (from 19.4% in September), driven by non-food prices; food inflation edged up to 12.8% from 12.5% (NSO). November CPI data still pending.",
+      "RBM website continues to list September overall inflation at 19.4% (food 12.5%, non-food 31.5%).",
+      "2027 growth projections remain modest and divergent: World Bank ~2.8%, AfDB 3.3%, EIU 2.3%, Bridgepath range 1.8–3.8%; Oxford Economics more pessimistic at 0.2% citing FX and weather risks.",
       "Official USD selling rate around K1,751 (as of early/mid-December). FX shortages and reserves below the three-month import cover benchmark continue to constrain activity and imports.",
-      "RBM held the policy rate at 24% at its October MPC (Lombard rate raised to 26%); commercial banks’ reference rates have since moved higher."
+      "RBM held the policy rate at 24% at its October MPC (Lombard rate raised to 26%); commercial banks’ reference rates have since moved higher (around 22.7% for November)."
     ],
     "institutions": [
       "Ministry of Finance, with technical support from RBM, IMF and World Bank (advisers funded by UNDP and FCDO), completed the domestic reprofiling to create fiscal space and support reform credibility.",
@@ -33,11 +33,6 @@
       "source": "Nation Online"
     },
     {
-      "title": "Malawi to extend repayment periods on about $6.4 billion of domestic debt",
-      "url": "https://www.reuters.com/world/africa/malawi-extend-repayment-periods-about-64-billion-domestic-debt-2026-12-04/",
-      "source": "Reuters"
-    },
-    {
       "title": "Malawi’s recovery stalls as inflation, debt and forex shortages persist, says Bridgepath report",
       "url": "https://www.nyasatimes.com/malawis-recovery-stalls-as-inflation-debt-and-forex-shortages-persist-says-bridgepath-report/",
       "source": "Nyasa Times"
@@ -48,9 +43,14 @@
       "source": "Times Group"
     },
     {
-      "title": "Development projects face $3bn funding gap",
-      "url": "https://times.mw/development-projects-face-3bn-funding-gap/",
+      "title": "Debt relief hinges on reforms, experts say",
+      "url": "https://times.mw/debt-relief-hinges-on-reforms-experts-say/",
       "source": "Times Group"
+    },
+    {
+      "title": "Fiscal discipline will determine debt reprofiling success",
+      "url": "https://mwnation.com/fiscal-discipline-will-determine-debt-reprofiling-success/",
+      "source": "Nation Online"
     },
     {
       "title": "Malawi Inflation Eases to 18.6%, No IMF Deal",
