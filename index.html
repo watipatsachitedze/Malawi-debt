@@ -85,12 +85,3 @@
 <section class="section" id="news"><div class="section-title">Key headlines <span>News</span></div><div class="section-meta" id="newsUpdated">Last updated —</div><div class="news-list" id="newsList">Loading…</div></section>
 <footer class="footer">Data from Treasury, RBM, NSO, IMF, World Bank and public market sources.<br>Illustrative rates where noted. Not financial advice. · malawidebt.site<br><span style="opacity:0.9">Published by Excursion Malawi Limited</span></footer>
 </div>
-<div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><button class="close-btn" id="modalClose" aria-label="Close">×</button><h4 id="modalTitle"></h4><p id="modalBody"></p></div></div>
-<script>
-window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hide'),400));
-const themeBtn=document.getElementById('themeBtn');
-const root=document.documentElement;
-const saved=localStorage.getItem('theme');
-if(saved)root.setAttribute('data-theme',saved);
-themeBtn.addEventListener('click',()=>{const t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);localStorage.setItem('theme',t);});
-// ... rest of JS omitted for brevity in this call - WAIT, I need the FULL file
