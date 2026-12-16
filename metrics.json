@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-15",
-  "as_of": "End-Dec 2025 debt stock (Ministry of Finance) · CPI Oct 2026 · Reprofiling announced Dec 2026",
+  "updated": "2026-12-16",
+  "as_of": "End-Dec 2025 debt stock (Ministry of Finance) · CPI Nov 2026 · Reprofiling announced Dec 2026",
   "source_note": "Treasury / RBM / NSO / budget documents / Ministry of Finance statements. Reprofiling details from official Dec 2026 announcements. Fiscal flow & quarterly refreshed each financial quarter.",
   "overview": [
     {
@@ -41,8 +41,8 @@
     {
       "id": "cpi",
       "label": "Inflation",
-      "value": "18.6%",
-      "sub": "Headline YoY · Oct 2026",
+      "value": "18.1%",
+      "sub": "Headline YoY · Nov 2026",
       "tone": "amber"
     },
     {
@@ -80,15 +80,14 @@
     "note": "About K2.73tn of the 2026/27 interest bill is on domestic debt. Reprofiling cuts scheduled debt service by more than K200bn per quarter on average (Q4 2026–Q4 2030, over K3.4tn cumulative). This is maturity extension and a rate cut, not principal forgiveness."
   },
   "inflation": {
-    "headline": 18.6,
-    "food": 12.8,
-    "non_food": 28.7,
-    "mom": 1.5,
-    "period": "NSO · Oct 2026",
-    "note": "Non-food (energy, transport, housing) remains the main driver. Headline has eased from higher 2025 levels."
+    "headline": 18.1,
+    "food": 12.9,
+    "non_food": 27.1,
+    "period": "RBM · Nov 2026",
+    "note": "Headline eased to 18.1% from 18.6% in October. Non-food remains the main driver at 27.1%; food at 12.9%."
   },
   "debt_to_gdp": {
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "as_of": "End-Dec 2025",
     "source": "Ministry of Finance (Budget Document No. 3, 2022 and 2023; 2025 debt reports). GDP basis changed with the 2021 rebasing, so compare with care. World Bank counts 90.9% at Dec 2025.",
     "points": [
@@ -115,7 +114,7 @@
     ]
   },
   "daily_flow": {
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "note": "Illustrative day rates from the 2026/27 interest bill (K2.793tn, Budget Policy Statement) and interest ≈43.3% of domestic revenue. Not official daily cash accounts. Refreshed each financial quarter.",
     "interest_per_year_kwacha": 2793000000000,
     "interest_per_day_kwacha": 7652054795,
@@ -125,7 +124,7 @@
     "interest_next_365d_kwacha": 2793000000000
   },
   "quarterly": {
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "fy": "2026/27",
     "quarter": "Q3",
     "period": "Oct–Dec 2026 (FY 2026/27 Q3)",
@@ -143,7 +142,7 @@
     ]
   },
   "debt_comparison": {
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "as_of": "End-Dec 2025 stock",
     "domestic": {
       "label": "Domestic (internal)",
@@ -161,7 +160,7 @@
     "reprofiled_domestic": "K10.98tn"
   },
   "debt_stock": {
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "unit": "K trillion, total public debt (Ministry of Finance)",
     "points": [
       {
