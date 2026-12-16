@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-15",
-  "title": "Daily Economics Briefing — 15 December 2026",
-  "headline": "RBM’s October review shows a monthly fiscal surplus and rising private-sector credit, yet domestic interest payments remain elevated, forex reserves are low, and the high public debt stock continues to constrain the outlook with no new IMF programme.",
+  "date": "2026-12-16",
+  "title": "Daily Economics Briefing — 16 December 2026",
+  "headline": "November inflation eased further to 18.1% as non-food pressures cooled, while October forex reserves slipped to $557 million (2.2 months cover) and mining exports (uranium and rare earths) offer a potential longer-term FX boost amid still-high public debt and no new IMF programme.",
   "sections": {
     "debt_fiscal": [
       "Public debt stock stood at approximately K24 trillion at end-2025 (around 90–96.6% of GDP per various sources including IMF WEO); domestic debt about K16 trillion (roughly two-thirds).",
@@ -13,27 +13,28 @@
       "Authorities have rejected a large share of high-yield Treasury bill bids this year to contain borrowing costs and free space for private credit."
     ],
     "macro": [
-      "Headline inflation eased to 18.6% year-on-year in October 2026 (from 19.4% in September), driven by non-food prices (28.7% from 31.5%); food inflation edged up to 12.8% from 12.5% (NSO). November CPI data expected around mid-December.",
-      "Maize prices rose about 9% in November (IFPRI), exceeding year-earlier levels for the first time in 2026, posing upside risk to food inflation.",
-      "Foreign exchange reserves stood at US$557.0 million in October (equivalent to roughly 2.2 months of import cover on official measures; some commentary cites real-time cover nearer 1.4 months), down from September. Official USD rate around K1,749–1,751.",
-      "Merchandise trade deficit widened in October to US$238.8 million (exports US$149.2 million, imports US$387.9 million).",
-      "Private-sector credit rose by K116.6 billion in October to K2.8 trillion (annual growth accelerated to 29.1%); public-sector credit declined by K126.3 billion, with public-sector indebtedness to the banking system at K9.3 trillion.",
+      "Headline inflation eased to 18.1% year-on-year in November 2026 (from 18.6% in October), with non-food inflation declining to 27.1% while food inflation edged up to 12.9% (RBM/NSO).",
+      "Foreign exchange reserves stood at US$557.0 million in October (equivalent to 2.2 months of import cover), down from US$567.1 million (2.3 months) in September, despite higher gold-driven exports.",
+      "Merchandise trade deficit widened in October to US$238.8 million (exports US$149.2 million including US$37.7 million in gold sales, imports US$387.9 million).",
+      "Private-sector credit rose by K116.6 billion in October to K2.8 trillion (29.1% of total credit); public-sector credit declined by K126.3 billion, with public-sector indebtedness to the banking system at K9.3 trillion.",
+      "Official USD rate around K1,751; parallel market rates remain significantly higher (reported around K4,700–5,000).",
       "2026–27 growth projections remain modest and divergent: IMF ~2.6% for 2026; World Bank ~2.8% for 2027, AfDB 3.3%, with some private forecasts more pessimistic on FX and weather risks.",
-      "RBM held the policy rate at 24% at its October MPC and raised the Lombard rate to 26%."
+      "RBM held the policy rate at 24% at its October MPC and raised the Lombard rate to 26%.",
+      "Uranium exports resumed after a long hiatus (Lotus Resources shipped nearly 145,000 pounds), and the Kangankunde rare earths mine was commissioned with first monazite concentrate produced; these are expected to support medium-term FX diversification but will not immediately resolve reserve pressures."
     ],
     "institutions": [
-      "RBM published its October 2026 Monthly Economic Review on 11 December, providing the latest fiscal, credit, trade and reserves data.",
+      "RBM published its October 2026 Monthly Economic Review in mid-December, providing the latest fiscal, credit, trade and reserves data; also released November inflation update.",
       "Ministry of Finance, with technical support from RBM, IMF and World Bank (advisers funded by UNDP and FCDO), completed the domestic reprofiling to create fiscal space and support reform credibility.",
       "Previous IMF ECF (approved 2023, $175 million) lapsed in May 2025 after incomplete reviews. October 2026 staff mission noted progress on debt and reforms but no staff-level agreement on a new programme has been announced.",
       "IMF has assessed debt as unsustainable; stresses need for fiscal discipline, social spending protection and financial sector stability. Talks continue with no announced timeline for agreement.",
-      "World Bank has supported the reprofiling and highlighted the need for domestic interest cost reduction; development financing gaps remain large."
+      "World Bank has supported the reprofiling and highlighted the need for domestic interest cost reduction; development financing gaps remain large. Mining ministry has highlighted critical minerals as a potential FX source."
     ]
   },
   "links": [
     {
-      "title": "Malawi’s fiscal improvement offers little relief as economic pressures persist",
-      "url": "https://www.maraviexpress.com/malawis-fiscal-improvement-offers-little-relief-as-economic-pressures-persist/",
-      "source": "Maravi Express"
+      "title": "Forex reserves drop to 2.2 months’ cover",
+      "url": "https://times.mw/forex-reserves-drop-to-2-2-months-cover/",
+      "source": "Times Group"
     },
     {
       "title": "Firms’ borrowing up",
@@ -41,25 +42,25 @@
       "source": "Nation Online"
     },
     {
-      "title": "Maize prices up 9% in November",
-      "url": "https://mwnation.com/maize-prices-up-9-in-november/",
+      "title": "Malawi resumes uranium exports",
+      "url": "https://times.mw/malawi-resumes-uranium-exports/",
+      "source": "Times Group"
+    },
+    {
+      "title": "Kangankunde mine opens, targets $50m in phase 1",
+      "url": "https://mwnation.com/kangankunde-mine-opens-targets-50m-in-phase-1/",
       "source": "Nation Online"
+    },
+    {
+      "title": "Malawi looks to rare earths exports to help ease dollar crunch",
+      "url": "https://www.reuters.com/world/africa/malawi-looks-rare-earths-exports-help-ease-dollar-crunch-2026-12-15/",
+      "source": "Reuters"
     },
     {
       "title": "Treasury restructures K10.98 trillion domestic debt",
       "url": "https://mwnation.com/treasury-restructures-k10-98-trillion-domestic-debt/",
       "source": "Nation Online"
-    },
-    {
-      "title": "Consumer Price Indices (CPI) – October 2026",
-      "url": "https://nsomalawi.mw/statistical-report/consumer-price-indices-cpi-october-2026/",
-      "source": "NSO Malawi"
-    },
-    {
-      "title": "Malawi’s recovery stalls as inflation, debt and forex shortages persist, says Bridgepath report",
-      "url": "https://www.nyasatimes.com/malawis-recovery-stalls-as-inflation-debt-and-forex-shortages-persist-says-bridgepath-report/",
-      "source": "Nyasa Times"
     }
   ],
-  "sources_checked": ["Nation Online", "Nyasa Times", "Times Group", "Maravi Express", "RBM", "NSO Malawi", "Ministry of Finance", "IMF", "World Bank", "Bridgepath Capital", "IFPRI"]
+  "sources_checked": ["Nation Online", "Nyasa Times", "Times Group", "Reuters", "RBM", "NSO Malawi", "Ministry of Finance", "IMF", "World Bank"]
 }
