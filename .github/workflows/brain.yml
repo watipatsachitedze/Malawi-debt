@@ -1,0 +1,18 @@
+name: update-data
+on:
+  schedule: [{cron: "*/30 * * * *"}]
+  workflow_dispatch:
+concurrency: updater
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install openpyxl pypdf && python update_brain.py
+      - run: |
+          git config user.name updater && git config user.email updater@users.noreply.github.com
+          git add live.json mse.json metrics.json MSE_history.xlsx data
+          if ! git diff --cached --quiet; then git commit -m "data update" && git pull --rebase && git push; fi
