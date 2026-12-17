@@ -9,7 +9,7 @@ from email.utils import parsedate_to_datetime
 D = os.getenv("SITE_DIR", ".")
 UA = {"User-Agent": "Mozilla/5.0 (malawidebt-updater)"}
 # ---- EDIT ME. Unreachable sources are skipped. Check each site's terms before scraping it. ----
-MSE_PAGES = ["https://afx.kwayisi.org/mse/"]   # an HTML page with a prices table. Add the official MSE report page if it is plain HTML.
+MSE_PAGES = ["https://stockanalysis.com/list/malawi-stock-exchange/", "https://afx.kwayisi.org/mse/"]   # an HTML page with a prices table. Add the official MSE report page if it is plain HTML.
 FEEDS = ["https://mwnation.com/feed", "https://www.nyasatimes.com/feed", "https://malawi24.com/feed", "https://times.mw/feed"]
 PAGES = ["https://www.rbm.mw", "https://www.finance.gov.mw"]   # best: exact rates / debt-report links (HTML or PDF)
 MAX_AGE_DAYS = 21
@@ -21,7 +21,7 @@ PATTERNS = {  # key: (regex, allowed range, display format). First capture group
 }
 LABEL = {"import_cover": "Import cover", "policy_rate": "RBM policy rate", "lombard": "Lombard rate", "headline_cpi": "Headline inflation"}
 
-def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=25).read()
+def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=12).read()
 def clean(t): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<(script|style)[^>]*>.*?</\1>|<[^>]+>", " ", t, flags=re.S))).strip()
 def host(u): return urllib.parse.urlparse(u).netloc
 def num(x):
@@ -50,6 +50,9 @@ def parse_mse(h, url):
     if m:
         try: day = datetime.strptime(m.group(1).title(), "%B %d, %Y").date()
         except ValueError: pass
+    else:   # page has no date: use the last trading day (MSE closes about 15:00 Malawi time; weekends skipped)
+        cat = NOW + timedelta(hours=2); day = cat.date() if cat.hour >= 16 else cat.date() - timedelta(days=1)
+        while day.weekday() >= 5: day -= timedelta(days=1)
     rows = [[clean(x) for x in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)] for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S)]
     rows = [r for r in rows if len(r) >= 4]
     idx = dict(t=0, n=1, v=2, p=3, c=4)                      # default column order, overridden by a header row if present
@@ -85,7 +88,7 @@ def build_xlsx(prices, market):
     d = lambda s: datetime.strptime(s, "%Y-%m-%d").date()
     ws = wb.active; ws.title = "Prices"; ws.append(["Date", "Ticker", "Name", "Close (MWK)", "Change %", "Volume", "Open", "High", "Low", "Source"])
     rows = sorted(prices.values(), key=lambda r: (r["date"], r["ticker"]), reverse=True)
-    for r in rows: ws.append([d(r["date"]), r["ticker"], r["name"], num(r["price"]), num(r["change_pct"]) if r["change_pct"] != "" else None, int(num(r["volume"])) if r["volume"] != "" else None, num(r.get("open")), num(r.get("high")), num(r.get("low")), r["source"]])
+    for r in rows: ws.append([d(r["date"]), r["ticker"], r.get("name", ""), num(r["price"]), num(r.get("change_pct")), int(num(r["volume"])) if num(r.get("volume")) is not None else None, num(r.get("open")), num(r.get("high")), num(r.get("low")), r.get("source", "")])
     for row in ws.iter_rows(min_row=2):
         row[0].number_format = "yyyy-mm-dd"; row[3].number_format = "#,##0.00"; row[4].number_format = "0.00"; row[5].number_format = "#,##0"
         for c in row[6:9]: c.number_format = "#,##0.00"
@@ -117,7 +120,7 @@ def run_mse():
         except Exception as e: print("skip", u, e)
     if not new: print("MSE: no prices parsed"); return
     prices, market = load_csv("mse_history.csv", ("date", "ticker")), load_csv("mse_market.csv", ("date",))
-    for r in new: prices[(r["date"], r["ticker"])] = {**prices.get((r["date"], r["ticker"]), {}), **r}
+    for r in new: prices[(r["date"], r["ticker"])] = {**prices.get((r["date"], r["ticker"]), {}), **{k: v for k, v in r.items() if v != ""}}
     for s in summ: market[(s["date"],)] = {**market.get((s["date"],), {}), **s}
     save_csv("mse_history.csv", prices, H); save_csv("mse_market.csv", market, M); build_xlsx({k: v for k, v in prices.items()}, {k[0]: v for k, v in market.items()})
     mse = rd("mse.json", {}); latest = max(r["date"] for r in new); ch = False

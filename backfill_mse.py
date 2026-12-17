@@ -6,7 +6,7 @@ import time
 from update_brain import *
 
 SRC = "stockanalysis.com"
-TICKERS = ["AIRTEL", "BHL", "FDHB", "FMBCH", "ICON", "ILLOVO", "MPICO", "NBM", "NBS", "NICO", "NITL", "OMU", "PCL", "STANDARD", "SUNBIRD", "TNM"]
+TICKERS = ["AIRTEL", "BHL", "CHL", "FDHB", "FMBCH", "ICON", "ILLOVO", "MPICO", "NBM", "NBS", "NICO", "NITL", "OMU", "PCL", "STANDARD", "SUNBIRD", "TNM"]
 names = {s["t"]: s.get("name", "") for s in rd("mse.json", {}).get("stocks", [])}
 tick = list(names) or TICKERS
 prices = load_csv("mse_history.csv", ("date", "ticker")); added = 0
