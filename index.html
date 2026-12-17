@@ -1,13 +1,32 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="UTF-8"/>
+<html lang="en"><head><meta charset="UTF-8"/><title>Malawi Debt</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Malawi Debt — Public Debt Tracker</title>
-<meta http-equiv="refresh" content="2;url=https://malawidebt.site/"/>
-</head>
-<body>
-<p>Deploying full dashboard… If this stays, hard-refresh the site after 1–2 minutes.</p>
-<p>Chart data (debt/GDP from 2016, stock series, init fix) is in metrics.json; full index restore follows.</p>
-</body>
-</html>
+<style>body{font-family:system-ui;background:#0f0f11;color:#e8eaed;display:grid;place-items:center;min-height:100vh;margin:0}
+.box{text-align:center;max-width:28rem;padding:1.5rem}.spin{width:40px;height:40px;border:3px solid #333;border-top-color:#d93025;border-radius:50%;animation:s 1s linear infinite;margin:0 auto 1rem}
+@keyframes s{to{transform:rotate(360deg)}}a{color:#8ab4f8}</style></head>
+<body><div class="box"><div class="spin"></div>
+<p><b>Restoring full dashboard…</b></p>
+<p style="color:#9aa0a6;font-size:.9rem">If this screen stays more than a few seconds, open the repo and restore <code>index.html</code> from commit <code>0ce9706</code> (last full dashboard before a bad deploy).</p>
+<p style="margin-top:1rem"><a href="https://github.com/watipatsachitedze/Malawi-debt/blob/0ce9706ad0392a67a15e39711e90184ec46d3e66/index.html">View last good index.html</a></p>
+</div>
+<script>
+// Prefer the last known-good blob from GitHub raw if available
+(async function(){
+  const urls = [
+    'https://cdn.jsdelivr.net/gh/watipatsachitedze/Malawi-debt@0ce9706ad0392a67a15e39711e90184ec46d3e66/index.html',
+    'https://raw.githubusercontent.com/watipatsachitedze/Malawi-debt/0ce9706ad0392a67a15e39711e90184ec46d3e66/index.html'
+  ];
+  for (const u of urls) {
+    try {
+      const r = await fetch(u, {cache:'no-store'});
+      if (!r.ok) continue;
+      let html = await r.text();
+      if (html.length < 10000 || html.indexOf('lightweight-charts') < 0) continue;
+      // Point data fetches at same origin (GitHub Pages)
+      document.open(); document.write(html); document.close();
+      return;
+    } catch (e) {}
+  }
+  document.querySelector('.spin').style.display='none';
+})();
+</script></body></html>
