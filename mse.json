@@ -1,41 +1,305 @@
 {
-  "updated": "2026-12-15",
-  "source": "Malawi Stock Exchange Main Board + Debt Securities",
-  "source_url": "https://mse.co.mw/",
-  "note": "Equities: closes from MSE Daily Market Summary 15 December 2026. Debt: Debt Securities Market quotes (stable as of mid-Dec). Changes are absolute price change from prior close.",
-  "stocks": [
-    {"t": "AIRTEL", "name": "Airtel Malawi Plc", "price": 99.78, "chg": -0.01, "sector": "Telecom", "board": "Main", "analysis": "Mobile network operator; largest telecom listing on MSE."},
-    {"t": "BHL", "name": "Blantyre Hotels Limited", "price": 17.34, "chg": -0.04, "sector": "Other", "board": "Main", "analysis": "Hospitality group; thin trading volume."},
-    {"t": "CHL", "name": "Continental Holdings Plc", "price": 193.18, "chg": -0.21, "sector": "Other", "board": "Main", "analysis": "Financial services holding; relatively new listing."},
-    {"t": "FDHB", "name": "FDH Bank Plc", "price": 428.76, "chg": 9.35, "sector": "Banking", "board": "Main", "analysis": "Retail and commercial bank; actively traded."},
-    {"t": "FMBCH", "name": "FMB Capital Holdings Plc", "price": 1592.97, "chg": -0.03, "sector": "Banking", "board": "Main", "analysis": "Bank holding company; often among higher turnover names."},
-    {"t": "ICON", "name": "Icon Properties Plc", "price": 16.95, "chg": 0.0, "sector": "Other", "board": "Main", "analysis": "Property development and investment."},
-    {"t": "ILLOVO", "name": "Illovo Sugar (Malawi) Plc", "price": 3501.73, "chg": 0.01, "sector": "Other", "board": "Main", "analysis": "Sugar producer; major industrial listing."},
-    {"t": "MPICO", "name": "Malawi Property Investment Co", "price": 19.61, "chg": 0.0, "sector": "Other", "board": "Main", "analysis": "Listed property vehicle."},
-    {"t": "NBM", "name": "National Bank of Malawi", "price": 7999.94, "chg": -0.03, "sector": "Banking", "board": "Main", "analysis": "Largest domestic bank by market presence; liquid MSE name."},
-    {"t": "NBS", "name": "NBS Bank Limited", "price": 596.96, "chg": -0.03, "sector": "Banking", "board": "Main", "analysis": "Commercial bank; active sessions."},
-    {"t": "NICO", "name": "NICO Holdings Limited", "price": 1297.97, "chg": -1.82, "sector": "Insurance", "board": "Main", "analysis": "Insurance and financial services holding."},
-    {"t": "NITL", "name": "National Investment Trust Ltd", "price": 3169.92, "chg": 0.0, "sector": "Other", "board": "Main", "analysis": "Listed investment trust; historically strong multi-year gains."},
-    {"t": "OMU", "name": "Old Mutual Limited", "price": 3300.0, "chg": 0.0, "sector": "Insurance", "board": "Main", "analysis": "Secondary listing of Old Mutual; insurance and savings."},
-    {"t": "PCL", "name": "Press Corporation Limited", "price": 282.01, "chg": -0.97, "sector": "Other", "board": "Main", "analysis": "Diversified conglomerate."},
-    {"t": "STANDARD", "name": "Standard Bank (Malawi)", "price": 3199.95, "chg": -0.02, "sector": "Banking", "board": "Main", "analysis": "Subsidiary of Standard Bank Group; major commercial bank."},
-    {"t": "SUNBIRD", "name": "Sunbird Tourism Plc", "price": 3399.72, "chg": 0.0, "sector": "Other", "board": "Main", "analysis": "Hotels and tourism operator."},
-    {"t": "TNM", "name": "Telekom Networks Malawi", "price": 18.05, "chg": 0.0, "sector": "Telecom", "board": "Main", "analysis": "Mobile operator; second telecom listing."},
-    {"t": "DB820", "name": "Debt bond DB820", "price": 72.33, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "T0731", "name": "Treasury note T0731", "price": 72.14, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "T10NX", "name": "Treasury note T10NX", "price": 68.46, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "T10YR", "name": "Treasury note T10YR", "price": 71.7, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "TN07", "name": "Treasury note TN07", "price": 76.33, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "TN5", "name": "Treasury note TN5", "price": 70.65, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "TN7AF", "name": "Treasury note TN7AF", "price": 73.83, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "TN7YR", "name": "Treasury note TN7YR", "price": 76.77, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "TN888", "name": "Treasury note TN888", "price": 73.06, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "TN90", "name": "Treasury note TN90", "price": 88.42, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "TNX07", "name": "Treasury note TNX07", "price": 76.06, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "TNX10", "name": "Treasury note TNX10", "price": 70.64, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "TNX7", "name": "Treasury note TNX7", "price": 74.39, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "TNY07", "name": "Treasury note TNY07", "price": 75.34, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "TX07Y", "name": "Treasury note TX07Y", "price": 74.6, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."},
-    {"t": "TX10Z", "name": "Treasury note TX10Z", "price": 70.62, "chg": 0.0, "sector": "Debt", "board": "Debt", "analysis": "MSE Debt Securities Market quotation."}
-  ]
+ "updated": "2026-12-16",
+ "source": "Malawi Stock Exchange Main Board + Debt Securities",
+ "source_url": "https://mse.co.mw/",
+ "note": "Equities: closes from MSE Daily Market Summary 15 December 2026. Debt: Debt Securities Market quotes (stable as of mid-Dec). Changes are absolute price change from prior close.",
+ "stocks": [
+  {
+   "t": "AIRTEL",
+   "name": "Airtel Malawi Plc",
+   "price": 99.77,
+   "chg": -0.01,
+   "sector": "Telecom",
+   "board": "Main",
+   "analysis": "Mobile network operator; largest telecom listing on MSE."
+  },
+  {
+   "t": "BHL",
+   "name": "Blantyre Hotels Limited",
+   "price": 17.34,
+   "chg": -0.04,
+   "sector": "Other",
+   "board": "Main",
+   "analysis": "Hospitality group; thin trading volume."
+  },
+  {
+   "t": "CHL",
+   "name": "Continental Holdings Plc",
+   "price": 193.15,
+   "chg": -0.02,
+   "sector": "Other",
+   "board": "Main",
+   "analysis": "Financial services holding; relatively new listing."
+  },
+  {
+   "t": "FDHB",
+   "name": "FDH Bank Plc",
+   "price": 438.98,
+   "chg": 2.38,
+   "sector": "Banking",
+   "board": "Main",
+   "analysis": "Retail and commercial bank; actively traded."
+  },
+  {
+   "t": "FMBCH",
+   "name": "FMB Capital Holdings Plc",
+   "price": 1592.98,
+   "chg": 0.0,
+   "sector": "Banking",
+   "board": "Main",
+   "analysis": "Bank holding company; often among higher turnover names."
+  },
+  {
+   "t": "ICON",
+   "name": "Icon Properties Plc",
+   "price": 16.95,
+   "chg": 0.0,
+   "sector": "Other",
+   "board": "Main",
+   "analysis": "Property development and investment."
+  },
+  {
+   "t": "ILLOVO",
+   "name": "Illovo Sugar (Malawi) Plc",
+   "price": 3501.73,
+   "chg": 0.01,
+   "sector": "Other",
+   "board": "Main",
+   "analysis": "Sugar producer; major industrial listing."
+  },
+  {
+   "t": "MPICO",
+   "name": "Malawi Property Investment Co",
+   "price": 19.61,
+   "chg": 0.0,
+   "sector": "Other",
+   "board": "Main",
+   "analysis": "Listed property vehicle."
+  },
+  {
+   "t": "NBM",
+   "name": "National Bank of Malawi",
+   "price": 999.99,
+   "chg": 0.0,
+   "sector": "Banking",
+   "board": "Main",
+   "analysis": "Largest domestic bank by market presence; liquid MSE name."
+  },
+  {
+   "t": "NBS",
+   "name": "NBS Bank Limited",
+   "price": 594.95,
+   "chg": -0.34,
+   "sector": "Banking",
+   "board": "Main",
+   "analysis": "Commercial bank; active sessions."
+  },
+  {
+   "t": "NICO",
+   "name": "NICO Holdings Limited",
+   "price": 1297.96,
+   "chg": -0.0,
+   "sector": "Insurance",
+   "board": "Main",
+   "analysis": "Insurance and financial services holding."
+  },
+  {
+   "t": "NITL",
+   "name": "National Investment Trust Ltd",
+   "price": 3169.92,
+   "chg": 0.0,
+   "sector": "Other",
+   "board": "Main",
+   "analysis": "Listed investment trust; historically strong multi-year gains."
+  },
+  {
+   "t": "OMU",
+   "name": "Old Mutual Limited",
+   "price": 3300.0,
+   "chg": 0.0,
+   "sector": "Insurance",
+   "board": "Main",
+   "analysis": "Secondary listing of Old Mutual; insurance and savings."
+  },
+  {
+   "t": "PCL",
+   "name": "Press Corporation Limited",
+   "price": 282.0,
+   "chg": -0.0,
+   "sector": "Other",
+   "board": "Main",
+   "analysis": "Diversified conglomerate."
+  },
+  {
+   "t": "STANDARD",
+   "name": "Standard Bank (Malawi)",
+   "price": 3199.95,
+   "chg": -0.02,
+   "sector": "Banking",
+   "board": "Main",
+   "analysis": "Subsidiary of Standard Bank Group; major commercial bank."
+  },
+  {
+   "t": "SUNBIRD",
+   "name": "Sunbird Tourism Plc",
+   "price": 3399.72,
+   "chg": 0.0,
+   "sector": "Other",
+   "board": "Main",
+   "analysis": "Hotels and tourism operator."
+  },
+  {
+   "t": "TNM",
+   "name": "Telekom Networks Malawi",
+   "price": 18.06,
+   "chg": 0.06,
+   "sector": "Telecom",
+   "board": "Main",
+   "analysis": "Mobile operator; second telecom listing."
+  },
+  {
+   "t": "DB820",
+   "name": "Debt bond DB820",
+   "price": 72.33,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "T0731",
+   "name": "Treasury note T0731",
+   "price": 72.14,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "T10NX",
+   "name": "Treasury note T10NX",
+   "price": 68.46,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "T10YR",
+   "name": "Treasury note T10YR",
+   "price": 71.7,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "TN07",
+   "name": "Treasury note TN07",
+   "price": 76.33,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "TN5",
+   "name": "Treasury note TN5",
+   "price": 70.65,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "TN7AF",
+   "name": "Treasury note TN7AF",
+   "price": 73.83,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "TN7YR",
+   "name": "Treasury note TN7YR",
+   "price": 76.77,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "TN888",
+   "name": "Treasury note TN888",
+   "price": 73.06,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "TN90",
+   "name": "Treasury note TN90",
+   "price": 88.42,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "TNX07",
+   "name": "Treasury note TNX07",
+   "price": 76.06,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "TNX10",
+   "name": "Treasury note TNX10",
+   "price": 70.64,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "TNX7",
+   "name": "Treasury note TNX7",
+   "price": 74.39,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "TNY07",
+   "name": "Treasury note TNY07",
+   "price": 75.34,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "TX07Y",
+   "name": "Treasury note TX07Y",
+   "price": 74.6,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "TX10Z",
+   "name": "Treasury note TX10Z",
+   "price": 70.62,
+   "chg": 0.0,
+   "sector": "Debt",
+   "board": "Debt",
+   "analysis": "MSE Debt Securities Market quotation."
+  }
+ ]
 }
