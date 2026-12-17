@@ -1,20 +1,23 @@
 """Deep history from MSE PDF reports (Mondovisione + official mirrors).
 Resumable: safe to re-run.
 
+DEFAULT (fast enough for Actions): monthly + quarterly + annual from 2019 only.
+Set INCLUDE_WEEKLY=1 to also crawl weekly index PDFs 2012-2018 (much slower).
+
 Outputs:
   data/mse_monthly.csv      per-counter % moves by month/quarter/year
   data/mse_index.csv        MASI level, return, market-cap % GDP, summary
-  data/mse_weekly_index.csv weekly All/Domestic/Foreign index 2012-2018
-  MSE_history.xlsx          multi-sheet workbook (prices + monthly + index + weekly)
+  data/mse_weekly_index.csv weekly All/Domestic/Foreign index 2012-2018 (if enabled)
+  MSE_history.xlsx          multi-sheet workbook
 
-Weekly per-share prices are not parsed (PDF columns scramble).
-MarketIQ Malawi (marketiqmw.com) has excellent interactive history + CSV export
-but no public API — use its UI for one-off long series downloads.
+PDF text extraction: pypdf (BSD, pure Python). For speed on large runs you can
+optionally `pip install pymupdf` — the script will use it when available.
+Do NOT use pdfplumber here (too slow for bulk HTTP+extract).
 
-Run:  python backfill_reports.py   (pip install openpyxl pypdf)
-Check the sites' terms before bulk downloading.
+Run:  python backfill_reports.py
+      INCLUDE_WEEKLY=1 python backfill_reports.py
 """
-import time, calendar, sys
+import time, calendar, sys, os
 from datetime import date, timedelta
 from update_brain import *
 
@@ -22,12 +25,12 @@ HOSTS = [
     "https://mondovisione.com/_assets/files/",
     "https://m.mondovisione.com/_assets/files/",
 ]
-# Extra name variants seen in the wild
 ALIAS = {
     "STNADARD": "STANDARD", "STANDARD": "STANDARD",
     "FDH": "FDHB", "FDH BANK": "FDHB",
 }
 TOK = r"\b([A-Z]{2,10})\s*\(\s*(-?\d+(?:\.\d+)?)\s*%\s*\)"
+INCLUDE_WEEKLY = os.getenv("INCLUDE_WEEKLY", "").strip() in ("1", "true", "yes")
 
 def parse_report(t):
     t = re.sub(r"\s+", " ", t)
@@ -47,7 +50,6 @@ def parse_report(t):
     ret = re.search(r"return on index of (-?\d+(?:\.\d+)?)\s*%", t)
     lvl = re.search(r"to ([\d,]+\.\d+) points registered in", t)
     gdp = re.search(r"capitali[sz]ation as a percentage of GDP was at ([\d.]+)\s*%", t)
-    # Also try "MASI ... X points" style
     if not lvl:
         lvl = re.search(r"MASI[^.]{0,40}?([\d,]+\.\d+)\s*points", t, re.I)
     info = dict(
@@ -70,24 +72,37 @@ def parse_weekly(t):
         foreign=num(g("Foreign Share Index")),
     )
 
+def _extract_text(blob: bytes) -> str:
+    """Prefer PyMuPDF when installed (fast); else pypdf."""
+    try:
+        import pymupdf  # optional
+        doc = pymupdf.open(stream=blob, filetype="pdf")
+        try:
+            return " ".join((page.get_text() or "") for page in doc)
+        finally:
+            doc.close()
+    except Exception:
+        pass
+    from pypdf import PdfReader
+    reader = PdfReader(io.BytesIO(blob))
+    return " ".join((p.extract_text() or "") for p in reader.pages)
+
 def pdf_text(name):
     for h in HOSTS:
         try:
-            b = get(h + name, timeout=20)
-            if b[:4] == b"%PDF":
-                from pypdf import PdfReader
-                reader = PdfReader(io.BytesIO(b))
-                text = " ".join((p.extract_text() or "") for p in reader.pages)
-                if text.strip():
-                    return text, h + name
+            b = get(h + name, timeout=12)
+            if not b or b[:4] != b"%PDF":
+                continue
+            text = _extract_text(b)
+            if text and text.strip():
+                return text, h + name
         except Exception:
             pass
-        time.sleep(0.5)
+        time.sleep(0.25)
     return None, None
 
 def candidates():
     today = date.today()
-    # Monthly + quarterly + annual from 2019
     for y in range(2019, today.year + 1):
         for mth in range(1, 13):
             if date(y, mth, 1) > today:
@@ -97,20 +112,18 @@ def candidates():
                 f"Monthly-Market-Performance-Report-{n}-{y}.pdf",
                 f"MSE_Monthly-Market-Performance-Report-{n}-{y}.pdf",
                 f"MSE-Monthly-Market-Performance-Report-{n}-{y}.pdf",
-                f"Monthly_Market_Performance_Report_{n}_{y}.pdf",
             ]
         for q, o in enumerate(["1ST", "2ND", "3RD", "4TH"], 1):
             yield "monthly", f"Q{q} {y}", [
                 f"MSE_{o}-QUARTER-MARKET-PERFORMANCE-REPORT--{y}.pdf",
                 f"MSE_{o}_QUARTER_MARKET_PERFORMANCE_REPORT_{y}.pdf",
-                f"{o}-QUARTER-MARKET-PERFORMANCE-REPORT--{y}.pdf",
             ]
         yield "monthly", f"FY {y}", [
             f"MSE_ANNUAL-MARKET-PERFORMANCE-REPORT--{y}.pdf",
             f"ANNUAL-MARKET-PERFORMANCE-REPORT--{y}.pdf",
-            f"MSE_ANNUAL_MARKET_PERFORMANCE_REPORT_{y}.pdf",
         ]
-    # Weekly index 2012-2018
+    if not INCLUDE_WEEKLY:
+        return
     d = date(2012, 1, 6)
     while d <= date(2018, 12, 31):
         n = calendar.month_name[d.month]
@@ -118,13 +131,10 @@ def candidates():
         yield "weekly", d.isoformat(), [
             f"MSE_weekly-{ds}-{n}-{d.year}.pdf",
             f"MSE_weekly-{ds}-{n.lower()}-{d.year}.pdf",
-            f"MSEweekly-{ds}-{n.lower()}-{d.year}.pdf",
-            f"MSE_weekly-{ds}-{n}-{d.year}.pdf".replace("MSE_", "MSE "),
         ]
         d += timedelta(days=7)
 
 def build_historical_excel():
-    """Richer multi-sheet workbook focused on historical ranges."""
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill
     from openpyxl.utils import get_column_letter
@@ -134,12 +144,14 @@ def build_historical_excel():
             c.font = Font(bold=True, color="FFFFFF")
             c.fill = PatternFill("solid", fgColor="D93025")
         ws.freeze_panes = "B2"
-        ws.auto_filter.ref = ws.dimensions
+        try:
+            ws.auto_filter.ref = ws.dimensions
+        except Exception:
+            pass
     def widths(ws, ws_list):
         for i, w in enumerate(ws_list, 1):
             ws.column_dimensions[get_column_letter(i)].width = w
 
-    # --- Monthly counter moves (long format) ---
     mon = load_csv("mse_monthly.csv", ("period", "ticker"))
     ws = wb.active
     ws.title = "Monthly % moves"
@@ -150,7 +162,6 @@ def build_historical_excel():
     style_header(ws)
     widths(ws, [16, 12, 12, 60])
 
-    # --- Pivot-style: periods as rows, tickers as columns ---
     periods = sorted({r["period"] for r in mon.values()}, reverse=True)
     tickers = sorted({r["ticker"] for r in mon.values()})
     if periods and tickers:
@@ -165,7 +176,6 @@ def build_historical_excel():
         style_header(wp)
         widths(wp, [16] + [11] * len(tickers))
 
-    # --- Index history ---
     idx = load_csv("mse_index.csv", ("period",))
     wi = wb.create_sheet("Index (MASI)")
     wi.append(["Period", "MASI end", "Return %", "Mkt cap % GDP", "Summary", "Source"])
@@ -173,12 +183,11 @@ def build_historical_excel():
         r = idx[k]
         wi.append([
             r.get("period"), num(r.get("masi_end")), num(r.get("return_pct")),
-            num(r.get("market_cap_pct_gdp")), r.get("summary", "")[:200], r.get("source", ""),
+            num(r.get("market_cap_pct_gdp")), (r.get("summary") or "")[:200], r.get("source", ""),
         ])
     style_header(wi)
     widths(wi, [14, 14, 12, 14, 50, 50])
 
-    # --- Weekly index 2012-18 ---
     wk = load_csv("mse_weekly_index.csv", ("date",))
     ww = wb.create_sheet("Weekly index 2012-18")
     ww.append(["Date", "MASI", "Domestic", "Foreign", "Source"])
@@ -188,7 +197,6 @@ def build_historical_excel():
     style_header(ww)
     widths(ww, [12, 12, 12, 12, 50])
 
-    # --- Recent daily closes from mse_history ---
     prices = load_csv("mse_history.csv", ("date", "ticker"))
     if prices:
         wd = wb.create_sheet("Recent daily closes")
@@ -206,13 +214,15 @@ def build_historical_excel():
     return out
 
 if __name__ == "__main__":
+    print(f"backfill start  INCLUDE_WEEKLY={INCLUDE_WEEKLY}")
     mon = load_csv("mse_monthly.csv", ("period", "ticker"))
     idx = load_csv("mse_index.csv", ("period",))
     wk = load_csv("mse_weekly_index.csv", ("date",))
-    got = miss = 0
+    got = miss = attempted = 0
     for kind, period, names in candidates():
         if (kind == "monthly" and (period,) in idx) or (kind == "weekly" and (period,) in wk):
             continue
+        attempted += 1
         text, url = None, None
         for nm in names:
             text, url = pdf_text(nm)
@@ -220,6 +230,8 @@ if __name__ == "__main__":
                 break
         if not text:
             miss += 1
+            if attempted % 25 == 0:
+                print(f"… still going  tried={attempted} found={got} miss={miss}  last={period}")
             continue
         if kind == "monthly":
             moves, info = parse_report(text)
@@ -232,7 +244,7 @@ if __name__ == "__main__":
                 wk[(w["date"],)] = {**w, "source": url}
         got += 1
         print("ok", kind, period)
-        if got % 15 == 0:
+        if got % 10 == 0:
             for f, r, c in (
                 ("mse_monthly.csv", mon, ["period", "ticker", "change_pct", "source"]),
                 ("mse_index.csv", idx, ["period", "masi_end", "return_pct", "market_cap_pct_gdp", "summary", "source"]),
@@ -246,7 +258,6 @@ if __name__ == "__main__":
     ):
         save_csv(f, r, c)
     build_historical_excel()
-    # Also refresh the full multi-sheet from update_brain if daily history exists
     try:
         build_xlsx(
             load_csv("mse_history.csv", ("date", "ticker")),
@@ -254,7 +265,7 @@ if __name__ == "__main__":
         )
     except Exception as e:
         print("daily xlsx refresh skipped:", e)
-    print(f"reports found {got}, not found {miss}")
-    if got == 0 and miss > 50:
-        print("WARNING: almost no new PDFs found — check host availability")
+    print(f"done  found={got} miss={miss} attempted={attempted}")
+    if got == 0 and miss > 40:
+        print("WARNING: almost no PDFs found — Mondovisione may be blocking or names changed")
         sys.exit(1)

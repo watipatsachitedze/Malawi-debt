@@ -1,23 +1,32 @@
 name: backfill-reports
 on:
-  push:
-    paths: [backfill_reports.py]
   workflow_dispatch:
+    inputs:
+      include_weekly:
+        description: "Also crawl 2012-2018 weekly PDFs (slow)"
+        required: false
+        default: "false"
+        type: boolean
 concurrency: updater
 permissions:
   contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install deps
-        run: pip install openpyxl pypdf
+        run: |
+          pip install openpyxl pypdf
+          # optional faster extractor (AGPL); ignore failure
+          pip install pymupdf || true
       - name: Run historical backfill
+        env:
+          INCLUDE_WEEKLY: ${{ github.event.inputs.include_weekly == 'true' && '1' || '0' }}
         run: python backfill_reports.py
       - name: Validate data
         run: python tests/test_validation.py
@@ -25,7 +34,7 @@ jobs:
         run: |
           git config user.name updater
           git config user.email updater@users.noreply.github.com
-          git add MSE_history.xlsx data/ tests/ docs/ || true
+          git add MSE_history.xlsx data/ || true
           if ! git diff --cached --quiet; then
             git commit -m "backfill MSE reports $(date -u +%Y-%m-%d)"
             git pull --rebase || true
