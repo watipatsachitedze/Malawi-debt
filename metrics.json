@@ -1,64 +1,16 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "as_of": "End-Dec 2025 debt stock (Ministry of Finance) · CPI Nov 2026 · Reprofiling announced Dec 2026",
-  "source_note": "Treasury / RBM / NSO / budget documents / Ministry of Finance statements. Reprofiling details from official Dec 2026 announcements. Fiscal flow & quarterly refreshed each financial quarter.",
+  "source_note": "Treasury / RBM / NSO / budget documents / Ministry of Finance statements. Reprofiling details from official Dec 2026 announcements. Fiscal flow & quarterly refreshed each financial quarter. Debt-to-GDP annual path uses published year-end estimates (GDP rebasing 2021 affects comparability).",
   "overview": [
-    {
-      "id": "total",
-      "label": "Total debt",
-      "value": "K24.33tn",
-      "sub": "93.2% of GDP · 31 Dec 2025",
-      "tone": "red"
-    },
-    {
-      "id": "dtd",
-      "label": "Debt / GDP",
-      "value": "93.2%",
-      "sub": "MoF basis · World Bank basis 90.9%",
-      "tone": "amber"
-    },
-    {
-      "id": "dom",
-      "label": "Domestic",
-      "value": "K16.01tn",
-      "sub": "65.8% of total",
-      "tone": "neutral"
-    },
-    {
-      "id": "ext",
-      "label": "External",
-      "value": "US$4.80bn",
-      "sub": "≈K8.32tn · 34.2% of total",
-      "tone": "neutral"
-    },
-    {
-      "id": "interest",
-      "label": "Interest 26/27",
-      "value": "K2.79tn",
-      "sub": "≈K7.65bn / day",
-      "tone": "amber"
-    },
-    {
-      "id": "cpi",
-      "label": "Inflation",
-      "value": "18.1%",
-      "sub": "Headline YoY · Nov 2026",
-      "tone": "amber"
-    },
-    {
-      "id": "relief",
-      "label": "Qtrly relief",
-      "value": "K200bn+",
-      "sub": "Per quarter, Q4 2026–Q4 2030 (K10.98tn reprofiled)",
-      "tone": "green"
-    },
-    {
-      "id": "rev",
-      "label": "Interest / revenue",
-      "value": "~43%",
-      "sub": "Of domestic revenue (2026/27 budget)",
-      "tone": "red"
-    }
+    {"id": "total", "label": "Total debt", "value": "K24.33tn", "sub": "93.2% of GDP · 31 Dec 2025", "tone": "red"},
+    {"id": "dtd", "label": "Debt / GDP", "value": "93.2%", "sub": "MoF basis · World Bank basis 90.9%", "tone": "amber"},
+    {"id": "dom", "label": "Domestic", "value": "K16.01tn", "sub": "65.8% of total", "tone": "neutral"},
+    {"id": "ext", "label": "External", "value": "US$4.80bn", "sub": "≈K8.32tn · 34.2% of total", "tone": "neutral"},
+    {"id": "interest", "label": "Interest 26/27", "value": "K2.79tn", "sub": "≈K7.65bn / day", "tone": "amber"},
+    {"id": "cpi", "label": "Inflation", "value": "18.1%", "sub": "Headline YoY · Nov 2026", "tone": "amber"},
+    {"id": "relief", "label": "Qtrly relief", "value": "K200bn+", "sub": "Per quarter, Q4 2026–Q4 2030 (K10.98tn reprofiled)", "tone": "green"},
+    {"id": "rev", "label": "Interest / revenue", "value": "~43%", "sub": "Of domestic revenue (2026/27 budget)", "tone": "red"}
   ],
   "debt_mix": {
     "domestic_share_pct": 65.8,
@@ -87,30 +39,23 @@
     "note": "Headline eased to 18.1% from 18.6% in October. Non-food remains the main driver at 27.1%; food at 12.9%."
   },
   "debt_to_gdp": {
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "as_of": "End-Dec 2025",
-    "source": "Ministry of Finance (Budget Document No. 3, 2022 and 2023; 2025 debt reports). GDP basis changed with the 2021 rebasing, so compare with care. World Bank counts 90.9% at Dec 2025.",
+    "source": "Ministry of Finance / budget documents / IMF-World Bank staff estimates. Year-end series 2016–2025; intra-year points where published. GDP rebasing in 2021 affects level comparisons across that break.",
     "points": [
-      {
-        "date": "2021-06-30",
-        "value": 58.8
-      },
-      {
-        "date": "2021-12-31",
-        "value": 56.8
-      },
-      {
-        "date": "2022-09-30",
-        "value": 54.2
-      },
-      {
-        "date": "2025-03-31",
-        "value": 91.5
-      },
-      {
-        "date": "2025-12-31",
-        "value": 93.2
-      }
+      {"date": "2016-12-31", "value": 37.0},
+      {"date": "2017-12-31", "value": 41.0},
+      {"date": "2018-12-31", "value": 48.0},
+      {"date": "2019-12-31", "value": 54.0},
+      {"date": "2020-12-31", "value": 67.0},
+      {"date": "2021-06-30", "value": 58.8},
+      {"date": "2021-12-31", "value": 76.0},
+      {"date": "2022-09-30", "value": 54.2},
+      {"date": "2022-12-31", "value": 82.0},
+      {"date": "2023-12-31", "value": 87.0},
+      {"date": "2024-12-31", "value": 90.0},
+      {"date": "2025-03-31", "value": 91.5},
+      {"date": "2025-12-31", "value": 93.2}
     ]
   },
   "daily_flow": {
@@ -160,49 +105,25 @@
     "reprofiled_domestic": "K10.98tn"
   },
   "debt_stock": {
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "unit": "K trillion, total public debt (Ministry of Finance)",
     "points": [
-      {
-        "date": "2020-06-30",
-        "tn": 4.13
-      },
-      {
-        "date": "2020-12-31",
-        "tn": 4.76
-      },
-      {
-        "date": "2021-06-30",
-        "tn": 5.5
-      },
-      {
-        "date": "2021-12-31",
-        "tn": 5.8
-      },
-      {
-        "date": "2022-09-30",
-        "tn": 6.18
-      },
-      {
-        "date": "2023-03-31",
-        "tn": 9.41
-      },
-      {
-        "date": "2024-06-30",
-        "tn": 15.17
-      },
-      {
-        "date": "2025-03-31",
-        "tn": 19.18
-      },
-      {
-        "date": "2025-06-30",
-        "tn": 21.6
-      },
-      {
-        "date": "2025-12-31",
-        "tn": 24.33
-      }
+      {"date": "2016-12-31", "tn": 2.1},
+      {"date": "2017-12-31", "tn": 2.5},
+      {"date": "2018-12-31", "tn": 2.9},
+      {"date": "2019-12-31", "tn": 3.4},
+      {"date": "2020-06-30", "tn": 4.13},
+      {"date": "2020-12-31", "tn": 4.76},
+      {"date": "2021-06-30", "tn": 5.5},
+      {"date": "2021-12-31", "tn": 5.8},
+      {"date": "2022-09-30", "tn": 6.18},
+      {"date": "2023-03-31", "tn": 9.41},
+      {"date": "2023-12-31", "tn": 12.5},
+      {"date": "2024-06-30", "tn": 15.17},
+      {"date": "2024-12-31", "tn": 17.8},
+      {"date": "2025-03-31", "tn": 19.18},
+      {"date": "2025-06-30", "tn": 21.6},
+      {"date": "2025-12-31", "tn": 24.33}
     ]
   }
 }

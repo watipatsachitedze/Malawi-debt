@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-09",
-  "source": "Treasury / IMF / World Bank staff estimates",
-  "note": "Updated yearly when official year-end debt-to-GDP is published.",
+  "updated": "2026-12-17",
+  "source": "Treasury / IMF / World Bank staff estimates / MoF",
+  "note": "Year-end debt-to-GDP. Mirror of metrics.json annual spine for charts. GDP rebasing 2021 affects comparability.",
   "years": ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
   "ratios": [37, 41, 48, 54, 67, 76, 82, 87, 90, 93.2]
 }
