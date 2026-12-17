@@ -4,7 +4,8 @@ on:
     paths: [backfill_reports.py]
   workflow_dispatch:
 concurrency: updater
-permissions: {contents: write}
+permissions:
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -12,9 +13,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install openpyxl pypdf && python backfill_reports.py
-      - run: |
-          git config user.name updater && git config user.email updater@users.noreply.github.com
-          git add MSE_history.xlsx data
-          if ! git diff --cached --quiet; then git commit -m "backfill MSE reports" && git pull --rebase && git push; fi
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install openpyxl pypdf
+      - name: Run historical backfill
+        run: python backfill_reports.py
+      - name: Commit MSE history
+        run: |
+          git config user.name updater
+          git config user.email updater@users.noreply.github.com
+          git add MSE_history.xlsx data/
+          if ! git diff --cached --quiet; then
+            git commit -m "backfill MSE reports $(date -u +%Y-%m-%d)"
+            git pull --rebase || true
+            git push
+          else
+            echo "No backfill changes"
+          fi
