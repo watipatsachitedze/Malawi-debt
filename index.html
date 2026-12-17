@@ -118,6 +118,10 @@ body{background:radial-gradient(1000px 420px at 50% -80px,rgba(217,48,37,.06),tr
 @media(max-width:720px){.page{padding-bottom:5.5rem}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.25rem calc(.7rem + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-top:1px solid var(--border);font-size:.78rem;color:var(--muted);font-weight:600;transform:translateY(110%);transition:transform .3s}.mbar.on{transform:none}[data-theme="dark"] .mbar{background:rgba(26,26,31,.55)}.mbar b{color:var(--red);font-size:1.05rem;font-variant-numeric:tabular-nums}}
 .card-src{font-size:.65rem;color:var(--blue);margin-top:.4rem;font-weight:600}
+/* ---- calmer colour system: numbers neutral, red as the only accent ---- */
+[data-theme] .card-value.red,[data-theme] .card-value.green,[data-theme] .card-value.amber,.hero-stats b.red{color:var(--text)}
+.card::after{display:none}
+[data-theme] .rbm-stance .label.amber,[data-theme] .rbm-stance .label.red,[data-theme] .rbm-stance .label.green{color:var(--muted)}
 </style>
 </head>
 <body>
