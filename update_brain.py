@@ -34,7 +34,7 @@ def wr(f, o): json.dump(o, open(os.path.join(D, f), "w", encoding="utf-8"), inde
 NOW = datetime.now(timezone.utc); TODAY = (NOW + timedelta(hours=2)).date()   # Malawi time (CAT)
 
 # ---------------- MSE prices -> history ----------------
-H = ["date", "ticker", "name", "price", "change_pct", "volume", "source", "fetched_at"]
+H = ["date", "ticker", "name", "price", "change_pct", "volume", "open", "high", "low", "source", "fetched_at"]
 M = ["date", "shares_traded", "value_mwk", "market_cap", "gainers", "losers", "source"]
 def load_csv(f, key):
     try: return {tuple(r[k] for k in key): r for r in csv.DictReader(open(os.path.join(D, "data", f), encoding="utf-8"))}
@@ -83,12 +83,13 @@ def build_xlsx(prices, market):
         hdr(ws); ws.freeze_panes = "B2"; ws.auto_filter.ref = ws.dimensions
         for i, w in enumerate(widths, 1): ws.column_dimensions[get_column_letter(i)].width = w
     d = lambda s: datetime.strptime(s, "%Y-%m-%d").date()
-    ws = wb.active; ws.title = "Prices"; ws.append(["Date", "Ticker", "Name", "Price (MWK)", "Change %", "Volume", "Source"])
+    ws = wb.active; ws.title = "Prices"; ws.append(["Date", "Ticker", "Name", "Close (MWK)", "Change %", "Volume", "Open", "High", "Low", "Source"])
     rows = sorted(prices.values(), key=lambda r: (r["date"], r["ticker"]), reverse=True)
-    for r in rows: ws.append([d(r["date"]), r["ticker"], r["name"], num(r["price"]), num(r["change_pct"]) if r["change_pct"] != "" else None, int(num(r["volume"])) if r["volume"] != "" else None, r["source"]])
+    for r in rows: ws.append([d(r["date"]), r["ticker"], r["name"], num(r["price"]), num(r["change_pct"]) if r["change_pct"] != "" else None, int(num(r["volume"])) if r["volume"] != "" else None, num(r.get("open")), num(r.get("high")), num(r.get("low")), r["source"]])
     for row in ws.iter_rows(min_row=2):
         row[0].number_format = "yyyy-mm-dd"; row[3].number_format = "#,##0.00"; row[4].number_format = "0.00"; row[5].number_format = "#,##0"
-    fin(ws, [12, 10, 34, 14, 10, 14, 22])
+        for c in row[6:9]: c.number_format = "#,##0.00"
+    fin(ws, [12, 10, 34, 14, 10, 14, 12, 12, 12, 22])
     tick = sorted({r["ticker"] for r in rows}); days = sorted({r["date"] for r in rows})
     ws2 = wb.create_sheet("Closing prices"); ws2.append(["Date"] + tick)
     for day in days: ws2.append([d(day)] + [num(prices[(day, t)]["price"]) if (day, t) in prices else None for t in tick])
@@ -98,6 +99,15 @@ def build_xlsx(prices, market):
     for k in sorted(market, reverse=True): r = market[k]; ws3.append([d(r["date"]), num(r.get("shares_traded", "")), num(r.get("value_mwk", "")), r.get("market_cap", ""), r.get("gainers", ""), r.get("losers", ""), r.get("source", "")])
     for row in ws3.iter_rows(min_row=2): row[0].number_format = "yyyy-mm-dd"; row[1].number_format = "#,##0"; row[2].number_format = "#,##0.00"
     fin(ws3, [12, 16, 22, 18, 10, 10, 22])
+    NUMC = {"change_pct", "masi_end", "return_pct", "market_cap_pct_gdp", "masi", "domestic", "foreign"}
+    for f, title, cols in (("mse_monthly.csv", "Monthly moves", ["period", "ticker", "change_pct", "source"]),
+                           ("mse_index.csv", "Index and analysis", ["period", "masi_end", "return_pct", "market_cap_pct_gdp", "summary", "source"]),
+                           ("mse_weekly_index.csv", "Weekly index 2012-18", ["date", "masi", "domestic", "foreign", "source"])):
+        fp = os.path.join(D, "data", f)
+        if not os.path.exists(fp): continue
+        wx = wb.create_sheet(title); wx.append([c.replace("_", " ").title() for c in cols])
+        for r in sorted(csv.DictReader(open(fp, encoding="utf-8")), key=lambda r: r[cols[0]], reverse=True): wx.append([(num(r[c]) if c in NUMC else r[c]) for c in cols])
+        fin(wx, [14] + [16] * (len(cols) - 2) + [60])
     wb.save(os.path.join(D, "MSE_history.xlsx"))
 
 def run_mse():
@@ -107,7 +117,7 @@ def run_mse():
         except Exception as e: print("skip", u, e)
     if not new: print("MSE: no prices parsed"); return
     prices, market = load_csv("mse_history.csv", ("date", "ticker")), load_csv("mse_market.csv", ("date",))
-    for r in new: prices[(r["date"], r["ticker"])] = {**r, "price": r["price"]}
+    for r in new: prices[(r["date"], r["ticker"])] = {**prices.get((r["date"], r["ticker"]), {}), **r}
     for s in summ: market[(s["date"],)] = {**market.get((s["date"],), {}), **s}
     save_csv("mse_history.csv", prices, H); save_csv("mse_market.csv", market, M); build_xlsx({k: v for k, v in prices.items()}, {k[0]: v for k, v in market.items()})
     mse = rd("mse.json", {}); latest = max(r["date"] for r in new); ch = False
