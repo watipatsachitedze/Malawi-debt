@@ -18,6 +18,8 @@ jobs:
         run: pip install openpyxl pypdf
       - name: Run updater
         run: python update_brain.py
+      - name: Validate data
+        run: python tests/test_validation.py
       - name: Commit data changes
         run: |
           git config user.name updater
