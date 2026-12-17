@@ -1,21 +1,5 @@
 """Deep history from MSE PDF reports (Mondovisione + official mirrors).
-Resumable: safe to re-run.
-
-DEFAULT (fast enough for Actions): monthly + quarterly + annual from 2019 only.
-Set INCLUDE_WEEKLY=1 to also crawl weekly index PDFs 2012-2018 (much slower).
-
-Outputs:
-  data/mse_monthly.csv      per-counter % moves by month/quarter/year
-  data/mse_index.csv        MASI level, return, market-cap % GDP, summary
-  data/mse_weekly_index.csv weekly All/Domestic/Foreign index 2012-2018 (if enabled)
-  MSE_history.xlsx          multi-sheet workbook
-
-PDF text extraction: pypdf (BSD, pure Python). For speed on large runs you can
-optionally `pip install pymupdf` — the script will use it when available.
-Do NOT use pdfplumber here (too slow for bulk HTTP+extract).
-
-Run:  python backfill_reports.py
-      INCLUDE_WEEKLY=1 python backfill_reports.py
+Resumable. INCLUDE_WEEKLY defaults ON for maximum detail (set INCLUDE_WEEKLY=0 to skip 2012-2018 weeklies).
 """
 import time, calendar, sys, os
 from datetime import date, timedelta
@@ -30,7 +14,7 @@ ALIAS = {
     "FDH": "FDHB", "FDH BANK": "FDHB",
 }
 TOK = r"\b([A-Z]{2,10})\s*\(\s*(-?\d+(?:\.\d+)?)\s*%\s*\)"
-INCLUDE_WEEKLY = os.getenv("INCLUDE_WEEKLY", "").strip() in ("1", "true", "yes")
+INCLUDE_WEEKLY = os.getenv("INCLUDE_WEEKLY", "1").strip().lower() not in ("0", "false", "no")
 
 def parse_report(t):
     t = re.sub(r"\s+", " ", t)
@@ -73,9 +57,8 @@ def parse_weekly(t):
     )
 
 def _extract_text(blob: bytes) -> str:
-    """Prefer PyMuPDF when installed (fast); else pypdf."""
     try:
-        import pymupdf  # optional
+        import pymupdf
         doc = pymupdf.open(stream=blob, filetype="pdf")
         try:
             return " ".join((page.get_text() or "") for page in doc)
@@ -151,7 +134,6 @@ def build_historical_excel():
     def widths(ws, ws_list):
         for i, w in enumerate(ws_list, 1):
             ws.column_dimensions[get_column_letter(i)].width = w
-
     mon = load_csv("mse_monthly.csv", ("period", "ticker"))
     ws = wb.active
     ws.title = "Monthly % moves"
@@ -161,7 +143,6 @@ def build_historical_excel():
         ws.append([r.get("period"), r.get("ticker"), num(r.get("change_pct")), r.get("source", "")])
     style_header(ws)
     widths(ws, [16, 12, 12, 60])
-
     periods = sorted({r["period"] for r in mon.values()}, reverse=True)
     tickers = sorted({r["ticker"] for r in mon.values()})
     if periods and tickers:
@@ -175,19 +156,14 @@ def build_historical_excel():
             wp.append(row)
         style_header(wp)
         widths(wp, [16] + [11] * len(tickers))
-
     idx = load_csv("mse_index.csv", ("period",))
     wi = wb.create_sheet("Index (MASI)")
     wi.append(["Period", "MASI end", "Return %", "Mkt cap % GDP", "Summary", "Source"])
     for k in sorted(idx, reverse=True):
         r = idx[k]
-        wi.append([
-            r.get("period"), num(r.get("masi_end")), num(r.get("return_pct")),
-            num(r.get("market_cap_pct_gdp")), (r.get("summary") or "")[:200], r.get("source", ""),
-        ])
+        wi.append([r.get("period"), num(r.get("masi_end")), num(r.get("return_pct")), num(r.get("market_cap_pct_gdp")), (r.get("summary") or "")[:200], r.get("source", "")])
     style_header(wi)
     widths(wi, [14, 14, 12, 14, 50, 50])
-
     wk = load_csv("mse_weekly_index.csv", ("date",))
     ww = wb.create_sheet("Weekly index 2012-18")
     ww.append(["Date", "MASI", "Domestic", "Foreign", "Source"])
@@ -196,7 +172,6 @@ def build_historical_excel():
         ww.append([r.get("date"), num(r.get("masi")), num(r.get("domestic")), num(r.get("foreign")), r.get("source", "")])
     style_header(ww)
     widths(ww, [12, 12, 12, 12, 50])
-
     prices = load_csv("mse_history.csv", ("date", "ticker"))
     if prices:
         wd = wb.create_sheet("Recent daily closes")
@@ -207,7 +182,6 @@ def build_historical_excel():
             wd.append([day] + [num(prices[(day, t)]["price"]) if (day, t) in prices else None for t in ticks])
         style_header(wd)
         widths(wd, [12] + [11] * len(ticks))
-
     out = os.path.join(D, "MSE_history.xlsx")
     wb.save(out)
     print(f"Wrote {out} ({len(mon)} monthly rows, {len(idx)} index periods, {len(wk)} weekly points)")
