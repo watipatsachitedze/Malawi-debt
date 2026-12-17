@@ -1,5 +1,14 @@
 {
- "values": {},
+ "values": {
+  "headline_cpi": {
+   "value": "18.1%",
+   "sub": "RBM · Nov 2026",
+   "source": "metrics.json",
+   "url": "",
+   "as_of": "2026-12-16",
+   "quote": "seeded from metrics"
+  }
+ },
  "signals": [],
- "updated": "2026-12-17T13:02:41.685826+00:00"
+ "updated": "2026-12-17T17:36:45.994718+00:00"
 }
