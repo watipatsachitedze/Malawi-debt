@@ -1,17 +1,16 @@
-"""Malawi Debt updater (free, no AI, no API key).
-1) Scrapes MSE prices (official site first) -> data/mse_history.csv + data/mse_market.csv -> MSE_history.xlsx + mse.json
-2) Reads news feeds/pages with robust patterns -> live.json (policy cards, debt stock, debt/GDP, signals)
-3) Validates critical outputs; exits non-zero if key data is missing so workflows fail visibly.
-Run:  python update_brain.py     (pip install openpyxl pypdf)
+"""Malawi Debt updater — live MSE tape + news signals (free, no API key).
+1) Official MSE first -> data/mse_history.csv + data/mse_tape.json + mse.json
+2) News patterns -> live.json
+3) Validate; exit non-zero if tape is bad so Actions fail visibly.
+Run: python update_brain.py  (pip install openpyxl pypdf)
 """
 import os, re, io, csv, json, html, sys, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 
 D = os.getenv("SITE_DIR", ".")
-UA = {"User-Agent": "Mozilla/5.0 (compatible; malawidebt-updater/1.1; +https://malawidebt.site)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; malawidebt-updater/1.2; +https://malawidebt.site)"}
 
-# Official first, then reliable third-party fallbacks. Check sites' terms before scraping.
 MSE_PAGES = [
     "https://www.mse.co.mw/",
     "https://mse.co.mw/market/mainboard",
@@ -24,30 +23,26 @@ FEEDS = [
     "https://malawi24.com/feed",
     "https://times.mw/feed",
 ]
-PAGES = [
-    "https://www.rbm.mw",
-    "https://www.finance.gov.mw",
-]
+PAGES = ["https://www.rbm.mw", "https://www.finance.gov.mw"]
 MAX_AGE_DAYS = 30
 
-# Broader, more tolerant patterns. First non-None capture group is the number.
 PATTERNS = {
     "import_cover": (
         r"(?:import\s+cover|months?\s+of\s+import\s+cover)[^.]{0,100}?\b(?:to|at|of|stood\s+at|was)\s+(\d+(?:\.\d+)?)\s*months?|"
         r"(\d+(?:\.\d+)?)\s*months?(?:['’]s)?\s+(?:of\s+)?import\s+cover",
-        (0.5, 12), "{} months"
+        (0.5, 12), "{} months",
     ),
     "policy_rate": (
         r"(?:policy\s+rate|monetary\s+policy\s+rate|RBM\s+policy\s+rate)[^.]{0,90}?\b(?:to|at|of|held\s+at|remained\s+at)\s+(\d{1,2}(?:\.\d+)?)\s*(?:%|per\s*cent|percent)",
-        (5, 50), "{}%"
+        (5, 50), "{}%",
     ),
     "lombard": (
         r"lombard(?:\s+facility)?(?:\s+rate)?[^.]{0,70}?\b(?:to|at|of|raised\s+to)\s+(\d{1,2}(?:\.\d+)?)\s*(?:%|per\s*cent|percent)",
-        (5, 60), "{}%"
+        (5, 60), "{}%",
     ),
     "headline_cpi": (
         r"(?:headline\s+inflation|inflation\s+rate|year[- ]on[- ]year\s+inflation|YoY\s+inflation)[^.]{0,70}?\b(?:to|at|of|eased\s+to|stood\s+at)\s+(\d{1,2}(?:\.\d+)?)\s*(?:%|per\s*cent|percent)",
-        (1, 80), "{}%"
+        (1, 80), "{}%",
     ),
 }
 LABEL = {
@@ -62,7 +57,7 @@ def get(u, timeout=15):
     return urllib.request.urlopen(req, timeout=timeout).read()
 
 def clean(t):
-    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", t, flags=re.S|re.I)
+    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", t, flags=re.S | re.I)
     t = re.sub(r"<[^>]+>", " ", t)
     return re.sub(r"\s+", " ", html.unescape(t)).strip()
 
@@ -83,13 +78,14 @@ def rd(f, default):
         return default
 
 def wr(f, o):
-    with open(os.path.join(D, f), "w", encoding="utf-8") as fh:
+    path = os.path.join(D, f)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
         json.dump(o, fh, indent=1, ensure_ascii=False)
 
 NOW = datetime.now(timezone.utc)
-TODAY = (NOW + timedelta(hours=2)).date()  # Malawi CAT
+TODAY = (NOW + timedelta(hours=2)).date()
 
-# ---------------- MSE prices ----------------
 H = ["date", "ticker", "name", "price", "change_pct", "volume", "open", "high", "low", "source", "fetched_at"]
 M = ["date", "shares_traded", "value_mwk", "market_cap", "gainers", "losers", "source"]
 
@@ -109,10 +105,8 @@ def save_csv(f, rows, cols):
             w.writerow({c: rows[k].get(c, "") for c in cols})
 
 def parse_mse_official(html_bytes, url):
-    """Parse the clean tables on mse.co.mw / mainboard."""
     text = html_bytes.decode("utf-8", "ignore")
     day = TODAY
-    # Prefer explicit date in page
     m = re.search(r"(?:Stats as at|Updated on:)\s*(\d{1,2})/(\d{1,2})/(\d{2,4})", text, re.I)
     if m:
         y = int(m.group(3))
@@ -127,21 +121,15 @@ def parse_mse_official(html_bytes, url):
         day = cat.date() if cat.hour >= 15 else cat.date() - timedelta(days=1)
         while day.weekday() >= 5:
             day -= timedelta(days=1)
-
     out = []
-    # Main board table rows: Symbol | Open | Close | % Change | Volume | Turnover
-    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", text, re.S|re.I):
-        cells = [clean(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S|re.I)]
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", text, re.S | re.I):
+        cells = [clean(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S | re.I)]
         if len(cells) < 4:
             continue
-        # First cell often contains the ticker (sometimes as link text)
         ticker = re.sub(r"[^A-Z0-9.]", "", cells[0].upper())
         if not re.fullmatch(r"[A-Z][A-Z0-9.]{1,9}", ticker):
             continue
-        # Prefer Close Price column when present
-        price = None
-        chg = None
-        vol = None
+        price = chg = vol = None
         for i, c in enumerate(cells[1:], 1):
             n = num(c)
             if n is None:
@@ -157,22 +145,21 @@ def parse_mse_official(html_bytes, url):
                 date=day.isoformat(), ticker=ticker, name="", price=price,
                 change_pct=chg if chg is not None else "",
                 volume=vol if vol is not None else "",
-                source=host(url), fetched_at=NOW.isoformat(timespec="minutes")
+                open="", high="", low="",
+                source=host(url), fetched_at=NOW.isoformat(timespec="minutes"),
             ))
-    # Also catch simple "TICKER 99.73 (-0.04)" lines used in side panels
     for m in re.finditer(r"\b([A-Z]{2,10})\s+([\d,]+\.\d{1,4})\s*\(([+-]?\d+(?:\.\d+)?)\)", text):
         t, p, c = m.group(1), num(m.group(2)), num(m.group(3))
         if t and p and p > 0 and not any(r["ticker"] == t for r in out):
             out.append(dict(
                 date=day.isoformat(), ticker=t, name="", price=p,
-                change_pct=c if c is not None else "",
-                volume="", source=host(url), fetched_at=NOW.isoformat(timespec="minutes")
+                change_pct=c if c is not None else "", volume="",
+                open="", high="", low="",
+                source=host(url), fetched_at=NOW.isoformat(timespec="minutes"),
             ))
-    s = dict(date=day.isoformat(), source=host(url))
-    return out, s
+    return out, dict(date=day.isoformat(), source=host(url))
 
 def parse_mse_generic(h, url):
-    """Fallback parser for third-party pages."""
     text = clean(h)
     day = TODAY
     m = re.search(r"TRADING SUMMARY FOR \w+,\s*(\w+ \d{1,2}, \d{4})", text, re.I)
@@ -211,15 +198,12 @@ def parse_mse_generic(h, url):
                 price=p,
                 change_pct="" if idx["c"] >= len(r) or num(r[idx["c"]]) is None else num(r[idx["c"]]),
                 volume="" if idx["v"] >= len(r) or num(r[idx["v"]]) is None else int(num(r[idx["v"]])),
-                source=host(url), fetched_at=NOW.isoformat(timespec="minutes")
+                open="", high="", low="",
+                source=host(url), fetched_at=NOW.isoformat(timespec="minutes"),
             ))
     s = dict(date=day.isoformat(), source=host(url))
     if (m := re.search(r"total of ([\d,]+) shares.{0,80}?market value of MWK ([\d,\.]+)", text, re.I)):
         s.update(shares_traded=m.group(1).replace(",", ""), value_mwk=m.group(2).replace(",", ""))
-    if (m := re.search(r"market capitali[sz]ation[^.]{0,60}?MWK ([\d\.]+ \w+)", text, re.I)):
-        s["market_cap"] = m.group(1)
-    if (m := re.search(r"ending with (\w+) gainers? and (\w+) losers?", text, re.I)):
-        s.update(gainers=m.group(1), losers=m.group(2))
     return out, s
 
 def build_xlsx(prices, market):
@@ -227,68 +211,67 @@ def build_xlsx(prices, market):
     from openpyxl.styles import Font, PatternFill
     from openpyxl.utils import get_column_letter
     wb = Workbook()
-    def hdr(ws):
+    def fin(ws, widths):
         for c in ws[1]:
             c.font = Font(bold=True, color="FFFFFF")
             c.fill = PatternFill("solid", fgColor="D93025")
-    def fin(ws, widths):
-        hdr(ws)
         ws.freeze_panes = "B2"
-        ws.auto_filter.ref = ws.dimensions
+        try:
+            ws.auto_filter.ref = ws.dimensions
+        except Exception:
+            pass
         for i, w in enumerate(widths, 1):
             ws.column_dimensions[get_column_letter(i)].width = w
     d = lambda s: datetime.strptime(s, "%Y-%m-%d").date()
     ws = wb.active
     ws.title = "Prices"
-    ws.append(["Date", "Ticker", "Name", "Close (MWK)", "Change %", "Volume", "Open", "High", "Low", "Source"])
+    ws.append(["Date", "Ticker", "Name", "Close (MWK)", "Change %", "Volume", "Source"])
     rows = sorted(prices.values(), key=lambda r: (r["date"], r["ticker"]), reverse=True)
     for r in rows:
         ws.append([d(r["date"]), r["ticker"], r.get("name", ""), num(r["price"]), num(r.get("change_pct")),
-                   int(num(r["volume"])) if num(r.get("volume")) is not None else None,
-                   num(r.get("open")), num(r.get("high")), num(r.get("low")), r.get("source", "")])
-    for row in ws.iter_rows(min_row=2):
-        row[0].number_format = "yyyy-mm-dd"
-        row[3].number_format = "#,##0.00"
-        row[4].number_format = "0.00"
-        row[5].number_format = "#,##0"
-        for c in row[6:9]:
-            c.number_format = "#,##0.00"
-    fin(ws, [12, 10, 34, 14, 10, 14, 12, 12, 12, 22])
+                   int(num(r["volume"])) if num(r.get("volume")) is not None else None, r.get("source", "")])
+    fin(ws, [12, 10, 28, 14, 10, 12, 22])
     tick = sorted({r["ticker"] for r in rows})
     days = sorted({r["date"] for r in rows})
     ws2 = wb.create_sheet("Closing prices")
     ws2.append(["Date"] + tick)
     for day in days:
         ws2.append([d(day)] + [num(prices[(day, t)]["price"]) if (day, t) in prices else None for t in tick])
-    for row in ws2.iter_rows(min_row=2):
-        row[0].number_format = "yyyy-mm-dd"
-    fin(ws2, [12] + [11] * len(tick))
-    ws3 = wb.create_sheet("Daily market")
-    ws3.append(["Date", "Shares traded", "Value traded (MWK)", "Market cap", "Gainers", "Losers", "Source"])
-    for k in sorted(market, reverse=True):
-        r = market[k]
-        ws3.append([d(r["date"]), num(r.get("shares_traded", "")), num(r.get("value_mwk", "")),
-                    r.get("market_cap", ""), r.get("gainers", ""), r.get("losers", ""), r.get("source", "")])
-    for row in ws3.iter_rows(min_row=2):
-        row[0].number_format = "yyyy-mm-dd"
-        row[1].number_format = "#,##0"
-        row[2].number_format = "#,##0.00"
-    fin(ws3, [12, 16, 22, 18, 10, 10, 22])
-    NUMC = {"change_pct", "masi_end", "return_pct", "market_cap_pct_gdp", "masi", "domestic", "foreign"}
-    for f, title, cols in (
-        ("mse_monthly.csv", "Monthly moves", ["period", "ticker", "change_pct", "source"]),
-        ("mse_index.csv", "Index and analysis", ["period", "masi_end", "return_pct", "market_cap_pct_gdp", "summary", "source"]),
-        ("mse_weekly_index.csv", "Weekly index 2012-18", ["date", "masi", "domestic", "foreign", "source"]),
-    ):
-        fp = os.path.join(D, "data", f)
-        if not os.path.exists(fp):
-            continue
-        wx = wb.create_sheet(title)
-        wx.append([c.replace("_", " ").title() for c in cols])
-        for r in sorted(csv.DictReader(open(fp, encoding="utf-8")), key=lambda r: r[cols[0]], reverse=True):
-            wx.append([(num(r[c]) if c in NUMC else r[c]) for c in cols])
-        fin(wx, [14] + [16] * (len(cols) - 2) + [60])
+    fin(ws2, [12] + [11] * max(len(tick), 1))
     wb.save(os.path.join(D, "MSE_history.xlsx"))
+
+def write_mse_tape(prices, session_rows, latest):
+    by = {}
+    for (d, t), r in sorted(prices.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+        ticker = r.get("ticker") or t
+        by.setdefault(ticker, []).append({
+            "date": r.get("date") or d,
+            "price": num(r.get("price")),
+            "change_pct": num(r.get("change_pct")) if r.get("change_pct") not in ("", None) else None,
+            "volume": num(r.get("volume")) if r.get("volume") not in ("", None) else None,
+            "source": r.get("source") or "",
+        })
+    for t in list(by):
+        by[t] = [x for x in by[t] if x.get("price") is not None][-500:]
+    session = [{
+        "ticker": r.get("ticker"),
+        "name": r.get("name") or "",
+        "date": r.get("date") or latest,
+        "price": num(r.get("price")),
+        "change_pct": num(r.get("change_pct")) if r.get("change_pct") not in ("", None) else None,
+        "volume": num(r.get("volume")) if r.get("volume") not in ("", None) else None,
+        "source": r.get("source") or "",
+    } for r in session_rows]
+    wr(os.path.join("data", "mse_tape.json"), {
+        "schema": "mse_tape_v1",
+        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "session_date": latest,
+        "tickers": sorted(by.keys()),
+        "session": session,
+        "history": by,
+        "note": "Append-only closes; official MSE preferred.",
+    })
+    print(f"tape: {len(session)} session, {len(by)} tickers, {sum(len(v) for v in by.values())} points")
 
 def run_mse():
     new, summ = [], []
@@ -301,51 +284,78 @@ def run_mse():
                 o, s = parse_mse_generic(raw.decode("utf-8", "ignore"), u)
             if o:
                 new += o
-                summ.append(s)
+                if s:
+                    summ.append(s)
                 print(f"MSE ok {host(u)}: {len(o)} prices")
                 if "mse.co.mw" in u and len(o) >= 10:
-                    break  # prefer official data
+                    break
         except Exception as e:
             print("skip", u, type(e).__name__, e)
     if not new:
         print("MSE: no prices parsed from any source")
         return False
+    seen, deduped = set(), []
+    for r in new:
+        t = r.get("ticker")
+        if not t or t in seen:
+            continue
+        seen.add(t)
+        deduped.append(r)
+    new = deduped
     prices = load_csv("mse_history.csv", ("date", "ticker"))
     market = load_csv("mse_market.csv", ("date",))
     for r in new:
-        prices[(r["date"], r["ticker"])] = {**prices.get((r["date"], r["ticker"]), {}), **{k: v for k, v in r.items() if v != ""}}
+        key = (r["date"], r["ticker"])
+        prev = prices.get(key, {})
+        merged = {**prev}
+        for k, v in r.items():
+            if v != "" and v is not None:
+                merged[k] = v
+        prices[key] = merged
     for s in summ:
-        market[(s["date"],)] = {**market.get((s["date"],), {}), **s}
+        if s.get("date"):
+            market[(s["date"],)] = {**market.get((s["date"],), {}), **{k: v for k, v in s.items() if v != ""}}
     save_csv("mse_history.csv", prices, H)
     save_csv("mse_market.csv", market, M)
-    build_xlsx({k: v for k, v in prices.items()}, {k[0]: v for k, v in market.items()})
-    mse = rd("mse.json", {})
+    try:
+        build_xlsx({k: v for k, v in prices.items()}, {k[0]: v for k, v in market.items()})
+    except Exception as e:
+        print("xlsx skip", e)
     latest = max(r["date"] for r in new)
-    ch = False
-    for st in mse.get("stocks", []):
-        r = next((x for x in new if x["ticker"] == st["t"] and x["date"] == latest), None)
-        if r and r["price"] != st.get("price"):
-            old = num(st.get("price")) or 0
-            st["chg"] = r["change_pct"] if r["change_pct"] != "" else (round((r["price"] - old) / old * 100, 2) if old else 0)
-            st["price"] = r["price"]
-            ch = True
-    if ch or not mse.get("updated"):
-        mse["updated"] = latest
-        wr("mse.json", mse)
+    write_mse_tape(prices, new, latest)
+    mse = rd("mse.json", {}) or {}
+    stocks = mse.get("stocks") or []
+    by_t = {st.get("t"): st for st in stocks if st.get("t")}
+    for r in new:
+        t = r["ticker"]
+        st = by_t.get(t)
+        if not st:
+            st = {"t": t, "name": r.get("name") or t, "price": r["price"], "chg": r.get("change_pct") or 0}
+            stocks.append(st)
+            by_t[t] = st
+            continue
+        old = num(st.get("price")) or 0
+        new_p = num(r.get("price"))
+        if new_p is not None:
+            st["chg"] = r["change_pct"] if r.get("change_pct") != "" else (round((new_p - old) / old * 100, 2) if old else 0)
+            st["price"] = new_p
+            if r.get("name"):
+                st["name"] = r["name"]
+    mse["stocks"] = stocks
+    mse["updated"] = latest
+    mse["source"] = mse.get("source") or "Malawi Stock Exchange"
+    mse["source_url"] = "https://www.mse.co.mw/"
+    wr("mse.json", mse)
     print(f"MSE: {len(new)} prices for {latest}, history rows {len(prices)}")
     return True
 
-# ---------------- news / official pages -> live.json ----------------
 def collect():
     docs = []
     for u in FEEDS:
         try:
             root = ET.fromstring(get(u))
             for i in list(root.iter("item"))[:30]:
-                body = clean(
-                    i.findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
-                    or i.findtext("description") or ""
-                )
+                body = clean(i.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or i.findtext("description") or "")
                 try:
                     d = parsedate_to_datetime(i.findtext("pubDate")).date()
                 except Exception:
@@ -356,27 +366,20 @@ def collect():
     for u in PAGES:
         try:
             b = get(u)
-            if b[:4] == b"%PDF":
-                from pypdf import PdfReader
-                t = " ".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(b)).pages)
-            else:
-                t = clean(b.decode("utf-8", "ignore"))
+            t = clean(b.decode("utf-8", "ignore")) if b[:4] != b"%PDF" else ""
             docs.append((u, t, None, host(u)))
         except Exception as e:
             print("skip page", u, type(e).__name__, e)
     return sorted(docs, key=lambda x: x[2] or TODAY, reverse=True)
 
 def run_news():
-    live = rd("live.json", {})
+    live = rd("live.json", {}) or {}
     vals = live.setdefault("values", {})
     sig = live.get("signals", [])
     seen = {x.get("url") for x in sig}
     docs = collect()
-    found = 0
-
     def fresh(d):
         return d is None or (TODAY - d).days <= MAX_AGE_DAYS
-
     for k, (rx, (lo, hi), fmt) in PATTERNS.items():
         for url, text, d, src in docs:
             m = fresh(d) and re.search(rx, text, re.I)
@@ -386,103 +389,62 @@ def run_news():
             if n is not None and lo <= n <= hi:
                 a = (d or TODAY).isoformat()
                 if a >= (vals.get(k) or {}).get("as_of", ""):
-                    vals[k] = dict(
-                        value=fmt.format(f"{n:g}"), sub="", source=src, url=url, as_of=a,
-                        quote=text[max(0, m.start()-50):m.end()+50]
-                    )
+                    vals[k] = dict(value=fmt.format(f"{n:g}"), sub="", source=src, url=url, as_of=a,
+                                   quote=text[max(0, m.start() - 50):m.end() + 50])
                     if url not in seen:
-                        sig.insert(0, dict(
-                            text=f"{LABEL[k]}: {vals[k]['value']}", metric=k,
-                            source=src, url=url, time=NOW.isoformat()
-                        ))
+                        sig.insert(0, dict(text=f"{LABEL[k]}: {vals[k]['value']}", metric=k, source=src, url=url, time=NOW.isoformat()))
                         seen.add(url)
-                    found += 1
                 break
-
-    # Public debt stock (K trillions)
-    for url, text, d, src in docs:
-        m = fresh(d) and (
-            re.search(r"public\s+debt[^.]{0,100}?(?:K|MWK|MK)\s?(\d{1,3}(?:\.\d+)?)\s*(?:tn|trillion)", text, re.I)
-            or re.search(r"(?:K|MWK|MK)\s?(\d{1,3}(?:\.\d+)?)\s*(?:tn|trillion)[^.]{0,50}public\s+debt", text, re.I)
-            or re.search(r"total\s+(?:public\s+)?debt[^.]{0,80}?(?:K|MWK|MK)?\s?(\d{1,3}(?:\.\d+)?)\s*(?:tn|trillion)", text, re.I)
-        )
-        if m and 5 < float(m.group(1)) < 200:
-            tn = float(m.group(1))
-            a = (d or TODAY).isoformat()
-            clk = live.setdefault("debt_clock", {})
-            if a > clk.get("as_of", ""):
-                clk.update(
-                    base_kwacha=tn * 1e12,
-                    base_date=a + "T23:59:59+02:00",
-                    as_of=a,
-                    note=f"Starts from the latest reported stock (K{tn:g}tn at {a}, via {src}) and adds planned borrowing since. An estimate until the next official report."
-                )
-                met = rd("metrics.json", {})
-                pts = met.setdefault("debt_stock", {}).setdefault("points", [])
-                if not pts or a > pts[-1].get("date", ""):
-                    pts.append({"date": a, "tn": tn})
-                    met["debt_stock"]["updated"] = a
-                    wr("metrics.json", met)
-                found += 1
-            break
-
-    # Debt-to-GDP
-    for url, text, d, src in docs:
-        m = fresh(d) and re.search(
-            r"debt[- ]to[- ]gdp[^.]{0,70}?\b(?:to|at|of|stood\s+at)\s+(\d{2,3}(?:\.\d+)?)\s*(?:%|per\s*cent|percent)",
-            text, re.I
-        )
-        if m and 20 < float(m.group(1)) < 250:
-            live.setdefault("hero_stats", {})["debt_gdp"] = m.group(1) + "%"
-            found += 1
-            break
-
-    # Seed from metrics.json if still empty (so dashboard never goes blank)
-    if not vals and os.path.exists(os.path.join(D, "metrics.json")):
-        met = rd("metrics.json", {})
-        if met.get("inflation", {}).get("headline"):
-            vals["headline_cpi"] = dict(
-                value=f"{met['inflation']['headline']}%", sub=met["inflation"].get("period", ""),
-                source="metrics.json", url="", as_of=met.get("updated", TODAY.isoformat()), quote="seeded from metrics"
-            )
-            found += 1
-
+    # Seed empty live from metrics when news is quiet
+    if not vals:
+        met = rd("metrics.json", {}) or {}
+        overview = {x.get("id"): x for x in (met.get("overview") or []) if isinstance(x, dict)}
+        if overview.get("total"):
+            vals["debt_stock"] = dict(value=overview["total"].get("value"), sub=overview["total"].get("sub", ""), source="metrics.json", as_of=met.get("updated", ""))
+        if overview.get("dtd"):
+            vals["debt_gdp"] = dict(value=overview["dtd"].get("value"), sub=overview["dtd"].get("sub", ""), source="metrics.json", as_of=met.get("updated", ""))
+        if overview.get("cpi"):
+            vals["headline_cpi"] = dict(value=overview["cpi"].get("value"), sub=overview["cpi"].get("sub", ""), source="metrics.json", as_of=met.get("updated", ""))
+    live["values"] = vals
     live["signals"] = sig[:40]
     live["updated"] = NOW.isoformat()
-    live["values"] = vals
     wr("live.json", live)
-    print("news: figures updated", found, "values:", list(vals.keys()))
-    return found > 0 or bool(vals)
+    return True
 
 def validate():
-    """Return True if critical outputs look healthy."""
     ok = True
-    mse = rd("mse.json", {})
+    mse = rd("mse.json", {}) or {}
     stocks = mse.get("stocks") or []
-    if len(stocks) < 10:
-        print("VALIDATE FAIL: mse.json has too few stocks")
+    priced = sum(1 for s in stocks if num(s.get("price")))
+    if priced < 10:
+        print("VALIDATE FAIL: mse.json needs >=10 priced stocks")
         ok = False
     else:
-        print(f"VALIDATE OK: mse.json {len(stocks)} stocks, updated {mse.get('updated')}")
-    live = rd("live.json", {})
-    vals = live.get("values") or {}
-    if not vals:
-        print("VALIDATE WARN: live.json values empty (news patterns found nothing new)")
-        # not a hard fail — MSE data is more critical for daily runs
-    else:
-        print("VALIDATE OK: live.json values", list(vals.keys()))
+        print(f"VALIDATE OK: mse.json {len(stocks)} stocks ({priced} priced), updated {mse.get('updated')}")
     hist = load_csv("mse_history.csv", ("date", "ticker"))
     if len(hist) < 5:
         print("VALIDATE FAIL: mse_history.csv almost empty")
         ok = False
+    else:
+        print(f"VALIDATE OK: mse_history.csv {len(hist)} rows")
+    tape = rd(os.path.join("data", "mse_tape.json"), {})
+    if tape.get("session"):
+        print(f"VALIDATE OK: mse_tape {tape.get('session_date')} ({len(tape['session'])} names)")
+    else:
+        print("VALIDATE WARN: mse_tape.json empty until first good run")
+    live = rd("live.json", {}) or {}
+    if live.get("values"):
+        print("VALIDATE OK: live.json values", list(live["values"].keys()))
+    else:
+        print("VALIDATE WARN: live.json values empty")
     return ok
 
 if __name__ == "__main__":
     mse_ok = run_mse()
-    news_ok = run_news()
+    run_news()
     valid = validate()
     if not mse_ok:
-        print("CRITICAL: no MSE prices obtained")
+        print("CRITICAL: no MSE prices")
         sys.exit(1)
     if not valid:
         sys.exit(2)
