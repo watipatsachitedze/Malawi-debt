@@ -3,7 +3,9 @@ on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
-concurrency: updater
+concurrency:
+  group: updater
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -16,19 +18,20 @@ jobs:
           python-version: "3.12"
       - name: Install deps
         run: pip install openpyxl pypdf
-      - name: Run updater
+      - name: Run live tape updater
         run: python update_brain.py
-      - name: Validate data
+      - name: Validate
         run: python tests/test_validation.py
-      - name: Commit data changes
+      - name: Commit data only
         run: |
-          git config user.name updater
-          git config user.email updater@users.noreply.github.com
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "data update $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase || true
-            git push
+          git config user.name "mse-tape"
+          git config user.email "mse-tape@users.noreply.github.com"
+          git add mse.json live.json news.json data/mse_history.csv data/mse_market.csv data/mse_tape.json MSE_history.xlsx 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No tape changes"
           else
-            echo "No data changes to commit"
+            DAY=$(date -u +%Y-%m-%d)
+            git commit -m "tape: MSE session update ${DAY}"
+            git pull --rebase --autostash || true
+            git push
           fi
