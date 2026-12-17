@@ -1,10 +1,8 @@
-"""Lightweight validation tests for the Malawi-debt data pipeline.
-Run:  python -m pytest tests/ -q
-or simply:  python tests/test_validation.py
+"""Lightweight validation for the Malawi-debt data pipeline.
+Run: python tests/test_validation.py
 """
 import os, sys, json, csv
 
-# Allow running from repo root
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
@@ -35,32 +33,36 @@ def test_live_json_structure():
     live = load_json("live.json")
     assert live is not None, "live.json missing"
     assert "updated" in live, "live.json missing updated"
-    # values may be empty on a quiet news day — only structure is required
     assert isinstance(live.get("values", {}), dict)
     assert isinstance(live.get("signals", []), list)
 
 def test_metrics_json_core():
     met = load_json("metrics.json")
     assert met is not None, "metrics.json missing"
-    assert "overview" in met or "debt_stock" in met, "metrics.json missing core sections"
+    assert "overview" in met or "debt_stock" in met
 
 def test_mse_history_csv():
     rows = load_csv_rows("data/mse_history.csv")
-    # May be short right after a fresh clone; soft assert
     if rows:
         assert "date" in rows[0] and "ticker" in rows[0] and "price" in rows[0]
         prices = [float(r["price"]) for r in rows if r.get("price")]
         assert all(p > 0 for p in prices[:50]), "non-positive prices found"
 
+def test_mse_history_schema():
+    rows = load_csv_rows("data/mse_history.csv")
+    if not rows:
+        return
+    required = {"date", "ticker", "price"}
+    assert required.issubset(set(rows[0].keys())), rows[0].keys()
+
 def test_patterns_compile():
     from update_brain import PATTERNS
     import re
     for k, (rx, bounds, fmt) in PATTERNS.items():
-        re.compile(rx)  # must not raise
+        re.compile(rx)
         assert len(bounds) == 2
 
 def test_parse_mse_official_smoke():
-    """Smoke-test the official parser against a minimal HTML fixture."""
     from update_brain import parse_mse_official
     sample = b"""
     <html><body>
@@ -74,8 +76,7 @@ def test_parse_mse_official_smoke():
     </body></html>
     """
     out, s = parse_mse_official(sample, "https://www.mse.co.mw/")
-    tickers = {r["ticker"] for r in out}
-    assert "AIRTEL" in tickers or len(out) >= 1, f"parser returned nothing: {out}"
+    assert len(out) >= 1, f"parser returned nothing: {out}"
 
 if __name__ == "__main__":
     tests = [
@@ -83,6 +84,7 @@ if __name__ == "__main__":
         test_live_json_structure,
         test_metrics_json_core,
         test_mse_history_csv,
+        test_mse_history_schema,
         test_patterns_compile,
         test_parse_mse_official_smoke,
     ]
