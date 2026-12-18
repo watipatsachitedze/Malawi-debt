@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "source": "Malawi Stock Exchange Main Board + Debt Securities",
  "source_url": "https://www.mse.co.mw/",
  "note": "Equities: closes from MSE Daily Market Summary 15 December 2026. Debt: Debt Securities Market quotes (stable as of mid-Dec). Changes are absolute price change from prior close.",
@@ -7,8 +7,8 @@
   {
    "t": "AIRTEL",
    "name": "Airtel Malawi Plc",
-   "price": 99.72,
-   "chg": -0.05,
+   "price": 99.7,
+   "chg": -0.02,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile network operator; largest telecom listing on MSE."
@@ -25,8 +25,8 @@
   {
    "t": "CHL",
    "name": "Continental Holdings PLC",
-   "price": 193.03,
-   "chg": -0.06,
+   "price": 193.02,
+   "chg": -0.01,
    "sector": "Other",
    "board": "Main",
    "analysis": "Financial services holding; relatively new listing."
@@ -35,7 +35,7 @@
    "t": "FDHB",
    "name": "FDH Bank Plc",
    "price": 438.91,
-   "chg": -0.02,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Retail and commercial bank; actively traded."
@@ -52,8 +52,8 @@
   {
    "t": "ICON",
    "name": "ICON Properties plc",
-   "price": 16.95,
-   "chg": 0.0,
+   "price": 16.92,
+   "chg": -0.06,
    "sector": "Other",
    "board": "Main",
    "analysis": "Property development and investment."
@@ -61,7 +61,7 @@
   {
    "t": "ILLOVO",
    "name": "Illovo Sugar (Malawi) plc",
-   "price": 3501.73,
+   "price": 3501.72,
    "chg": 0.0,
    "sector": "Other",
    "board": "Main",
@@ -70,7 +70,7 @@
   {
    "t": "MPICO",
    "name": "MPICO plc",
-   "price": 19.6,
+   "price": 19.59,
    "chg": -0.05,
    "sector": "Other",
    "board": "Main",
@@ -79,8 +79,8 @@
   {
    "t": "NBM",
    "name": "National Bank of Malawi plc",
-   "price": 999.99,
-   "chg": 0.0,
+   "price": 7000.0,
+   "chg": -12.5,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Largest domestic bank by market presence; liquid MSE name."
@@ -89,7 +89,7 @@
    "t": "NBS",
    "name": "NBS Bank Plc",
    "price": 594.93,
-   "chg": -0.0,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Commercial bank; active sessions."
@@ -97,8 +97,8 @@
   {
    "t": "NICO",
    "name": "NICO Holdings plc",
-   "price": 1270.8,
-   "chg": -2.09,
+   "price": 1296.98,
+   "chg": 2.06,
    "sector": "Insurance",
    "board": "Main",
    "analysis": "Insurance and financial services holding."
@@ -124,8 +124,8 @@
   {
    "t": "PCL",
    "name": "Press Corporation PLC",
-   "price": 281.95,
-   "chg": -0.02,
+   "price": 281.01,
+   "chg": -0.33,
    "sector": "Other",
    "board": "Main",
    "analysis": "Diversified conglomerate."
@@ -133,8 +133,8 @@
   {
    "t": "STANDARD",
    "name": "Standard Bank PLC",
-   "price": 3199.92,
-   "chg": -0.0,
+   "price": 3199.9,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Subsidiary of Standard Bank Group; major commercial bank."
@@ -151,8 +151,8 @@
   {
    "t": "TNM",
    "name": "Telekom Networks Malawi plc",
-   "price": 18.06,
-   "chg": 0.06,
+   "price": 18.03,
+   "chg": -0.06,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile operator; second telecom listing."
@@ -304,8 +304,8 @@
   {
    "t": "FSI",
    "name": "FSI",
-   "price": 79711.19,
-   "chg": 0
+   "price": 79710.7,
+   "chg": -0.0
   }
  ]
 }
