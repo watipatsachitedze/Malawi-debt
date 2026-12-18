@@ -7,8 +7,8 @@
   {
    "t": "AIRTEL",
    "name": "Airtel Malawi Plc",
-   "price": 99.77,
-   "chg": -0.01,
+   "price": 99.72,
+   "chg": -0.05,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile network operator; largest telecom listing on MSE."
@@ -25,8 +25,8 @@
   {
    "t": "CHL",
    "name": "Continental Holdings PLC",
-   "price": 193.15,
-   "chg": -0.02,
+   "price": 193.03,
+   "chg": -0.06,
    "sector": "Other",
    "board": "Main",
    "analysis": "Financial services holding; relatively new listing."
@@ -43,7 +43,7 @@
   {
    "t": "FMBCH",
    "name": "FMBcapital Holdings Plc",
-   "price": 1592.98,
+   "price": 1592.97,
    "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
@@ -52,8 +52,8 @@
   {
    "t": "ICON",
    "name": "ICON Properties plc",
-   "price": 16.95,
-   "chg": 0.0,
+   "price": 16.93,
+   "chg": -0.12,
    "sector": "Other",
    "board": "Main",
    "analysis": "Property development and investment."
@@ -61,7 +61,7 @@
   {
    "t": "ILLOVO",
    "name": "Illovo Sugar (Malawi) plc",
-   "price": 3501.73,
+   "price": 3501.72,
    "chg": 0.0,
    "sector": "Other",
    "board": "Main",
@@ -70,8 +70,8 @@
   {
    "t": "MPICO",
    "name": "MPICO plc",
-   "price": 19.61,
-   "chg": 0.0,
+   "price": 19.6,
+   "chg": -0.05,
    "sector": "Other",
    "board": "Main",
    "analysis": "Listed property vehicle."
@@ -79,7 +79,7 @@
   {
    "t": "NBM",
    "name": "National Bank of Malawi plc",
-   "price": 999.99,
+   "price": 7999.94,
    "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
@@ -88,8 +88,8 @@
   {
    "t": "NBS",
    "name": "NBS Bank Plc",
-   "price": 594.95,
-   "chg": -0.34,
+   "price": 594.93,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Commercial bank; active sessions."
@@ -97,8 +97,8 @@
   {
    "t": "NICO",
    "name": "NICO Holdings plc",
-   "price": 1297.96,
-   "chg": -0.0,
+   "price": 1270.8,
+   "chg": -2.09,
    "sector": "Insurance",
    "board": "Main",
    "analysis": "Insurance and financial services holding."
@@ -133,8 +133,8 @@
   {
    "t": "STANDARD",
    "name": "Standard Bank PLC",
-   "price": 3199.95,
-   "chg": -0.0,
+   "price": 3199.92,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Subsidiary of Standard Bank Group; major commercial bank."
@@ -142,7 +142,7 @@
   {
    "t": "SUNBIRD",
    "name": "Sunbird Tourism Plc",
-   "price": 3399.72,
+   "price": 3399.73,
    "chg": 0.0,
    "sector": "Other",
    "board": "Main",
@@ -151,8 +151,8 @@
   {
    "t": "TNM",
    "name": "Telekom Networks Malawi plc",
-   "price": 18.06,
-   "chg": 0.06,
+   "price": 18.04,
+   "chg": -0.11,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile operator; second telecom listing."
@@ -300,6 +300,12 @@
    "sector": "Debt",
    "board": "Debt",
    "analysis": "MSE Debt Securities Market quotation."
+  },
+  {
+   "t": "FSI",
+   "name": "FSI",
+   "price": 79711.19,
+   "chg": 0
   }
  ]
 }
