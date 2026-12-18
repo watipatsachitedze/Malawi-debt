@@ -43,7 +43,7 @@
   {
    "t": "FMBCH",
    "name": "FMBcapital Holdings Plc",
-   "price": 1592.97,
+   "price": 1592.98,
    "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
@@ -52,8 +52,8 @@
   {
    "t": "ICON",
    "name": "ICON Properties plc",
-   "price": 16.93,
-   "chg": -0.12,
+   "price": 16.95,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Property development and investment."
@@ -61,7 +61,7 @@
   {
    "t": "ILLOVO",
    "name": "Illovo Sugar (Malawi) plc",
-   "price": 3501.72,
+   "price": 3501.73,
    "chg": 0.0,
    "sector": "Other",
    "board": "Main",
@@ -79,7 +79,7 @@
   {
    "t": "NBM",
    "name": "National Bank of Malawi plc",
-   "price": 7999.94,
+   "price": 999.99,
    "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
@@ -89,7 +89,7 @@
    "t": "NBS",
    "name": "NBS Bank Plc",
    "price": 594.93,
-   "chg": 0.0,
+   "chg": -0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Commercial bank; active sessions."
@@ -134,7 +134,7 @@
    "t": "STANDARD",
    "name": "Standard Bank PLC",
    "price": 3199.92,
-   "chg": 0.0,
+   "chg": -0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Subsidiary of Standard Bank Group; major commercial bank."
@@ -151,8 +151,8 @@
   {
    "t": "TNM",
    "name": "Telekom Networks Malawi plc",
-   "price": 18.04,
-   "chg": -0.11,
+   "price": 18.06,
+   "chg": 0.06,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile operator; second telecom listing."
