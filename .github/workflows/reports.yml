@@ -34,16 +34,15 @@ jobs:
         run: python backfill_reports.py
       - name: Validate
         run: python tests/test_validation.py
-      - name: Commit history only
+      - name: Commit report history only
         run: |
           set -e
           git config user.name "mse-backfill"
           git config user.email "mse-backfill@users.noreply.github.com"
-
-          # Stay on main (checkout@v4 with ref still leaves us on a branch)
           git checkout main
 
-          git add data/mse_monthly.csv data/mse_index.csv data/mse_weekly_index.csv data/mse_history.csv MSE_history.xlsx 2>/dev/null || true
+          # Report artifacts only — do not touch MSE_history.xlsx (live daily tape)
+          git add data/mse_monthly.csv data/mse_index.csv data/mse_weekly_index.csv MSE_reports.xlsx 2>/dev/null || true
 
           if git diff --cached --quiet; then
             echo "No history changes"
@@ -52,13 +51,11 @@ jobs:
 
           git commit -m "history: MSE PDF backfill $(date -u +%Y-%m-%d)"
 
-          # Prefer merge (not rebase) because MSE_history.xlsx is binary and
-          # frequently conflicts under rebase when concurrent tape updates run.
           if ! git pull --no-rebase --autostash origin main; then
-            echo "Merge conflict — preferring local backfill version of binary/xlsx + CSVs"
-            git checkout --ours -- data/mse_monthly.csv data/mse_index.csv data/mse_weekly_index.csv data/mse_history.csv MSE_history.xlsx 2>/dev/null || true
-            git add data/mse_monthly.csv data/mse_index.csv data/mse_weekly_index.csv data/mse_history.csv MSE_history.xlsx 2>/dev/null || true
-            git commit --no-edit -m "history: resolve backfill merge (prefer local)" || true
+            echo "Merge conflict — preferring local report files"
+            git checkout --ours -- data/mse_monthly.csv data/mse_index.csv data/mse_weekly_index.csv MSE_reports.xlsx 2>/dev/null || true
+            git add data/mse_monthly.csv data/mse_index.csv data/mse_weekly_index.csv MSE_reports.xlsx 2>/dev/null || true
+            git commit --no-edit -m "history: resolve report backfill merge (prefer local)" || true
           fi
 
           git push origin main
