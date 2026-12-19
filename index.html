@@ -34,16 +34,28 @@ html,body{margin:0;min-height:100%;background:#0f0f11;color:#e8eaed;font-family:
     document.getElementById('boot').innerHTML = '<p style="color:#f28b82">Could not load dashboard shell. Hard-refresh or restore index.html from commit 0ce9706.</p>';
     return;
   }
+
   // Patch range filter: show full series when history is shorter than requested window
   html = html.replace(
     /function cutPts\(p,range\)\{const c=range==='all'\?0:Date\.now\(\)-parseFloat\(range\)\*3\.156e10;return p\.filter\(x=>Date\.parse\(x\.date\)>=c\);\}/,
     `function cutPts(p,range){p=(p||[]).slice().sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));if(range==='all'||range==null||range==='')return p;const years=parseFloat(range);if(!isFinite(years)||years<=0)return p;const c=Date.now()-years*365.25*24*3600*1000;const f=p.filter(x=>Date.parse(x.date)>=c);return f.length>=2?f:p;}`
   );
-  // Patch first-paint: wait for layout width, then paint All
+
+  // CRITICAL FIX: buildChart used window[key].remove() where key === element id
+  // (e.g. 'debtChart'). Browsers expose id'd elements as window.debtChart, so the
+  // freshly created container was removed before LightweightCharts could attach.
+  // Result: only the tooltip remained and the chart area stayed blank on first load.
+  html = html.replace(
+    /if\(window\[key\]\)\{try\{window\[key\]\.remove\(\)\}catch\(e\)\{\}window\[key\]=null;\}/,
+    `if(window[key]&&typeof window[key].timeScale==='function'){try{window[key].remove()}catch(e){}window[key]=null;}`
+  );
+
+  // Patch first-paint: wait for layout width, paint All, then re-paint after loader
   html = html.replace(
     /if\(d\.debt_to_gdp\)\{window\.debtPts=d\.debt_to_gdp\.points\|\|\[\];window\.stockPts=\(d\.debt_stock&&d\.debt_stock\.points\)\|\|\[\];\s*\/\/ Delay chart creation[\s\S]*?setTimeout\(function\(\)\{ createDebtChart\('all'\); createDebtStockChart\('all'\); \}, 120\);setUpdated\('debtStockUpdated',d\.debt_to_gdp\.updated\|\|d\.updated\);\}/,
-    `if(d.debt_to_gdp||d.debt_stock){window.debtPts=(d.debt_to_gdp&&d.debt_to_gdp.points)||[];window.stockPts=(d.debt_stock&&d.debt_stock.points)||[];setUpdated('trendUpdated',(d.debt_to_gdp&&d.debt_to_gdp.updated)||d.updated);setUpdated('debtStockUpdated',(d.debt_stock&&d.debt_stock.updated)||(d.debt_to_gdp&&d.debt_to_gdp.updated)||d.updated);function paintDebtCharts(tries){tries=tries||0;const w1=$('debtChartWrap'),w2=$('debtStockChartWrap');const ready=(w1&&(w1.clientWidth||w1.offsetWidth)>10)||(w2&&(w2.clientWidth||w2.offsetWidth)>10);if(!ready&&tries<20){return setTimeout(function(){paintDebtCharts(tries+1);},100);}try{createDebtChart('all');}catch(e){console.warn(e);}try{createDebtStockChart('all');}catch(e){console.warn(e);}document.querySelectorAll('#chartRanges .range-btn').forEach(b=>b.classList.toggle('active',b.dataset.range==='all'));document.querySelectorAll('#stockDebtRanges .range-btn').forEach(b=>b.classList.toggle('active',b.dataset.range==='all'));}requestAnimationFrame(function(){requestAnimationFrame(function(){paintDebtCharts(0);});});}`
+    `if(d.debt_to_gdp||d.debt_stock){window.debtPts=(d.debt_to_gdp&&d.debt_to_gdp.points)||[];window.stockPts=(d.debt_stock&&d.debt_stock.points)||[];setUpdated('trendUpdated',(d.debt_to_gdp&&d.debt_to_gdp.updated)||d.updated);setUpdated('debtStockUpdated',(d.debt_stock&&d.debt_stock.updated)||(d.debt_to_gdp&&d.debt_to_gdp.updated)||d.updated);function paintDebtCharts(tries){tries=tries||0;const w1=$('debtChartWrap'),w2=$('debtStockChartWrap');const ready=(w1&&(w1.clientWidth||w1.offsetWidth)>10)||(w2&&(w2.clientWidth||w2.offsetWidth)>10);if(!ready&&tries<25){return setTimeout(function(){paintDebtCharts(tries+1);},80);}try{createDebtChart('all');}catch(e){console.warn(e);}try{createDebtStockChart('all');}catch(e){console.warn(e);}document.querySelectorAll('#chartRanges .range-btn').forEach(b=>b.classList.toggle('active',b.dataset.range==='all'));document.querySelectorAll('#stockDebtRanges .range-btn').forEach(b=>b.classList.toggle('active',b.dataset.range==='all'));}function ensureDebtCharts(){const need=function(wrapId,pts){const w=$(wrapId);return pts&&pts.length>=2&&w&&!w.querySelector('canvas');};if(need('debtChartWrap',window.debtPts)){try{createDebtChart('all');}catch(e){}}if(need('debtStockChartWrap',window.stockPts)){try{createDebtStockChart('all');}catch(e){}}}requestAnimationFrame(function(){requestAnimationFrame(function(){paintDebtCharts(0);setTimeout(ensureDebtCharts,400);setTimeout(ensureDebtCharts,1200);});});}`
   );
+
   document.open();
   document.write(html);
   document.close();
