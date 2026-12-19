@@ -1,5 +1,9 @@
 """Deep history from MSE PDF reports (Mondovisione + official mirrors).
 Resumable. INCLUDE_WEEKLY defaults ON for maximum detail (set INCLUDE_WEEKLY=0 to skip 2012-2018 weeklies).
+
+Writes CSVs under data/ and MSE_reports.xlsx.
+Does NOT overwrite MSE_history.xlsx (that file is owned by the live daily tape).
+For monthly-only backlog, prefer backfill_monthly.py → MSE_backlog.xlsx.
 """
 import time, calendar, sys, os
 from datetime import date, timedelta
@@ -182,7 +186,8 @@ def build_historical_excel():
             wd.append([day] + [num(prices[(day, t)]["price"]) if (day, t) in prices else None for t in ticks])
         style_header(wd)
         widths(wd, [12] + [11] * len(ticks))
-    out = os.path.join(D, "MSE_history.xlsx")
+    # Own file — do not overwrite live MSE_history.xlsx (daily tape)
+    out = os.path.join(D, "MSE_reports.xlsx")
     wb.save(out)
     print(f"Wrote {out} ({len(mon)} monthly rows, {len(idx)} index periods, {len(wk)} weekly points)")
     return out
@@ -232,13 +237,6 @@ if __name__ == "__main__":
     ):
         save_csv(f, r, c)
     build_historical_excel()
-    try:
-        build_xlsx(
-            load_csv("mse_history.csv", ("date", "ticker")),
-            {k[0]: v for k, v in load_csv("mse_market.csv", ("date",)).items()},
-        )
-    except Exception as e:
-        print("daily xlsx refresh skipped:", e)
     print(f"done  found={got} miss={miss} attempted={attempted}")
     if got == 0 and miss > 40:
         print("WARNING: almost no PDFs found — Mondovisione may be blocking or names changed")
