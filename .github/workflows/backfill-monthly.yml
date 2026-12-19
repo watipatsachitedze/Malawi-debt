@@ -1,0 +1,59 @@
+name: backfill-monthly
+on:
+  workflow_dispatch:
+    inputs:
+      start_year:
+        description: "First year of monthly backlog (default 2019)"
+        required: false
+        default: "2019"
+        type: string
+concurrency:
+  group: backfill-monthly
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          pip install openpyxl pypdf
+          pip install pymupdf || true
+      - name: Monthly PDF backlog
+        env:
+          BACKLOG_START_YEAR: ${{ inputs.start_year || '2019' }}
+        run: python backfill_monthly.py
+      - name: Commit backlog only
+        run: |
+          set -e
+          git config user.name "mse-backlog"
+          git config user.email "mse-backlog@users.noreply.github.com"
+          git checkout main
+
+          # Independent artifacts — never touch MSE_history.xlsx (live daily tape)
+          git add data/mse_monthly.csv data/mse_index.csv MSE_backlog.xlsx 2>/dev/null || true
+
+          if git diff --cached --quiet; then
+            echo "No backlog changes"
+            exit 0
+          fi
+
+          git commit -m "history: MSE monthly backlog $(date -u +%Y-%m-%d)"
+
+          if ! git pull --no-rebase --autostash origin main; then
+            echo "Merge conflict — preferring local backlog files"
+            git checkout --ours -- data/mse_monthly.csv data/mse_index.csv MSE_backlog.xlsx 2>/dev/null || true
+            git add data/mse_monthly.csv data/mse_index.csv MSE_backlog.xlsx 2>/dev/null || true
+            git commit --no-edit -m "history: resolve monthly backlog merge (prefer local)" || true
+          fi
+
+          git push origin main
