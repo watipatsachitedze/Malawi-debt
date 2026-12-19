@@ -18,6 +18,9 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -33,13 +36,29 @@ jobs:
         run: python tests/test_validation.py
       - name: Commit history only
         run: |
+          set -e
           git config user.name "mse-backfill"
           git config user.email "mse-backfill@users.noreply.github.com"
+
+          # Stay on main (checkout@v4 with ref still leaves us on a branch)
+          git checkout main
+
           git add data/mse_monthly.csv data/mse_index.csv data/mse_weekly_index.csv data/mse_history.csv MSE_history.xlsx 2>/dev/null || true
+
           if git diff --cached --quiet; then
             echo "No history changes"
-          else
-            git commit -m "history: MSE PDF backfill $(date -u +%Y-%m-%d)"
-            git pull --rebase --autostash || true
-            git push
+            exit 0
           fi
+
+          git commit -m "history: MSE PDF backfill $(date -u +%Y-%m-%d)"
+
+          # Prefer merge (not rebase) because MSE_history.xlsx is binary and
+          # frequently conflicts under rebase when concurrent tape updates run.
+          if ! git pull --no-rebase --autostash origin main; then
+            echo "Merge conflict — preferring local backfill version of binary/xlsx + CSVs"
+            git checkout --ours -- data/mse_monthly.csv data/mse_index.csv data/mse_weekly_index.csv data/mse_history.csv MSE_history.xlsx 2>/dev/null || true
+            git add data/mse_monthly.csv data/mse_index.csv data/mse_weekly_index.csv data/mse_history.csv MSE_history.xlsx 2>/dev/null || true
+            git commit --no-edit -m "history: resolve backfill merge (prefer local)" || true
+          fi
+
+          git push origin main
