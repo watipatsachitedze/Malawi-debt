@@ -2,13 +2,36 @@
  "values": {
   "headline_cpi": {
    "value": "18.1%",
-   "sub": "RBM · Nov 2026",
-   "source": "metrics.json",
-   "url": "",
-   "as_of": "2026-12-16",
-   "quote": "seeded from metrics"
+   "sub": "",
+   "source": "mwnation.com",
+   "url": "https://mwnation.com/experts-warn-of-rising-food-price-pressure/",
+   "as_of": "2026-12-19",
+   "quote": "tional Statistical Office (NSO) figures show that headline inflation declined to 18.1 percent in November 2026 from 18.6 percent in October. Ho"
+  },
+  "import_cover": {
+   "value": "2.2 months",
+   "sub": "",
+   "source": "mwnation.com",
+   "url": "https://mwnation.com/export-development-fund-gold-purchases-surge/",
+   "as_of": "2026-12-19",
+   "quote": "ptember to $557 million in October, equivalent to 2.2 months of import cover. Despite merchandise export earnings increasing b"
   }
  },
- "signals": [],
- "updated": "2026-12-19T12:52:47.390043+00:00"
+ "signals": [
+  {
+   "text": "Headline inflation: 18.1%",
+   "metric": "headline_cpi",
+   "source": "mwnation.com",
+   "url": "https://mwnation.com/experts-warn-of-rising-food-price-pressure/",
+   "time": "2026-12-19T17:24:59.878313+00:00"
+  },
+  {
+   "text": "Import cover: 2.2 months",
+   "metric": "import_cover",
+   "source": "mwnation.com",
+   "url": "https://mwnation.com/export-development-fund-gold-purchases-surge/",
+   "time": "2026-12-19T17:24:59.878313+00:00"
+  }
+ ],
+ "updated": "2026-12-19T17:24:59.878313+00:00"
 }
