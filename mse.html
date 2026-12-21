@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>MSE Markets — Malawi Stock Exchange Terminal | Malawi Debt</title>
+<meta name="description" content="Interactive Malawi Stock Exchange terminal: live-ish prices, historical performance, scorecards and company directory. Data quality transparent."/>
+<meta name="theme-color" content="#0f0f11"/>
+<link rel="canonical" href="https://malawidebt.site/mse.html"/>
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0c0f;
+  --surface: #12141a;
+  --surface2: #1a1d26;
+  --surface3: #22262f;
+  --border: rgba(255,255,255,0.07);
+  --text: #e8eaed;
+  --muted: #8b919a;
+  --red: #f87171;
+  --green: #4ade80;
+  --blue: #60a5fa;
+  --amber: #fbbf24;
+  --purple: #a78bfa;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+[data-theme="light"] {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface2: #f0f1f3;
+  --surface3: #e5e7eb;
+  --border: rgba(0,0,0,0.08);
+  --text: #111827;
+  --muted: #6b7280;
+  --red: #dc2626;
+  --green: #16a34a;
+  --blue: #2563eb;
+  --amber: #d97706;
+  --purple: #7c3aed;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(11,12,15,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 1.25rem;
+}
+[data-theme="light"] .topbar { background: rgba(244,245,247,0.92); }
+.topbar-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.logo {
+  display: flex; align-items: center; gap: 0.65rem;
+  font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none;
+}
+.logo-mark {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: linear-gradient(135deg, #d93025, #b91c1c);
+  display: grid; place-items: center; color: #fff; font-size: 0.7rem; font-weight: 800;
+}
+.nav { display: flex; gap: 0.2rem; flex-wrap: wrap; }
+.nav a {
+  font-size: 0.78rem; font-weight: 500; color: var(--muted);
+  padding: 0.35rem 0.7rem; border-radius: 999px; transition: all 0.15s;
+}
+.nav a:hover, .nav a.active {
+  color: var(--text); background: var(--surface2); text-decoration: none;
+}
+.top-actions { display: flex; align-items: center; gap: 0.5rem; }
+.badge {
+  font-size: 0.68rem; font-weight: 600;
+  padding: 0.22rem 0.55rem; border-radius: 999px;
+  background: rgba(96,165,250,0.12); color: var(--blue);
+  border: 1px solid rgba(96,165,250,0.25);
+}
+.theme-btn {
+  width: 34px; height: 34px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer; display: grid; place-items: center;
+}
+.theme-btn:hover { background: var(--surface2); color: var(--text); }
+
+/* Layout */
+.page { max-width: 1280px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+
+/* Hero / Overview */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 0%, rgba(217,48,37,0.08), transparent 55%);
+  pointer-events: none;
+}
+.hero-top {
+  display: flex; flex-wrap: wrap; align-items: flex-start;
+  justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem;
+}
+.hero h1 {
+  font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em;
+}
+.hero-sub { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+.stat {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+}
+.stat-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.stat-value { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 0.15rem; }
+.stat-value.red { color: var(--red); }
+.stat-value.green { color: var(--green); }
+.stat-sub { font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; }
+
+/* Section */
+.section { margin-bottom: 2rem; }
+.section-header {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 0.75rem; margin-bottom: 0.9rem;
+}
+.section-title {
+  font-size: 1.1rem; font-weight: 700;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.section-title::before {
+  content: ""; width: 3px; height: 1.05em; border-radius: 3px; background: #d93025;
+}
+.section-meta { font-size: 0.72rem; color: var(--muted); }
+
+/* Filters */
+.filters {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem;
+}
+.filter-btn {
+  font-size: 0.72rem; font-weight: 600;
+  padding: 0.35rem 0.75rem; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface2);
+  color: var(--muted); cursor: pointer; font-family: inherit;
+  transition: all 0.15s;
+}
+.filter-btn:hover, .filter-btn.active {
+  border-color: var(--blue); color: var(--text);
+  background: rgba(96,165,250,0.1);
+}
+
+/* Stock grid */
+.stock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 0.65rem;
+}
+.stock-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.stock-card:hover, .stock-card.active {
+  border-color: var(--blue);
+  background: var(--surface2);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+.stock-t { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.01em; }
+.stock-n {
+  font-size: 0.65rem; color: var(--muted);
+  margin-top: 0.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.stock-p {
+  font-size: 1.05rem; font-weight: 700;
+  margin-top: 0.4rem; font-variant-numeric: tabular-nums;
+}
+.stock-c { font-size: 0.72rem; font-weight: 600; margin-top: 0.1rem; }
+.stock-c.up { color: var(--green); }
+.stock-c.down { color: var(--red); }
+.stock-c.flat { color: var(--muted); }
+.confidence {
+  position: absolute; top: 0.5rem; right: 0.5rem;
+  font-size: 0.58rem; font-weight: 700; padding: 0.12rem 0.35rem;
+  border-radius: 4px; text-transform: uppercase;
+}
+.confidence.high { background: rgba(74,222,128,0.15); color: var(--green); }
+.confidence.medium { background: rgba(251,191,36,0.15); color: var(--amber); }
+.confidence.low { background: rgba(248,113,113,0.15); color: var(--red); }
+
+/* Chart panel */
+.chart-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem 1.35rem;
+  margin-bottom: 1.25rem;
+}
+.chart-header {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 0.75rem; margin-bottom: 0.85rem;
+}
+.chart-header h3 { font-size: 0.95rem; font-weight: 700; }
+.ranges { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.range-btn {
+  font-size: 0.7rem; font-weight: 600;
+  padding: 0.28rem 0.6rem; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--surface2);
+  color: var(--muted); cursor: pointer; font-family: inherit;
+}
+.range-btn:hover, .range-btn.active {
+  background: rgba(96,165,250,0.12); color: var(--blue); border-color: transparent;
+}
+.chart-container {
+  height: 340px; width: 100%; border-radius: 8px; overflow: hidden; position: relative;
+}
+.chart-note { font-size: 0.7rem; color: var(--muted); margin-top: 0.6rem; }
+
+/* Scorecard table */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  overflow-x: auto;
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 0.82rem;
+}
+th {
+  text-align: left; padding: 0.75rem 1rem;
+  font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--muted);
+  background: var(--surface2); border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  padding: 0.7rem 1rem; border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+tr:last-child td { border-bottom: 0; }
+tr:hover td { background: var(--surface2); }
+.ticker-cell { font-weight: 700; }
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+
+/* Detail panel */
+.detail {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.35rem;
+  margin-top: 1.25rem;
+}
+.detail.visible { display: block; }
+.detail-header {
+  display: flex; flex-wrap: wrap; align-items: flex-start;
+  justify-content: space-between; gap: 1rem; margin-bottom: 1rem;
+}
+.detail-title { font-size: 1.2rem; font-weight: 800; }
+.detail-sub { font-size: 0.85rem; color: var(--muted); margin-top: 0.15rem; }
+.close-detail {
+  border: 1px solid var(--border); background: var(--surface2);
+  color: var(--muted); width: 32px; height: 32px; border-radius: 8px;
+  cursor: pointer; font-size: 1.1rem; line-height: 1;
+}
+.close-detail:hover { color: var(--text); }
+
+/* Methodology */
+.method {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.35rem;
+  font-size: 0.85rem; color: var(--muted); line-height: 1.6;
+}
+.method h3 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 0.6rem; }
+.method ul { padding-left: 1.2rem; margin: 0.5rem 0; }
+.method li { margin-bottom: 0.35rem; }
+.method strong { color: var(--text); }
+
+/* Footer */
+.footer {
+  text-align: center; font-size: 0.7rem; color: var(--muted);
+  padding-top: 2rem; border-top: 1px solid var(--border); margin-top: 1rem;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .topbar-inner { flex-wrap: wrap; }
+  .nav { order: 3; width: 100%; overflow-x: auto; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .stock-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .chart-container { height: 280px; }
+}
+
+/* Loading */
+.loading {
+  display: grid; place-items: center; min-height: 200px;
+  color: var(--muted); font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="/" class="logo">
+      <div class="logo-mark">MW</div>
+      <span>MSE Markets</span>
+    </a>
+    <nav class="nav">
+      <a href="/">Debt Dashboard</a>
+      <a href="/mse.html" class="active">Stock Exchange</a>
+      <a href="#scorecard">Scorecard</a>
+      <a href="#method">Methodology</a>
+    </nav>
+    <div class="top-actions">
+      <span class="badge" id="dataBadge">Loading…</span>
+      <button class="theme-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <!-- Overview -->
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>Malawi Stock Exchange</h1>
+        <p class="hero-sub">Interactive terminal · Historical performance · Transparent data quality</p>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:0.72rem;color:var(--muted)">Session</div>
+        <div id="sessionDate" style="font-weight:700">—</div>
+      </div>
+    </div>
+    <div class="hero-stats" id="heroStats">
+      <div class="stat">
+        <div class="stat-label">Listed equities</div>
+        <div class="stat-value" id="statCount">—</div>
+        <div class="stat-sub">Main board</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">MASI (ref)</div>
+        <div class="stat-value" id="statMasi">—</div>
+        <div class="stat-sub">All-share index</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Gainers / Losers</div>
+        <div class="stat-value" id="statMovers">—</div>
+        <div class="stat-sub">Today’s tape</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Data confidence</div>
+        <div class="stat-value" style="font-size:1rem">Mixed</div>
+        <div class="stat-sub">See methodology</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tape / Directory -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Market Tape</h2>
+      <span class="section-meta" id="tapeMeta">Click any stock for chart & detail</span>
+    </div>
+    <div class="filters" id="sectorFilters">
+      <button class="filter-btn active" data-sector="all">All</button>
+      <button class="filter-btn" data-sector="Banking">Banking</button>
+      <button class="filter-btn" data-sector="Telecom">Telecom</button>
+      <button class="filter-btn" data-sector="Insurance">Insurance</button>
+      <button class="filter-btn" data-sector="Other">Other</button>
+    </div>
+    <div class="stock-grid" id="stockGrid">
+      <div class="loading">Loading market data…</div>
+    </div>
+  </section>
+
+  <!-- Chart + Detail -->
+  <section class="section" id="chartSection">
+    <div class="chart-panel">
+      <div class="chart-header">
+        <h3 id="chartTitle">Select a stock</h3>
+        <div class="ranges" id="chartRanges">
+          <button class="range-btn" data-range="12">1Y</button>
+          <button class="range-btn" data-range="36">3Y</button>
+          <button class="range-btn active" data-range="999">Max</button>
+        </div>
+      </div>
+      <div class="chart-container" id="chartContainer">
+        <div class="loading" style="height:100%">Click a stock above to load history</div>
+      </div>
+      <p class="chart-note" id="chartNote">
+        Prices are nominal closes. History is monthly / year-end sparse series from cleaned MSE sources. Not split- or dividend-adjusted.
+      </p>
+    </div>
+
+    <div class="detail" id="detailPanel">
+      <div class="detail-header">
+        <div>
+          <div class="detail-title" id="detailTitle">—</div>
+          <div class="detail-sub" id="detailSub">—</div>
+        </div>
+        <button class="close-detail" id="closeDetail" aria-label="Close">×</button>
+      </div>
+      <div id="detailBody" style="font-size:0.85rem;color:var(--muted);line-height:1.55"></div>
+    </div>
+  </section>
+
+  <!-- Scorecard -->
+  <section class="section" id="scorecard">
+    <div class="section-header">
+      <h2 class="section-title">Performance Scorecard</h2>
+      <span class="section-meta">Based on available historical points · Nominal returns</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ticker</th>
+            <th>Name</th>
+            <th>Last</th>
+            <th>Chg %</th>
+            <th>History pts</th>
+            <th>Confidence</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="scoreBody">
+          <tr><td colspan="7" class="loading">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Methodology -->
+  <section class="section" id="method">
+    <div class="method">
+      <h3>Data quality & methodology</h3>
+      <p>This terminal is built for transparency, not marketing. Key limitations:</p>
+      <ul>
+        <li><strong>Nominal prices only.</strong> Returns exclude dividends and are not inflation-adjusted. Malawi’s high inflation means real returns are substantially lower.</li>
+        <li><strong>No split adjustment.</strong> Some series (e.g. older names) may contain artificial jumps.</li>
+        <li><strong>Sparse history.</strong> Pre-2021 points are largely year-end or monthly extracts from MSE reports / PDFs. Gaps exist. The full cleaned monthly series from the companion workbook can replace this once integrated.</li>
+        <li><strong>Current prices</strong> come from the official MSE daily summary (via the site’s tape pipeline). Third-party feeds (including Mansa) can differ and are lagged.</li>
+        <li><strong>Confidence flags</strong> reflect how much cleaning / source conflict exists for that ticker. Low-confidence names should not be used for precise return calculations without cross-checking annual reports.</li>
+        <li><strong>Simulation only.</strong> No order entry, no live order book, no brokerage connection. Future extensions are clearly marked as such.</li>
+      </ul>
+      <p style="margin-top:0.8rem">Primary sources: Malawi Stock Exchange daily summaries, historical monthly/annual performance reports, cleaned year-end series. Mansa Markets API used for reference metadata only.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>MSE Markets terminal · Part of <a href="/">malawidebt.site</a></p>
+    <p>Not investment advice. Data provided as-is with explicit quality notes.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  // Theme
+  const root = document.documentElement;
+  const saved = localStorage.getItem('mse-theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('mse-theme', next);
+  });
+
+  // State
+  let stocks = [];
+  let historyMap = {};
+  let currentTicker = null;
+  let chart = null;
+  let series = null;
+
+  // Sector map (manual + inferred)
+  const sectorMap = {
+    NBM: 'Banking', STANDARD: 'Banking', FMBCH: 'Banking', FDHB: 'Banking', NBS: 'Banking',
+    AIRTEL: 'Telecom', TNM: 'Telecom',
+    NICO: 'Insurance', OMU: 'Insurance',
+    ILLOVO: 'Other', PCL: 'Other', SUNBIRD: 'Other', ICON: 'Other',
+    NITL: 'Other', BHL: 'Other', CHL: 'Other', MPICO: 'Other'
+  };
+
+  // Confidence heuristics based on known cleaning issues
+  const confidenceMap = {
+    NBM: 'low', PCL: 'low', STANDARD: 'medium', SUNBIRD: 'medium',
+    NICO: 'high', ILLOVO: 'high', TNM: 'high', AIRTEL: 'high',
+    FMBCH: 'high', FDHB: 'high', NBS: 'high', ICON: 'high',
+    NITL: 'medium', OMU: 'medium', BHL: 'medium', CHL: 'medium', MPICO: 'medium'
+  };
+
+  function confClass(c) {
+    return c === 'high' ? 'high' : c === 'medium' ? 'medium' : 'low';
+  }
+
+  function fmtPrice(p) {
+    if (p == null || isNaN(p)) return '—';
+    return 'K' + Number(p).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function fmtChg(c) {
+    if (c == null || isNaN(c)) return { text: '—', cls: 'flat' };
+    const n = Number(c);
+    if (n > 0) return { text: '+' + n.toFixed(2) + '%', cls: 'up' };
+    if (n < 0) return { text: n.toFixed(2) + '%', cls: 'down' };
+    return { text: '0.00%', cls: 'flat' };
+  }
+
+  // Load data
+  async function load() {
+    try {
+      const [mseRes, stocksRes, histRes] = await Promise.all([
+        fetch('mse.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch('stocks.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch('data/mse_monthly_history.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)
+      ]);
+
+      // Prefer mse.json for current tape (more complete names + debt)
+      let tape = [];
+      if (mseRes && Array.isArray(mseRes.stocks)) {
+        tape = mseRes.stocks.filter(s => s.board !== 'Debt' && !String(s.t).startsWith('TN') && !String(s.t).startsWith('T0') && !String(s.t).startsWith('TX') && s.t !== 'FSI' && s.t !== 'DB820');
+        document.getElementById('sessionDate').textContent = (mseRes.updated || '').slice(0, 10) || '—';
+        document.getElementById('dataBadge').textContent = 'MSE tape · ' + (mseRes.updated || '').slice(0, 10);
+      }
+
+      // Enrich with stocks.json history & names
+      const byTicker = {};
+      if (stocksRes && Array.isArray(stocksRes.stocks)) {
+        stocksRes.stocks.forEach(s => { byTicker[s.ticker] = s; });
+      }
+
+      // History map
+      if (histRes && histRes.series) {
+        Object.keys(histRes.series).forEach(t => {
+          historyMap[t] = histRes.series[t];
+        });
+      }
+      // Also pull from stocks.json history_dated
+      Object.values(byTicker).forEach(s => {
+        if (s.history_dated && s.history_dated.length) {
+          historyMap[s.ticker] = s.history_dated;
+        }
+      });
+
+      stocks = tape.map(s => {
+        const t = s.t || s.ticker;
+        const extra = byTicker[t] || {};
+        return {
+          ticker: t,
+          name: s.name || extra.name || t,
+          price: s.price,
+          change: s.chg != null ? s.chg : s.change,
+          sector: sectorMap[t] || s.sector || 'Other',
+          analysis: s.analysis || extra.analysis || '',
+          confidence: confidenceMap[t] || 'medium',
+          historyPts: (historyMap[t] || []).length
+        };
+      });
+
+      // Fallback if mse.json empty
+      if (!stocks.length && stocksRes && stocksRes.stocks) {
+        stocks = stocksRes.stocks.map(s => ({
+          ticker: s.ticker,
+          name: s.name,
+          price: s.price,
+          change: s.change,
+          sector: sectorMap[s.ticker] || s.sector || 'Other',
+          analysis: s.analysis || '',
+          confidence: confidenceMap[s.ticker] || 'medium',
+          historyPts: (historyMap[s.ticker] || s.history_dated || []).length
+        }));
+      }
+
+      renderGrid('all');
+      renderScorecard();
+      updateHero();
+    } catch (e) {
+      console.error(e);
+      document.getElementById('stockGrid').innerHTML = '<div class="loading">Failed to load market data. Check network or refresh.</div>';
+    }
+  }
+
+  function updateHero() {
+    document.getElementById('statCount').textContent = stocks.length;
+    const up = stocks.filter(s => s.change > 0).length;
+    const down = stocks.filter(s => s.change < 0).length;
+    document.getElementById('statMovers').textContent = up + ' / ' + down;
+    // MASI reference from known recent
+    document.getElementById('statMasi').textContent = '484k';
+  }
+
+  function renderGrid(sector) {
+    const grid = document.getElementById('stockGrid');
+    const list = sector === 'all' ? stocks : stocks.filter(s => s.sector === sector);
+    if (!list.length) {
+      grid.innerHTML = '<div class="loading">No stocks in this filter</div>';
+      return;
+    }
+    grid.innerHTML = list.map(s => {
+      const ch = fmtChg(s.change);
+      return `<div class="stock-card" data-ticker="${s.ticker}" role="button" tabindex="0">
+        <span class="confidence ${confClass(s.confidence)}">${s.confidence}</span>
+        <div class="stock-t">${s.ticker}</div>
+        <div class="stock-n">${s.name}</div>
+        <div class="stock-p">${fmtPrice(s.price)}</div>
+        <div class="stock-c ${ch.cls}">${ch.text}</div>
+      </div>`;
+    }).join('');
+
+    grid.querySelectorAll('.stock-card').forEach(el => {
+      el.addEventListener('click', () => selectStock(el.dataset.ticker));
+      el.addEventListener('keydown', e => { if (e.key === 'Enter') selectStock(el.dataset.ticker); });
+    });
+  }
+
+  // Sector filters
+  document.getElementById('sectorFilters').addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    document.querySelectorAll('#sectorFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGrid(btn.dataset.sector);
+  });
+
+  function selectStock(ticker) {
+    currentTicker = ticker;
+    document.querySelectorAll('.stock-card').forEach(c => c.classList.toggle('active', c.dataset.ticker === ticker));
+    const s = stocks.find(x => x.ticker === ticker);
+    if (!s) return;
+
+    document.getElementById('chartTitle').textContent = s.ticker + ' · ' + s.name;
+    document.getElementById('detailTitle').textContent = s.ticker + ' — ' + s.name;
+    document.getElementById('detailSub').textContent = s.sector + ' · Confidence: ' + s.confidence.toUpperCase();
+    document.getElementById('detailBody').innerHTML = `
+      <p><strong>Last price:</strong> ${fmtPrice(s.price)} &nbsp;·&nbsp; <strong>Change:</strong> ${fmtChg(s.change).text}</p>
+      <p style="margin-top:0.6rem">${s.analysis || 'No editorial note yet.'}</p>
+      <p style="margin-top:0.7rem;font-size:0.78rem">History points available: <strong>${s.historyPts}</strong>. Returns are nominal and unadjusted for splits/dividends. Low-confidence series should be cross-checked against annual reports before use in analysis.</p>
+    `;
+    document.getElementById('detailPanel').classList.add('visible');
+
+    drawChart(ticker, 999);
+  }
+
+  document.getElementById('closeDetail').addEventListener('click', () => {
+    document.getElementById('detailPanel').classList.remove('visible');
+  });
+
+  // Chart ranges
+  document.getElementById('chartRanges').addEventListener('click', e => {
+    const btn = e.target.closest('.range-btn');
+    if (!btn || !currentTicker) return;
+    document.querySelectorAll('#chartRanges .range-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    drawChart(currentTicker, parseInt(btn.dataset.range, 10));
+  });
+
+  function drawChart(ticker, months) {
+    const container = document.getElementById('chartContainer');
+    const raw = historyMap[ticker] || [];
+    if (!raw.length) {
+      container.innerHTML = '<div class="loading" style="height:100%">No historical series available for this ticker yet</div>';
+      return;
+    }
+
+    let pts = raw.slice().sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+    if (months < 999) {
+      const cut = Date.now() - months * (365.25 / 12) * 24 * 3600 * 1000;
+      const filtered = pts.filter(x => Date.parse(x.date) >= cut);
+      if (filtered.length >= 2) pts = filtered;
+    }
+
+    const data = pts.map(x => ({
+      time: String(x.date).slice(0, 10),
+      value: +x.value
+    })).filter(d => isFinite(d.value));
+
+    if (data.length < 2) {
+      container.innerHTML = '<div class="loading" style="height:100%">Insufficient points for chart</div>';
+      return;
+    }
+
+    container.innerHTML = '';
+    if (chart) { try { chart.remove(); } catch (e) {} chart = null; }
+
+    const isDark = root.getAttribute('data-theme') !== 'light';
+    chart = LightweightCharts.createChart(container, {
+      width: container.clientWidth,
+      height: container.clientHeight,
+      layout: {
+        background: { type: 'solid', color: isDark ? '#12141a' : '#ffffff' },
+        textColor: isDark ? '#8b919a' : '#6b7280'
+      },
+      grid: {
+        vertLines: { color: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)' },
+        horzLines: { color: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)' }
+      },
+      rightPriceScale: { borderVisible: false },
+      timeScale: { borderVisible: false, timeVisible: true },
+      crosshair: { mode: 0 }
+    });
+
+    series = chart.addAreaSeries({
+      lineColor: '#60a5fa',
+      topColor: 'rgba(96,165,250,0.35)',
+      bottomColor: 'rgba(96,165,250,0.02)',
+      lineWidth: 2,
+      priceFormat: { type: 'price', precision: 2, minMove: 0.01 }
+    });
+    series.setData(data);
+    chart.timeScale().fitContent();
+
+    document.getElementById('chartNote').textContent =
+      `${data.length} points · ${data[0].time.slice(0,7)} → ${data[data.length-1].time.slice(0,7)} · Nominal closes · Not split/dividend adjusted`;
+  }
+
+  // Resize
+  window.addEventListener('resize', () => {
+    if (chart && document.getElementById('chartContainer')) {
+      chart.applyOptions({ width: document.getElementById('chartContainer').clientWidth });
+    }
+  });
+
+  function renderScorecard() {
+    const body = document.getElementById('scoreBody');
+    const rows = stocks.slice().sort((a, b) => a.ticker.localeCompare(b.ticker));
+    body.innerHTML = rows.map(s => {
+      const ch = fmtChg(s.change);
+      return `<tr>
+        <td class="ticker-cell">${s.ticker}</td>
+        <td>${s.name}</td>
+        <td>${fmtPrice(s.price)}</td>
+        <td class="${ch.cls}">${ch.text}</td>
+        <td>${s.historyPts || '—'}</td>
+        <td><span class="confidence ${confClass(s.confidence)}">${s.confidence}</span></td>
+        <td style="font-size:0.75rem;color:var(--muted)">${s.confidence === 'low' ? 'Source conflict / heavy cleaning' : s.confidence === 'medium' ? 'Partial history' : 'Stable series'}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>
