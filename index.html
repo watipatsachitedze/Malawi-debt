@@ -68,6 +68,18 @@ html,body{margin:0;min-height:100%;background:#0f0f11;color:#e8eaed;font-family:
     `fetch('stocks.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{if(d.stocks&&d.history_verified===true)d.stocks.forEach(s=>{stocksHistory[s.ticker]=s;});fetch('data/mse_monthly_history.json',{cache:'no-cache'}).then(r=>r.json()).then(h=>{if(!h||!h.series)return;Object.keys(h.series).forEach(t=>{const series=h.series[t];if(!series||!series.length)return;if(!stocksHistory[t])stocksHistory[t]={ticker:t,history:[],history_dated:series};else{stocksHistory[t].history_dated=series;stocksHistory[t].history=series.map(x=>x.value);stocksHistory[t].history_months=series.length;stocksHistory[t].history_start=series[0].date;stocksHistory[t].history_end=series[series.length-1].date;}});}).catch(()=>{});}).catch(()=>{});`
   );
 
+  // Permanent Stock Exchange link in nav
+  html = html.replace(
+    /(<nav class="nav">[\s\S]*?)(<\/nav>)/,
+    `$1<a href="/mse.html" style="font-weight:600">Stock Exchange</a>$2`
+  );
+
+  // Floating button as reliable fallback
+  html = html.replace(
+    '</body>',
+    `<a href="/mse.html" style="position:fixed;bottom:1.25rem;right:1.25rem;z-index:999;background:#d93025;color:#fff;font-weight:700;font-size:0.78rem;padding:0.55rem 0.9rem;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.35)">MSE Markets →</a></body>`
+  );
+
   document.open();
   document.write(html);
   document.close();
