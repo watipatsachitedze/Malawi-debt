@@ -241,7 +241,7 @@ a:hover { text-decoration: underline; }
   background: rgba(96,165,250,0.12); color: var(--blue); border-color: transparent;
 }
 .chart-container {
-  height: 340px; width: 100%; border-radius: 8px; overflow: hidden; position: relative;
+  height: 420px; width: 100%; border-radius: 8px; overflow: hidden; position: relative;
 }
 .chart-note { font-size: 0.7rem; color: var(--muted); margin-top: 0.6rem; }
 
@@ -322,7 +322,7 @@ tr:hover td { background: var(--surface2); }
   .nav { order: 3; width: 100%; overflow-x: auto; }
   .hero-stats { grid-template-columns: 1fr 1fr; }
   .stock-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
-  .chart-container { height: 280px; }
+  .chart-container { height: 340px; }
 }
 
 /* Loading */
@@ -412,15 +412,14 @@ tr:hover td { background: var(--surface2); }
     <div class="chart-panel">
       <div class="chart-header">
         <h3 id="chartTitle">Select a stock</h3>
-        <div class="ranges" id="chartRanges">
-          <button class="range-btn" data-range="12">1Y</button>
-          <button class="range-btn" data-range="36">3Y</button>
-          <button class="range-btn active" data-range="999">Max</button>
-        </div>
+        <div class="ranges" id="chartRanges"></div>
       </div>
+      <div class="ranges" id="chartTools"></div>
+      <div id="chartLegend" style="margin:.6rem 0;min-height:1.6rem"></div>
       <div class="chart-container" id="chartContainer">
         <div class="loading" style="height:100%">Click a stock above to load history</div>
       </div>
+      <div class="hero-stats" id="chartStats" style="margin-top:.8rem"></div>
       <p class="chart-note" id="chartNote">
         Prices are nominal closes. History is monthly / year-end sparse series from cleaned MSE sources. Not split- or dividend-adjusted.
       </p>
@@ -487,6 +486,7 @@ tr:hover td { background: var(--surface2); }
   </footer>
 </main>
 
+<script src="mse-chart.js"></script>
 <script>
 (function () {
   // Theme
@@ -676,106 +676,11 @@ tr:hover td { background: var(--surface2); }
     `;
     document.getElementById('detailPanel').classList.add('visible');
 
-    drawChart(ticker, 999);
+    MSEChart.show(ticker);
   }
 
   document.getElementById('closeDetail').addEventListener('click', () => {
     document.getElementById('detailPanel').classList.remove('visible');
-  });
-
-  // Chart ranges
-  document.getElementById('chartRanges').addEventListener('click', e => {
-    const btn = e.target.closest('.range-btn');
-    if (!btn || !currentTicker) return;
-    document.querySelectorAll('#chartRanges .range-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    drawChart(currentTicker, parseInt(btn.dataset.range, 10));
-  });
-
-  // Count back from the month of the series' last price, not from today
-  function cutoff(ticker, months) {
-    const last = Math.max(...(historyMap[ticker] || []).map(x => Date.parse(x.date)));
-    const d = new Date(last);
-    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - months, 1);
-  }
-
-  function drawChart(ticker, months) {
-    document.querySelectorAll('#chartRanges .range-btn').forEach(b => {
-      const m = +b.dataset.range;
-      const n = (historyMap[ticker] || []).filter(x => m >= 999 || Date.parse(x.date) >= cutoff(ticker, m)).length;
-      b.disabled = n < 2;
-      b.title = n < 2 ? 'Not enough price history for this period' : '';
-      b.classList.toggle('active', m === months);
-    });
-    const container = document.getElementById('chartContainer');
-    const raw = historyMap[ticker] || [];
-    if (!raw.length) {
-      container.innerHTML = '<div class="loading" style="height:100%">No historical series available for this ticker yet</div>';
-      return;
-    }
-
-    let pts = raw.slice().sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
-    if (months < 999) {
-      pts = pts.filter(x => Date.parse(x.date) >= cutoff(ticker, months));
-    }
-
-    const data = pts.map(x => ({
-      time: String(x.date).slice(0, 10),
-      value: +x.value
-    })).filter(d => isFinite(d.value));
-
-    if (data.length < 2) {
-      container.innerHTML = '<div class="loading" style="height:100%">Insufficient points for chart</div>';
-      return;
-    }
-
-    if (chart) { try { chart.remove(); } catch (e) {} chart = null; }
-    container.innerHTML = '';
-
-    const isDark = root.getAttribute('data-theme') !== 'light';
-    chart = LightweightCharts.createChart(container, {
-      width: container.clientWidth,
-      height: container.clientHeight,
-      layout: {
-        background: { type: 'solid', color: isDark ? '#12141a' : '#ffffff' },
-        textColor: isDark ? '#8b919a' : '#6b7280'
-      },
-      grid: {
-        vertLines: { color: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)' },
-        horzLines: { color: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)' }
-      },
-      rightPriceScale: { borderVisible: false },
-      timeScale: { borderVisible: false, timeVisible: true },
-      crosshair: { mode: 0 }
-    });
-
-    series = chart.addAreaSeries({
-      lineColor: '#60a5fa',
-      topColor: 'rgba(96,165,250,0.35)',
-      bottomColor: 'rgba(96,165,250,0.02)',
-      lineWidth: 2,
-      priceFormat: { type: 'price', precision: 2, minMove: 0.01 }
-    });
-    const byMonth = new Map(data.map(d => [d.time.slice(0, 7), d]));
-    const timeline = [];
-    let [y, mo] = data[0].time.split('-').map(Number);
-    const end = data[data.length - 1].time.slice(0, 7);
-    for (let key = ''; key < end; mo === 12 ? (y++, mo = 1) : mo++) {
-      key = y + '-' + String(mo).padStart(2, '0');
-      timeline.push(byMonth.get(key) || { time: key + '-01' });
-    }
-    series.setData(timeline);
-    chart.timeScale().fitContent();
-
-    document.getElementById('chartNote').textContent =
-      `${data.length} points · ${data[0].time.slice(0,7)} → ${data[data.length-1].time.slice(0,7)} · Nominal closes · Not split/dividend adjusted`;
-  }
-
-  // Resize
-  window.addEventListener('resize', () => {
-    if (chart && document.getElementById('chartContainer')) {
-      chart.applyOptions({ width: document.getElementById('chartContainer').clientWidth });
-    }
   });
 
   function renderScorecard() {
