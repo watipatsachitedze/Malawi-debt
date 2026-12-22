@@ -1,7 +1,7 @@
 {
  "schema": "mse_tape_v1",
- "updated": "2026-12-22T07:12:02Z",
- "session_date": "2026-12-21",
+ "updated": "2026-12-22T15:10:35Z",
+ "session_date": "2026-12-22",
  "tickers": [
   "AIRTEL",
   "BHL",
@@ -44,43 +44,43 @@
   {
    "ticker": "AIRTEL",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 99.7,
    "change_pct": 0.0,
-   "volume": 48.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "BHL",
    "name": "",
-   "date": "2026-12-21",
-   "price": 17.34,
-   "change_pct": 0.0,
-   "volume": 9374.0,
+   "date": "2026-12-22",
+   "price": 17.35,
+   "change_pct": 0.06,
+   "volume": 28785.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "CHL",
    "name": "",
-   "date": "2026-12-21",
-   "price": 193.01,
-   "change_pct": -0.01,
-   "volume": 226.0,
+   "date": "2026-12-22",
+   "price": 193.02,
+   "change_pct": 0.01,
+   "volume": 8718.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "FDHB",
    "name": "",
-   "date": "2026-12-21",
-   "price": 429.99,
-   "change_pct": -2.03,
-   "volume": 3461.0,
+   "date": "2026-12-22",
+   "price": 429.97,
+   "change_pct": 0.0,
+   "volume": 5684.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "FMBCH",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 1592.98,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -89,61 +89,61 @@
   {
    "ticker": "ICON",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 16.92,
    "change_pct": 0.0,
-   "volume": 0.0,
+   "volume": 228.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "ILLOVO",
    "name": "",
-   "date": "2026-12-21",
-   "price": 3501.72,
+   "date": "2026-12-22",
+   "price": 3501.7,
    "change_pct": 0.0,
-   "volume": 0.0,
+   "volume": 2348.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "MPICO",
    "name": "",
-   "date": "2026-12-21",
-   "price": 19.59,
-   "change_pct": 0.0,
-   "volume": 0.0,
+   "date": "2026-12-22",
+   "price": 19.61,
+   "change_pct": 0.1,
+   "volume": 236424.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "NBM",
    "name": "",
-   "date": "2026-12-21",
-   "price": 875.0,
+   "date": "2026-12-22",
+   "price": 875.01,
    "change_pct": 0.0,
-   "volume": 1500.0,
+   "volume": 15089.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "NBS",
    "name": "",
-   "date": "2026-12-21",
-   "price": 594.88,
-   "change_pct": -0.01,
-   "volume": 32.0,
+   "date": "2026-12-22",
+   "price": 594.87,
+   "change_pct": 0.0,
+   "volume": 668.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "NICO",
    "name": "",
-   "date": "2026-12-21",
-   "price": 1296.98,
+   "date": "2026-12-22",
+   "price": 1296.96,
    "change_pct": 0.0,
-   "volume": 90.0,
+   "volume": 53.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "NITL",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 3169.92,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -152,7 +152,7 @@
   {
    "ticker": "OMU",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 3300.0,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -161,43 +161,43 @@
   {
    "ticker": "PCL",
    "name": "",
-   "date": "2026-12-21",
-   "price": 281.0,
+   "date": "2026-12-22",
+   "price": 280.99,
    "change_pct": 0.0,
-   "volume": 820.0,
+   "volume": 2876.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "STANDARD",
    "name": "",
-   "date": "2026-12-21",
-   "price": 3199.9,
+   "date": "2026-12-22",
+   "price": 3199.89,
    "change_pct": 0.0,
-   "volume": 0.0,
+   "volume": 5.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "SUNBIRD",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 3400.01,
-   "change_pct": 0.01,
-   "volume": 50.0,
+   "change_pct": 0.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "TNM",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 18.0,
-   "change_pct": -0.17,
-   "volume": 23403.0,
+   "change_pct": 0.0,
+   "volume": 1082.0,
    "source": "www.mse.co.mw"
   },
   {
    "ticker": "DB820",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 72.33,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -206,7 +206,7 @@
   {
    "ticker": "T0731",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 72.14,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -215,7 +215,7 @@
   {
    "ticker": "T10NX",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 68.46,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -224,7 +224,7 @@
   {
    "ticker": "T10YR",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 71.7,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -233,7 +233,7 @@
   {
    "ticker": "TN07",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 76.33,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -242,7 +242,7 @@
   {
    "ticker": "TN5",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 70.65,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -251,7 +251,7 @@
   {
    "ticker": "TN7AF",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 73.83,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -260,7 +260,7 @@
   {
    "ticker": "TN7YR",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 76.77,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -269,7 +269,7 @@
   {
    "ticker": "TN888",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 73.06,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -278,7 +278,7 @@
   {
    "ticker": "TN90",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 88.42,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -287,7 +287,7 @@
   {
    "ticker": "TNX07",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 76.06,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -296,7 +296,7 @@
   {
    "ticker": "TNX10",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 70.64,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -305,7 +305,7 @@
   {
    "ticker": "TNX7",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 74.39,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -314,7 +314,7 @@
   {
    "ticker": "TNY07",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 75.34,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -323,7 +323,7 @@
   {
    "ticker": "TX07Y",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 74.6,
    "change_pct": 0.0,
    "volume": 0.0,
@@ -332,34 +332,16 @@
   {
    "ticker": "TX10Z",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 70.62,
    "change_pct": 0.0,
    "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
-   "ticker": "MASI",
-   "name": "",
-   "date": "2026-12-21",
-   "price": 39004.0,
-   "change_pct": null,
-   "volume": null,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "DSI",
-   "name": "",
-   "date": "2026-12-21",
-   "price": 39004.0,
-   "change_pct": null,
-   "volume": null,
-   "source": "www.mse.co.mw"
-  },
-  {
    "ticker": "FSI",
    "name": "",
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "price": 79711.19,
    "change_pct": 0.0,
    "volume": null,
@@ -395,6 +377,13 @@
     "change_pct": 0.0,
     "volume": 48.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 99.7,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "BHL": [
@@ -424,6 +413,13 @@
     "price": 17.34,
     "change_pct": 0.0,
     "volume": 9374.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 17.35,
+    "change_pct": 0.06,
+    "volume": 28785.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -455,6 +451,13 @@
     "change_pct": -0.01,
     "volume": 226.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 193.02,
+    "change_pct": 0.01,
+    "volume": 8718.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "FDHB": [
@@ -485,6 +488,13 @@
     "change_pct": -2.03,
     "volume": 3461.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 429.97,
+    "change_pct": 0.0,
+    "volume": 5684.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "FMBCH": [
@@ -511,6 +521,13 @@
    },
    {
     "date": "2026-12-21",
+    "price": 1592.98,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
     "price": 1592.98,
     "change_pct": 0.0,
     "volume": 0.0,
@@ -545,6 +562,13 @@
     "change_pct": 0.0,
     "volume": 0.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 16.92,
+    "change_pct": 0.0,
+    "volume": 228.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "ILLOVO": [
@@ -574,6 +598,13 @@
     "price": 3501.72,
     "change_pct": 0.0,
     "volume": 0.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 3501.7,
+    "change_pct": 0.0,
+    "volume": 2348.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -605,6 +636,13 @@
     "change_pct": 0.0,
     "volume": 0.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 19.61,
+    "change_pct": 0.1,
+    "volume": 236424.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "NBM": [
@@ -634,6 +672,13 @@
     "price": 875.0,
     "change_pct": 0.0,
     "volume": 1500.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 875.01,
+    "change_pct": 0.0,
+    "volume": 15089.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -665,6 +710,13 @@
     "change_pct": -0.01,
     "volume": 32.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 594.87,
+    "change_pct": 0.0,
+    "volume": 668.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "NICO": [
@@ -695,6 +747,13 @@
     "change_pct": 0.0,
     "volume": 90.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 1296.96,
+    "change_pct": 0.0,
+    "volume": 53.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "OMU": [
@@ -721,6 +780,13 @@
    },
    {
     "date": "2026-12-21",
+    "price": 3300.0,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
     "price": 3300.0,
     "change_pct": 0.0,
     "volume": 0.0,
@@ -755,6 +821,13 @@
     "change_pct": 0.0,
     "volume": 820.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 280.99,
+    "change_pct": 0.0,
+    "volume": 2876.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "STANDARD": [
@@ -784,6 +857,13 @@
     "price": 3199.9,
     "change_pct": 0.0,
     "volume": 0.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 3199.89,
+    "change_pct": 0.0,
+    "volume": 5.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -815,6 +895,13 @@
     "change_pct": 0.01,
     "volume": 50.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 3400.01,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "TNM": [
@@ -845,6 +932,13 @@
     "change_pct": -0.17,
     "volume": 23403.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 18.0,
+    "change_pct": 0.0,
+    "volume": 1082.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "DB820": [
@@ -864,6 +958,13 @@
    },
    {
     "date": "2026-12-21",
+    "price": 72.33,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
     "price": 72.33,
     "change_pct": 0.0,
     "volume": 0.0,
@@ -891,6 +992,13 @@
     "change_pct": 0.0,
     "volume": null,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 79711.19,
+    "change_pct": 0.0,
+    "volume": null,
+    "source": "www.mse.co.mw"
    }
   ],
   "NITL": [
@@ -910,6 +1018,13 @@
    },
    {
     "date": "2026-12-21",
+    "price": 3169.92,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
     "price": 3169.92,
     "change_pct": 0.0,
     "volume": 0.0,
@@ -937,6 +1052,13 @@
     "change_pct": 0.0,
     "volume": 0.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 72.14,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "T10NX": [
@@ -956,6 +1078,13 @@
    },
    {
     "date": "2026-12-21",
+    "price": 68.46,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
     "price": 68.46,
     "change_pct": 0.0,
     "volume": 0.0,
@@ -983,6 +1112,13 @@
     "change_pct": 0.0,
     "volume": 0.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 71.7,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "TN07": [
@@ -1002,6 +1138,13 @@
    },
    {
     "date": "2026-12-21",
+    "price": 76.33,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
     "price": 76.33,
     "change_pct": 0.0,
     "volume": 0.0,
@@ -1029,6 +1172,13 @@
     "change_pct": 0.0,
     "volume": 0.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 70.65,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "TN7AF": [
@@ -1048,6 +1198,13 @@
    },
    {
     "date": "2026-12-21",
+    "price": 73.83,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
     "price": 73.83,
     "change_pct": 0.0,
     "volume": 0.0,
@@ -1075,6 +1232,13 @@
     "change_pct": 0.0,
     "volume": 0.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 76.77,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "TN888": [
@@ -1094,6 +1258,13 @@
    },
    {
     "date": "2026-12-21",
+    "price": 73.06,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
     "price": 73.06,
     "change_pct": 0.0,
     "volume": 0.0,
@@ -1121,6 +1292,13 @@
     "change_pct": 0.0,
     "volume": 0.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 88.42,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "TNX07": [
@@ -1140,6 +1318,13 @@
    },
    {
     "date": "2026-12-21",
+    "price": 76.06,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
     "price": 76.06,
     "change_pct": 0.0,
     "volume": 0.0,
@@ -1167,6 +1352,13 @@
     "change_pct": 0.0,
     "volume": 0.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 70.64,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "TNX7": [
@@ -1186,6 +1378,13 @@
    },
    {
     "date": "2026-12-21",
+    "price": 74.39,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
     "price": 74.39,
     "change_pct": 0.0,
     "volume": 0.0,
@@ -1213,6 +1412,13 @@
     "change_pct": 0.0,
     "volume": 0.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 75.34,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "TX07Y": [
@@ -1236,6 +1442,13 @@
     "change_pct": 0.0,
     "volume": 0.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
+    "price": 74.6,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
    }
   ],
   "TX10Z": [
@@ -1255,6 +1468,13 @@
    },
    {
     "date": "2026-12-21",
+    "price": 70.62,
+    "change_pct": 0.0,
+    "volume": 0.0,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-22",
     "price": 70.62,
     "change_pct": 0.0,
     "volume": 0.0,

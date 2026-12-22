@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "source": "Malawi Stock Exchange Main Board + Debt Securities",
  "source_url": "https://www.mse.co.mw/",
  "note": "Equities: closes from MSE Daily Market Summary 15 December 2026. Debt: Debt Securities Market quotes (stable as of mid-Dec). Changes are absolute price change from prior close.",
@@ -16,8 +16,8 @@
   {
    "t": "BHL",
    "name": "Blantyre Hotels plc",
-   "price": 17.34,
-   "chg": 0.0,
+   "price": 17.35,
+   "chg": 0.06,
    "sector": "Other",
    "board": "Main",
    "analysis": "Hospitality group; thin trading volume."
@@ -25,8 +25,8 @@
   {
    "t": "CHL",
    "name": "Continental Holdings PLC",
-   "price": 193.01,
-   "chg": -0.01,
+   "price": 193.02,
+   "chg": 0.01,
    "sector": "Other",
    "board": "Main",
    "analysis": "Financial services holding; relatively new listing."
@@ -34,8 +34,8 @@
   {
    "t": "FDHB",
    "name": "FDH Bank Plc",
-   "price": 429.99,
-   "chg": -2.03,
+   "price": 429.97,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Retail and commercial bank; actively traded."
@@ -61,7 +61,7 @@
   {
    "t": "ILLOVO",
    "name": "Illovo Sugar (Malawi) plc",
-   "price": 3501.72,
+   "price": 3501.7,
    "chg": 0.0,
    "sector": "Other",
    "board": "Main",
@@ -70,8 +70,8 @@
   {
    "t": "MPICO",
    "name": "MPICO plc",
-   "price": 19.59,
-   "chg": 0.0,
+   "price": 19.61,
+   "chg": 0.1,
    "sector": "Other",
    "board": "Main",
    "analysis": "Listed property vehicle."
@@ -79,7 +79,7 @@
   {
    "t": "NBM",
    "name": "National Bank of Malawi plc",
-   "price": 875.0,
+   "price": 875.01,
    "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
@@ -88,8 +88,8 @@
   {
    "t": "NBS",
    "name": "NBS Bank Plc",
-   "price": 594.88,
-   "chg": -0.01,
+   "price": 594.87,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Commercial bank; active sessions."
@@ -97,7 +97,7 @@
   {
    "t": "NICO",
    "name": "NICO Holdings plc",
-   "price": 1296.98,
+   "price": 1296.96,
    "chg": 0.0,
    "sector": "Insurance",
    "board": "Main",
@@ -124,7 +124,7 @@
   {
    "t": "PCL",
    "name": "Press Corporation PLC",
-   "price": 281.0,
+   "price": 280.99,
    "chg": 0.0,
    "sector": "Other",
    "board": "Main",
@@ -133,7 +133,7 @@
   {
    "t": "STANDARD",
    "name": "Standard Bank PLC",
-   "price": 3199.9,
+   "price": 3199.89,
    "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
@@ -143,7 +143,7 @@
    "t": "SUNBIRD",
    "name": "Sunbird Tourism Plc",
    "price": 3400.01,
-   "chg": 0.01,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Hotels and tourism operator."
@@ -152,7 +152,7 @@
    "t": "TNM",
    "name": "Telekom Networks Malawi plc",
    "price": 18.0,
-   "chg": -0.17,
+   "chg": 0.0,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile operator; second telecom listing."
