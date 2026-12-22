@@ -52,7 +52,7 @@ html,body{margin:0;min-height:100%;background:#0f0f11;color:#e8eaed;font-family:
 
   html = html.replace(
     /function drawStockChart\(h,months\)\{const full=months>=999\?h:h\.slice\(-months\),now=new Date\(\);\s*const d=full\.map\(\(v,i\)=>\{const t=new Date\(now\.getFullYear\(\),now\.getMonth\(\)-\(full\.length-1-i\),1\);return \{time:`\${t\.getFullYear\(\)}-\${String\(t\.getMonth\(\)\+1\)\.padStart\(2,'0'\)}-01`,value:\+v\};\}\);/,
-    `function drawStockChart(h,months){let full;if(h&&h.length&&typeof h[0]==='object'&&h[0].date!=null){full=h.slice().sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));if(months<999){const cut=Date.now()-months*(365.25/12)*24*3600*1000;const f=full.filter(x=>Date.parse(x.date)>=cut);if(f.length>=2)full=f;}const d=full.map(x=>({time:String(x.date).slice(0,10),value:+x.value}));`
+    `function drawStockChart(h,months){let full;if(h&&h.length&&typeof h[0]==='object'&&h[0].date!=null){full=h.slice().sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));if(months<999){const end=new Date(full[full.length-1].date);const cut=Date.UTC(end.getUTCFullYear(),end.getUTCMonth()-months,1);const f=full.filter(x=>Date.parse(x.date)>=cut);if(f.length>=2)full=f;}const d=full.map(x=>({time:String(x.date).slice(0,10),value:+x.value}));`
   );
   html = html.replace(
     /stockChart=buildChart\('stockChart',\{el:'stockChart',wrap:'stockChartOuter',tip:'stockTooltip',title:currentStock\?currentStock\.t:'',h:300,data:d,fmt:\{type:'price',precision:2,minMove:0\.01\},\s*legend:v=>'K'\+v\.toLocaleString\(undefined,\{minimumFractionDigits:2,maximumFractionDigits:2\}\),date:t=>String\(t\)\.slice\(0,7\)\}\);\}/,
@@ -65,7 +65,7 @@ html,body{margin:0;min-height:100%;background:#0f0f11;color:#e8eaed;font-family:
 
   html = html.replace(
     /fetch\('stocks\.json',\{cache:'no-cache'\}\)\.then\(r=>r\.json\(\)\)\.then\(d=>\{if\(d\.stocks&&d\.history_verified===true\)d\.stocks\.forEach\(s=>\{stocksHistory\[s\.ticker\]=s;\}\);\}\)\.catch\(\(\)=>\{\}\);/,
-    `fetch('stocks.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{if(d.stocks&&d.history_verified===true)d.stocks.forEach(s=>{stocksHistory[s.ticker]=s;});fetch('data/mse_monthly_history.json',{cache:'no-cache'}).then(r=>r.json()).then(h=>{if(!h||!h.series)return;Object.keys(h.series).forEach(t=>{const series=h.series[t];if(!series||!series.length)return;if(!stocksHistory[t])stocksHistory[t]={ticker:t,history:[],history_dated:series};else{stocksHistory[t].history_dated=series;stocksHistory[t].history=series.map(x=>x.value);stocksHistory[t].history_months=series.length;stocksHistory[t].history_start=series[0].date;stocksHistory[t].history_end=series[series.length-1].date;}});}).catch(()=>{});}).catch(()=>{});`
+    `fetch('stocks.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{if(d.stocks&&d.history_verified===true)d.stocks.forEach(s=>{stocksHistory[s.ticker]=s;});fetch('data/mse_clean_prices.json',{cache:'no-cache'}).then(r=>r.json()).then(h=>{if(!h||!h.series)return;Object.keys(h.series).forEach(t=>{const series=h.series[t];if(!series||!series.length)return;if(!stocksHistory[t])stocksHistory[t]={ticker:t,history:[],history_dated:series};else{stocksHistory[t].history_dated=series;stocksHistory[t].history=series.map(x=>x.value);stocksHistory[t].history_months=series.length;stocksHistory[t].history_start=series[0].date;stocksHistory[t].history_end=series[series.length-1].date;}});}).catch(()=>{});}).catch(()=>{});`
   );
 
   // Permanent Stock Exchange link in nav
@@ -77,7 +77,7 @@ html,body{margin:0;min-height:100%;background:#0f0f11;color:#e8eaed;font-family:
   // Floating button as reliable fallback
   html = html.replace(
     '</body>',
-    `<a href="/mse.html" style="position:fixed;bottom:1.25rem;right:1.25rem;z-index:999;background:#d93025;color:#fff;font-weight:700;font-size:0.78rem;padding:0.55rem 0.9rem;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.35)">MSE Markets →</a></body>`
+    `<style>#mseFab{position:fixed;right:1rem;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));z-index:95;transition:bottom .3s}body:has(.mbar.on) #mseFab{bottom:calc(4.25rem + env(safe-area-inset-bottom,0px))}</style><a id="mseFab" href="/mse.html" style="background:#d93025;color:#fff;font-weight:700;font-size:0.78rem;padding:0.55rem 0.9rem;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,0.35)">MSE Markets →</a></body>`
   );
 
   document.open();
