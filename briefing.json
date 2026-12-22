@@ -1,38 +1,39 @@
 {
-  "date": "2026-12-20",
-  "title": "Daily Economics Briefing — 20 December 2026",
-  "headline": "World Bank warns of delays to remaining US$16 million procurement reform funding as inflation eases to 18.1% and AfDB US$30 million support is confirmed.",
+  "date": "2026-12-22",
+  "title": "Daily Economics Briefing \u2014 22 December 2026",
+  "headline": "Ecama urges removal of unnecessary tax exemptions estimated at 3% of GDP as inflation eases to 18.1% and domestic debt reprofiling eases near-term fiscal pressure.",
   "sections": {
     "debt_fiscal": [
-      "Public debt stock stood at approximately K24 trillion at end-2025 (around 90% of GDP); domestic debt about K16 trillion (roughly two-thirds).",
+      "Public debt stock stood at approximately K24 trillion (around 90\u201393% of GDP) at end-2025, with domestic debt about K16 trillion (roughly two-thirds); Ecama recently cited K23.9 trillion.",
       "Ministry of Finance completed reprofiling of K10.98 trillion domestic debt (79.2% of domestic stock / eligible pre-end-2025 Treasury notes). Average maturity extended from 4.97 to 9.70 years; average interest rate reduced from 31.24% to 15.98%.",
       "Reprofiling is expected to cut scheduled debt-service payments by more than K200 billion per quarter on average from Q4 2026 to Q4 2030 (cumulative relief ~K3.4 trillion versus prior schedule); it is a maturity and rate adjustment, not principal reduction.",
-      "Interest payments remain a heavy burden: K2.79 trillion budgeted for 2026/27 (mostly domestic); RBM data show K1.56 trillion spent on interest April–October 2026, more than twice development spending in that period. Projected fiscal deficit K2.85 trillion.",
-      "AfDB Board approved US$30 million (~K55.9 billion) direct budget support on 16 December 2026 after fiscal consolidation conditions were met; funds support FISP, social programmes, the national budget and El Niño response under the energy/fertiliser crisis framework.",
+      "Interest payments remain a heavy burden: K2.79 trillion budgeted for 2026/27 (mostly domestic); RBM data show K1.56 trillion spent on interest April\u2013October 2026, more than twice development spending in that period. Projected fiscal deficit K2.85 trillion.",
+      "Ecama estimates tax exemptions cost the equivalent of ~3% of GDP (~K800 billion annually) and has called for their review to broaden the tax base, reduce borrowing reliance and free resources for services.",
+      "AfDB Board approved US$30 million (~K55.9 billion) direct budget support on 16 December 2026 after fiscal consolidation conditions were met; funds support FISP, social programmes and the national budget.",
       "Government is assessing SOEs for possible closure or merger to contain fiscal risks (World Bank flagged high credit risk at Escom, water boards and Admarc)."
     ],
     "macro": [
       "Headline inflation eased to 18.1% year-on-year in November 2026 (from 18.6% in October), per NSO; food inflation edged up to 12.9% from 12.8%, while non-food fell to 27.1% from 28.7%. Month-on-month inflation rose to 1.8% (from 1.5%), driven by food amid lean-season maize price pressures.",
-      "Foreign exchange shortages and low reserves (recently around 2.2 months of import cover) continue to constrain the economy. Parallel-market rates remain significantly higher.",
-      "RBM held the policy rate at 24% (Lombard at 26%). Growth projections for 2026–27 remain modest (World Bank around 2.3–2.8%, IMF near 2.6% for 2026), with risks from FX shortages, El Niño and debt service."
+      "Foreign exchange shortages and low reserves continue to constrain the economy. Parallel-market rates remain significantly higher.",
+      "RBM held the policy rate at 24% (Lombard at 26%). Growth projections for 2026\u201327 remain modest (World Bank around 2.3\u20132.8%), with risks from FX shortages, El Ni\u00f1o and debt service."
     ],
     "institutions": [
-      "World Bank country manager warned that delays in mandatory rollout of the Malawi National Electronic Procurement System (MANePS) risk postponing the remaining US$16 million of a US$20 million Fiscal Governance Programme for Results (US$4 million already released). Full end-to-end use is needed for transparency; mandatory adoption deferred to January 2027, with assessment by end-March 2027.",
-      "IMF economists urged countries like Malawi to pursue targeted fiscal consolidation—cut inefficient subsidies and non-essential spending while protecting productive investment and social protection—warning that delayed adjustment raises costs.",
-      "Previous IMF ECF (approved 2023, $175 million) lapsed in May 2025. October 2026 staff mission noted progress toward a new programme but no staff-level agreement announced; discussions continue. Treasury and IMF dismissed recent reports of a stalled presidential meeting.",
-      "Ministry of Finance continues to emphasize revenue enhancement, expenditure controls, debt reprofiling and lower domestic borrowing. AfDB and World Bank support recognise reform progress while stressing sustained fiscal discipline."
+      "IMF economists urged countries like Malawi to pursue targeted fiscal consolidation\u2014cut inefficient subsidies and non-essential spending while protecting productive investment and social protection\u2014warning that delayed adjustment raises costs.",
+      "Previous IMF ECF (approved 2023, $175 million) lapsed in May 2025. October 2026 staff mission noted progress toward a new programme but no staff-level agreement announced; discussions continue.",
+      "Ministry of Finance continues to emphasize revenue enhancement, expenditure controls, debt reprofiling and lower domestic borrowing. AfDB and World Bank support recognise reform progress while stressing sustained fiscal discipline.",
+      "World Bank funding of remaining US$16 million under the Fiscal Governance Programme for Results remains tied to full mandatory adoption of the electronic procurement system (MANePS) and related transparency measures; delays risk postponing disbursement."
     ]
   },
   "links": [
     {
-      "title": "World Bank’s $16m awaits reforms",
-      "url": "https://mwnation.com/world-banks-16m-awaits-reforms/",
-      "source": "Nation Online"
+      "title": "Ecama for \u2018unnecessary\u2019 tax exemptions removal",
+      "url": "https://times.mw/ecama-for-unnecessary-tax-exemptions-removal/",
+      "source": "Times Group"
     },
     {
-      "title": "K28bn at stake as Malawi struggles to clean up public spending",
-      "url": "https://malawi24.com/2026/12/19/k28bn-at-stake-as-malawi-struggles-to-clean-up-public-spending/",
-      "source": "Malawi24"
+      "title": "Headline inflation drops; progress, not yet victory",
+      "url": "https://times.mw/headline-inflation-drops-progress-not-yet-victory/",
+      "source": "Times Group"
     },
     {
       "title": "IMF economists urge balance amid crises",
@@ -40,20 +41,20 @@
       "source": "Nation Online"
     },
     {
-      "title": "AfDB announces K55.9bn budget support",
-      "url": "https://mwnation.com/afdb-announces-k55-9bn-budget-support/",
-      "source": "Nation Online"
+      "title": "Fiscal discipline wins Malawi US$30m from African Development Bank",
+      "url": "https://www.nyasatimes.com/fiscal-discipline-wins-malawi-us30m-from-african-development-bank/",
+      "source": "Nyasa Times"
     },
     {
-      "title": "Consumer Price Indices (CPI) – November 2026",
+      "title": "Consumer Price Indices (CPI) \u2013 November 2026",
       "url": "https://nsomalawi.mw/statistical-report/consumer-price-indices-cpi-november-2026/",
       "source": "NSO"
     },
     {
-      "title": "Experts warn of rising food price pressure",
-      "url": "https://mwnation.com/experts-warn-of-rising-food-price-pressure/",
+      "title": "World Bank\u2019s $16m awaits reforms",
+      "url": "https://mwnation.com/world-banks-16m-awaits-reforms/",
       "source": "Nation Online"
     }
   ],
-  "sources_checked": ["Nation Online", "Nyasa Times", "Times Group", "Malawi24", "Reuters", "RBM", "Ministry of Finance", "IMF", "World Bank", "NSO", "AfDB"]
+  "sources_checked": ["Nation Online", "Nyasa Times", "Times Group", "Reuters", "RBM", "Ministry of Finance", "IMF", "World Bank", "NSO", "AfDB"]
 }
