@@ -1,0 +1,1 @@
+function e(e,t){if(typeof window<`u`)try{if(window.localStorage.getItem(`mse-analytics-consent`)!==`yes`)return;let n=window.__mseAnalytics??[];n.push({event:e,props:t??{},at:Date.now()}),window.__mseAnalytics=n}catch{}}export{e as t};

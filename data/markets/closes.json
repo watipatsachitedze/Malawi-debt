@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "date": "2026-10-27",
+      "ticker": "AIRTEL",
+      "close": 101.26,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "BHL",
+      "close": 17.52,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "CHL",
+      "close": 204.92,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "FDHB",
+      "close": 459.31,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "FMBCH",
+      "close": 1786.29,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "ICON",
+      "close": 16.99,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "ILLOVO",
+      "close": 3501.92,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "MPICO",
+      "close": 19.61,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "NBM",
+      "close": 8899.98,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "NBS",
+      "close": 619.5,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "NICO",
+      "close": 1333.27,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "NITL",
+      "close": 3288.79,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "OMU",
+      "close": 3699.99,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "PCL",
+      "close": 311.98,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "STANDARD",
+      "close": 3889.78,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "SUNBIRD",
+      "close": 3399.94,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    },
+    {
+      "date": "2026-10-27",
+      "ticker": "TNM",
+      "close": 21.57,
+      "volume": null,
+      "source": "mansa",
+      "fetched_at": "2026-10-27T08:00:12.922+00:00"
+    }
+  ]
+}

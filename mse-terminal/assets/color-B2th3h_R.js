@@ -1,0 +1,1 @@
+function e(e,t=1){if(e===null||!Number.isFinite(e))return`transparent`;let n=Math.min(Math.abs(e)/t,1),r=Math.round(18+n*62);return`color-mix(in srgb, var(${e>=0?`--up`:`--down`}) ${r}%, var(--surface))`}function t(e){if(!e.length)return null;let t=e.slice().sort((e,t)=>e-t),n=Math.floor(t.length/2);return t.length%2?t[n]:(t[n-1]+t[n])/2}export{e as n,t};
