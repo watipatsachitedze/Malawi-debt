@@ -311,13 +311,13 @@
    "t": "MASI",
    "name": "MASI",
    "price": 13663.0,
-   "chg": -64.97
+   "chg": 0.0
   },
   {
    "t": "DSI",
    "name": "DSI",
    "price": 13663.0,
-   "chg": -64.97
+   "chg": 0.0
   }
  ]
 }
