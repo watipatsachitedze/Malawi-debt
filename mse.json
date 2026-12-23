@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "source": "Malawi Stock Exchange Main Board + Debt Securities",
  "source_url": "https://www.mse.co.mw/",
  "note": "Equities: closes from MSE Daily Market Summary 15 December 2026. Debt: Debt Securities Market quotes (stable as of mid-Dec). Changes are absolute price change from prior close.",
@@ -17,7 +17,7 @@
    "t": "BHL",
    "name": "Blantyre Hotels plc",
    "price": 17.35,
-   "chg": 0.06,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Hospitality group; thin trading volume."
@@ -26,7 +26,7 @@
    "t": "CHL",
    "name": "Continental Holdings PLC",
    "price": 193.02,
-   "chg": 0.01,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Financial services holding; relatively new listing."
@@ -71,7 +71,7 @@
    "t": "MPICO",
    "name": "MPICO plc",
    "price": 19.61,
-   "chg": 0.1,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Listed property vehicle."
@@ -79,7 +79,7 @@
   {
    "t": "NBM",
    "name": "National Bank of Malawi plc",
-   "price": 875.01,
+   "price": 874.99,
    "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
@@ -310,14 +310,14 @@
   {
    "t": "MASI",
    "name": "MASI",
-   "price": 39004.0,
-   "chg": 0.0
+   "price": 13663.0,
+   "chg": -64.97
   },
   {
    "t": "DSI",
    "name": "DSI",
-   "price": 39004.0,
-   "chg": 0.0
+   "price": 13663.0,
+   "chg": -64.97
   }
  ]
 }
