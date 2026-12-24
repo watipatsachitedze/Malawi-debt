@@ -7,8 +7,8 @@
   {
    "t": "AIRTEL",
    "name": "Airtel Malawi Plc",
-   "price": 99.7,
-   "chg": 0.0,
+   "price": 99.68,
+   "chg": -0.02,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile network operator; largest telecom listing on MSE."
@@ -17,7 +17,7 @@
    "t": "BHL",
    "name": "Blantyre Hotels plc",
    "price": 17.35,
-   "chg": 0.0,
+   "chg": 0.06,
    "sector": "Other",
    "board": "Main",
    "analysis": "Hospitality group; thin trading volume."
@@ -26,7 +26,7 @@
    "t": "CHL",
    "name": "Continental Holdings PLC",
    "price": 193.02,
-   "chg": 0.0,
+   "chg": 0.01,
    "sector": "Other",
    "board": "Main",
    "analysis": "Financial services holding; relatively new listing."
@@ -34,8 +34,8 @@
   {
    "t": "FDHB",
    "name": "FDH Bank Plc",
-   "price": 429.97,
-   "chg": 0.0,
+   "price": 429.0,
+   "chg": -0.23,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Retail and commercial bank; actively traded."
@@ -43,8 +43,8 @@
   {
    "t": "FMBCH",
    "name": "FMBcapital Holdings Plc",
-   "price": 1592.98,
-   "chg": 0.0,
+   "price": 1592.0,
+   "chg": -0.06,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Bank holding company; often among higher turnover names."
@@ -62,7 +62,7 @@
    "t": "ILLOVO",
    "name": "Illovo Sugar (Malawi) plc",
    "price": 3501.7,
-   "chg": 0.0,
+   "chg": -0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Sugar producer; major industrial listing."
@@ -71,7 +71,7 @@
    "t": "MPICO",
    "name": "MPICO plc",
    "price": 19.61,
-   "chg": 0.0,
+   "chg": 0.1,
    "sector": "Other",
    "board": "Main",
    "analysis": "Listed property vehicle."
@@ -79,8 +79,8 @@
   {
    "t": "NBM",
    "name": "National Bank of Malawi plc",
-   "price": 874.99,
-   "chg": 0.0,
+   "price": 874.9,
+   "chg": -0.01,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Largest domestic bank by market presence; liquid MSE name."
@@ -88,8 +88,8 @@
   {
    "t": "NBS",
    "name": "NBS Bank Plc",
-   "price": 594.87,
-   "chg": 0.0,
+   "price": 590.71,
+   "chg": -0.7,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Commercial bank; active sessions."
@@ -97,8 +97,8 @@
   {
    "t": "NICO",
    "name": "NICO Holdings plc",
-   "price": 1296.96,
-   "chg": 0.0,
+   "price": 1296.76,
+   "chg": -0.02,
    "sector": "Insurance",
    "board": "Main",
    "analysis": "Insurance and financial services holding."
@@ -125,7 +125,7 @@
    "t": "PCL",
    "name": "Press Corporation PLC",
    "price": 280.99,
-   "chg": 0.0,
+   "chg": -0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Diversified conglomerate."

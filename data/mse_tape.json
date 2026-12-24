@@ -1,6 +1,6 @@
 {
  "schema": "mse_tape_v1",
- "updated": "2026-12-24T00:34:59Z",
+ "updated": "2026-12-24T06:56:55Z",
  "session_date": "2026-12-23",
  "tickers": [
   "AIRTEL",
@@ -42,328 +42,148 @@
  ],
  "session": [
   {
-   "ticker": "AIRTEL",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 99.7,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "BHL",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 17.35,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "CHL",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 193.02,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "FDHB",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 429.97,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "FMBCH",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 1592.98,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "ICON",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 16.92,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "ILLOVO",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 3501.7,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "MPICO",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 19.61,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "NBM",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 874.99,
-   "change_pct": 0.0,
-   "volume": 13663.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "NBS",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 594.87,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "NICO",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 1296.96,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "NITL",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 3169.92,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
    "ticker": "OMU",
-   "name": "",
+   "name": "Old Mutual Limited",
    "date": "2026-12-23",
    "price": 3300.0,
    "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
+   "volume": null,
+   "source": "stockanalysis.com"
   },
   {
-   "ticker": "PCL",
-   "name": "",
+   "ticker": "FMBCH",
+   "name": "FMBcapital Holdings Plc",
    "date": "2026-12-23",
-   "price": 280.99,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
+   "price": 1592.0,
+   "change_pct": -0.06,
+   "volume": null,
+   "source": "stockanalysis.com"
   },
   {
    "ticker": "STANDARD",
-   "name": "",
+   "name": "Standard Bank PLC",
    "date": "2026-12-23",
    "price": 3199.89,
    "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "FDHB",
+   "name": "FDH Bank Plc",
+   "date": "2026-12-23",
+   "price": 429.0,
+   "change_pct": -0.23,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "ILLOVO",
+   "name": "Illovo Sugar (Malawi) plc",
+   "date": "2026-12-23",
+   "price": 3501.7,
+   "change_pct": -0.0,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "NBS",
+   "name": "NBS Bank Plc",
+   "date": "2026-12-23",
+   "price": 590.71,
+   "change_pct": -0.7,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "NICO",
+   "name": "NICO Holdings plc",
+   "date": "2026-12-23",
+   "price": 1296.76,
+   "change_pct": -0.02,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "PCL",
+   "name": "Press Corporation PLC",
+   "date": "2026-12-23",
+   "price": 280.99,
+   "change_pct": -0.0,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "AIRTEL",
+   "name": "Airtel Malawi Plc",
+   "date": "2026-12-23",
+   "price": 99.68,
+   "change_pct": -0.02,
+   "volume": null,
+   "source": "stockanalysis.com"
   },
   {
    "ticker": "SUNBIRD",
-   "name": "",
+   "name": "Sunbird Tourism Plc",
    "date": "2026-12-23",
    "price": 3400.01,
    "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "CHL",
+   "name": "Continental Holdings PLC",
+   "date": "2026-12-23",
+   "price": 193.02,
+   "change_pct": 0.01,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "NBM",
+   "name": "National Bank of Malawi plc",
+   "date": "2026-12-23",
+   "price": 874.9,
+   "change_pct": -0.01,
+   "volume": null,
+   "source": "stockanalysis.com"
   },
   {
    "ticker": "TNM",
-   "name": "",
+   "name": "Telekom Networks Malawi plc",
    "date": "2026-12-23",
    "price": 18.0,
    "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "DB820",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 72.33,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "T0731",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 72.14,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "T10NX",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 68.46,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "T10YR",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 71.7,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TN07",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 76.33,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TN5",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 70.65,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TN7AF",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 73.83,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TN7YR",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 76.77,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TN888",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 73.06,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TN90",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 88.42,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TNX07",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 76.06,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TNX10",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 70.64,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TNX7",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 74.39,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TNY07",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 75.34,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TX07Y",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 74.6,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TX10Z",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 70.62,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "MASI",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 13663.0,
-   "change_pct": null,
    "volume": null,
-   "source": "www.mse.co.mw"
+   "source": "stockanalysis.com"
   },
   {
-   "ticker": "DSI",
-   "name": "",
+   "ticker": "ICON",
+   "name": "ICON Properties plc",
    "date": "2026-12-23",
-   "price": 13663.0,
-   "change_pct": null,
-   "volume": null,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "FSI",
-   "name": "",
-   "date": "2026-12-23",
-   "price": 79711.19,
+   "price": 16.92,
    "change_pct": 0.0,
    "volume": null,
-   "source": "www.mse.co.mw"
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "BHL",
+   "name": "Blantyre Hotels plc",
+   "date": "2026-12-23",
+   "price": 17.35,
+   "change_pct": 0.06,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "MPICO",
+   "name": "MPICO plc",
+   "date": "2026-12-23",
+   "price": 19.61,
+   "change_pct": 0.1,
+   "volume": null,
+   "source": "stockanalysis.com"
   }
  ],
  "history": {
@@ -405,10 +225,10 @@
    },
    {
     "date": "2026-12-23",
-    "price": 99.7,
-    "change_pct": 0.0,
+    "price": 99.68,
+    "change_pct": -0.02,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "BHL": [
@@ -450,9 +270,9 @@
    {
     "date": "2026-12-23",
     "price": 17.35,
-    "change_pct": 0.0,
+    "change_pct": 0.06,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "CHL": [
@@ -494,9 +314,9 @@
    {
     "date": "2026-12-23",
     "price": 193.02,
-    "change_pct": 0.0,
+    "change_pct": 0.01,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "FDHB": [
@@ -537,10 +357,10 @@
    },
    {
     "date": "2026-12-23",
-    "price": 429.97,
-    "change_pct": 0.0,
+    "price": 429.0,
+    "change_pct": -0.23,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "FMBCH": [
@@ -581,10 +401,10 @@
    },
    {
     "date": "2026-12-23",
-    "price": 1592.98,
-    "change_pct": 0.0,
+    "price": 1592.0,
+    "change_pct": -0.06,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "ICON": [
@@ -628,7 +448,7 @@
     "price": 16.92,
     "change_pct": 0.0,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "ILLOVO": [
@@ -670,9 +490,9 @@
    {
     "date": "2026-12-23",
     "price": 3501.7,
-    "change_pct": 0.0,
+    "change_pct": -0.0,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "MPICO": [
@@ -714,9 +534,9 @@
    {
     "date": "2026-12-23",
     "price": 19.61,
-    "change_pct": 0.0,
+    "change_pct": 0.1,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "NBM": [
@@ -757,10 +577,10 @@
    },
    {
     "date": "2026-12-23",
-    "price": 874.99,
-    "change_pct": 0.0,
+    "price": 874.9,
+    "change_pct": -0.01,
     "volume": 13663.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "NBS": [
@@ -801,10 +621,10 @@
    },
    {
     "date": "2026-12-23",
-    "price": 594.87,
-    "change_pct": 0.0,
+    "price": 590.71,
+    "change_pct": -0.7,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "NICO": [
@@ -845,10 +665,10 @@
    },
    {
     "date": "2026-12-23",
-    "price": 1296.96,
-    "change_pct": 0.0,
+    "price": 1296.76,
+    "change_pct": -0.02,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "OMU": [
@@ -892,7 +712,7 @@
     "price": 3300.0,
     "change_pct": 0.0,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "PCL": [
@@ -934,9 +754,9 @@
    {
     "date": "2026-12-23",
     "price": 280.99,
-    "change_pct": 0.0,
+    "change_pct": -0.0,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "STANDARD": [
@@ -980,7 +800,7 @@
     "price": 3199.89,
     "change_pct": 0.0,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "SUNBIRD": [
@@ -1024,7 +844,7 @@
     "price": 3400.01,
     "change_pct": 0.0,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "TNM": [
@@ -1068,7 +888,7 @@
     "price": 18.0,
     "change_pct": 0.0,
     "volume": 0.0,
-    "source": "www.mse.co.mw"
+    "source": "stockanalysis.com"
    }
   ],
   "DB820": [

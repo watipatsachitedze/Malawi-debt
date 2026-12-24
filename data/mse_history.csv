@@ -153,26 +153,26 @@ date,ticker,name,price,change_pct,volume,open,high,low,source,fetched_at
 2026-12-22,TNY07,,75.34,0.0,0,,,,www.mse.co.mw,2026-12-23T06:47+00:00
 2026-12-22,TX07Y,,74.6,0.0,0,,,,www.mse.co.mw,2026-12-23T06:47+00:00
 2026-12-22,TX10Z,,70.62,0.0,0,,,,www.mse.co.mw,2026-12-23T06:47+00:00
-2026-12-23,AIRTEL,,99.7,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,BHL,,17.35,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,CHL,,193.02,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
+2026-12-23,AIRTEL,Airtel Malawi Plc,99.68,-0.02,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
+2026-12-23,BHL,Blantyre Hotels plc,17.35,0.06,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
+2026-12-23,CHL,Continental Holdings PLC,193.02,0.01,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
 2026-12-23,DB820,,72.33,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
 2026-12-23,DSI,,13663.0,,,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,FDHB,,429.97,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,FMBCH,,1592.98,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
+2026-12-23,FDHB,FDH Bank Plc,429.0,-0.23,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
+2026-12-23,FMBCH,FMBcapital Holdings Plc,1592.0,-0.06,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
 2026-12-23,FSI,,79711.19,0.0,,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,ICON,,16.92,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,ILLOVO,,3501.7,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
+2026-12-23,ICON,ICON Properties plc,16.92,0.0,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
+2026-12-23,ILLOVO,Illovo Sugar (Malawi) plc,3501.7,-0.0,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
 2026-12-23,MASI,,13663.0,,,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,MPICO,,19.61,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,NBM,,874.99,0.0,13663,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,NBS,,594.87,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,NICO,,1296.96,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
+2026-12-23,MPICO,MPICO plc,19.61,0.1,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
+2026-12-23,NBM,National Bank of Malawi plc,874.9,-0.01,13663,,,,stockanalysis.com,2026-12-24T06:55+00:00
+2026-12-23,NBS,NBS Bank Plc,590.71,-0.7,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
+2026-12-23,NICO,NICO Holdings plc,1296.76,-0.02,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
 2026-12-23,NITL,,3169.92,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,OMU,,3300.0,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,PCL,,280.99,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,STANDARD,,3199.89,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,SUNBIRD,,3400.01,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
+2026-12-23,OMU,Old Mutual Limited,3300.0,0.0,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
+2026-12-23,PCL,Press Corporation PLC,280.99,-0.0,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
+2026-12-23,STANDARD,Standard Bank PLC,3199.89,0.0,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
+2026-12-23,SUNBIRD,Sunbird Tourism Plc,3400.01,0.0,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
 2026-12-23,T0731,,72.14,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
 2026-12-23,T10NX,,68.46,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
 2026-12-23,T10YR,,71.7,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
@@ -182,7 +182,7 @@ date,ticker,name,price,change_pct,volume,open,high,low,source,fetched_at
 2026-12-23,TN7YR,,76.77,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
 2026-12-23,TN888,,73.06,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
 2026-12-23,TN90,,88.42,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
-2026-12-23,TNM,,18.0,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
+2026-12-23,TNM,Telekom Networks Malawi plc,18.0,0.0,0,,,,stockanalysis.com,2026-12-24T06:55+00:00
 2026-12-23,TNX07,,76.06,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
 2026-12-23,TNX10,,70.64,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
 2026-12-23,TNX7,,74.39,0.0,0,,,,www.mse.co.mw,2026-12-24T00:34+00:00
