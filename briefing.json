@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-23",
-  "title": "Daily Economics Briefing \u2014 23 December 2026",
-  "headline": "AU/OECD report and local analyses highlight Malawi\u2019s public debt near 90% of GDP and heavy domestic interest burden, even as inflation eases to 18.1% and recent reprofiling plus RBM liquidity tightening continue.",
+  "date": "2026-12-24",
+  "title": "Daily Economics Briefing \u2014 24 December 2026",
+  "headline": "Public debt remains near 90% of GDP with heavy interest costs, while domestic reprofiling, modest fiscal gains and easing headline inflation to 18.1% offer limited relief amid ongoing IMF programme talks and tight liquidity.",
   "sections": {
     "debt_fiscal": [
-      "Public debt stock stood at about K24\u2013K24.33 trillion (roughly 90\u201393% of GDP) at end-2025, with domestic debt ~K16.01 trillion and external ~K7.86 trillion (Ministry of Finance figures).",
-      "AU Commission/OECD Africa\u2019s Development Dynamics 2026 report notes domestic debt interest payments consumed 47.6% of government revenue in 2025/26 and are projected at ~43% this year, crowding out other spending.",
-      "Domestic debt reprofiling of K10.98 trillion (announced early December) extended average maturity from 4.97 to 9.70 years and cut average interest from 31.24% to 15.98%, expected to reduce scheduled debt-service by >K200 billion per quarter (Q4 2026\u2013Q4 2030).",
-      "2026/27 budget projects interest payments of K2.79 trillion (mostly domestic) against a fiscal deficit target of K2.85 trillion; October saw a K69.3 billion surplus, cumulative deficit K433.5 billion (15% of annual target).",
-      "Ecama continues to urge review of tax exemptions estimated at ~3% of GDP to broaden the revenue base and ease borrowing needs."
+      "Public debt stock reported at about K24\u2013K24.33 trillion (roughly 90\u201393% of GDP) at end-2025, domestic ~K16.01 trillion (~two-thirds) and external the balance (MoF figures; some reports cite ~K25.8tn).",
+      "AU/OECD and local analyses flag domestic interest payments consuming 43\u201347.6% of revenue, crowding out development spending; 2026/27 budget allocates K2.79tn to interest.",
+      "Domestic debt reprofiling of K10.98tn (~79% of domestic stock, early December) lengthened average maturity to 9.7 years and cut average rate to 15.98%, projected to save >K200bn per quarter / >K3.4tn through 2030.",
+      "October fiscal surplus of K69.3bn narrowed cumulative 2026/27 deficit; AfDB approved US$30m budget support (mid-December) after fiscal consolidation conditions were met.",
+      "Banking system net claims on government (~K8.7tn) far exceed private sector credit (~K2.8tn); Treasury seeking to further reduce domestic borrowing."
     ],
     "macro": [
-      "Headline inflation eased to 18.1% in November (from 18.6% in October), with non-food still elevated at ~27.1% (NSO).",
-      "RBM withdrew K400 billion via repo operations in the week ending 18 December, lifting the overnight interbank rate to 22.5% amid still-high inflation and tight liquidity.",
-      "Official USD rate around 1,717 (buy) / 1,751 (sell) on 22 December; foreign-exchange reserves remained low (~2.2 months of import cover in October).",
-      "Growth outlook for 2026 remains modest: World Bank projections around 2.3\u20132.7%, IMF near 2.6%, insufficient for strong per-capita gains given population growth."
+      "Headline inflation eased to 18.1% in November (NSO, from 18.6% in October); non-food remains high at 27.1%. RBM policy rate held at 24% (Lombard 26%).",
+      "RBM withdrew K400bn via repos in the week to 18 December, pushing overnight interbank rate to ~22.5% as part of liquidity tightening.",
+      "FX pressures persist with low import cover (~2.2 months total reserves in October); official kwacha rates stable around K1,717\u20131,751 per USD.",
+      "Growth outlook modest for 2026 (~2.5\u20132.7% per World Bank/IMF), near population growth rate of ~2.6%, limiting per-capita gains."
     ],
     "institutions": [
-      "IMF economists (recent blog) urged targeted fiscal consolidation for high-debt countries such as Malawi: cut inefficient spending while protecting investment and social protection, warning that delay raises costs.",
-      "Talks on a new IMF Extended Credit Facility continue without a final agreement announced; prior programme lapsed in 2025.",
-      "Ministry of Finance has signalled intent to further reduce reliance on domestic borrowing (Treasury bills/notes) to free space for private-sector credit.",
-      "World Bank Malawi Economic Monitor and related reports stress the need for sustained fiscal discipline, revenue mobilisation and debt management to restore stability."
+      "IMF discussions on a new Extended Credit Facility continue following the October 2026 mission that noted progress on reforms; no immediate new mission scheduled (prior programme lapsed May 2025).",
+      "IMF economists recently urged targeted fiscal consolidation for high-debt countries like Malawi, protecting investment and social spending.",
+      "World Bank Malawi Economic Monitor highlights deficit narrowing to 8.8% of GDP in FY2025/26 and stresses continued discipline plus debt management.",
+      "Ministry of Finance advancing reprofiling, SOE review and reduced domestic financing; RBM supporting monetary tightening and technical input on debt operations."
     ]
   },
   "links": [
@@ -28,11 +28,6 @@
       "title": "Debt haunts Malawi\u2019s development (AU/OECD report)",
       "url": "https://mwnation.com/debt-haunts-malawis-development/",
       "source": "Nation Online"
-    },
-    {
-      "title": "Malawi\u2019s debt trap: Development money disappears into repayments",
-      "url": "https://www.maravipost.com/malawis-debt-trap-development-money-disappears-into-repayments/",
-      "source": "Maravi Post"
     },
     {
       "title": "RBM mops up K400 billion from financial market",
@@ -45,6 +40,11 @@
       "source": "Times Group"
     },
     {
+      "title": "Fiscal discipline wins Malawi US$30m from African Development Bank",
+      "url": "https://www.nyasatimes.com/fiscal-discipline-wins-malawi-us30m-from-african-development-bank/",
+      "source": "Nyasa Times"
+    },
+    {
       "title": "IMF economists urge balance amid crises",
       "url": "https://mwnation.com/imf-economists-urge-balance-amid-crises/",
       "source": "Nation Online"
@@ -55,5 +55,5 @@
       "source": "Times Group"
     }
   ],
-  "sources_checked": ["Nation Online", "Nyasa Times", "Times Group", "Maravi Post", "RBM", "Ministry of Finance", "IMF", "World Bank", "NSO", "AU/OECD"]
+  "sources_checked": ["Nation Online", "Nyasa Times", "Times Group", "Reuters", "Bloomberg", "RBM", "Ministry of Finance", "IMF", "World Bank", "NSO", "AU/OECD", "AfDB"]
 }
