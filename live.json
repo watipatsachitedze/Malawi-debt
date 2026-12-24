@@ -1,12 +1,12 @@
 {
  "values": {
   "headline_cpi": {
-   "value": "18%",
+   "value": "18.1%",
    "sub": "",
    "source": "mwnation.com",
-   "url": "https://mwnation.com/cama-warns-against-festive-spending-spree/",
-   "as_of": "2026-12-21",
-   "quote": " for Christmas and New Year festivities amid high inflation rate at 18 percent, a weakening kwacha, elevated interest rates and "
+   "url": "https://mwnation.com/banks-gain-borrowers-suffer-imf-economists/",
+   "as_of": "2026-12-24",
+   "quote": " stood at 4.27 percent in October 2026 against an inflation rate of 18.1 percent as of November this year. Scotland-based Malawian"
   },
   "import_cover": {
    "value": "2.2 months",
@@ -18,6 +18,13 @@
   }
  },
  "signals": [
+  {
+   "text": "Headline inflation: 18.1%",
+   "metric": "headline_cpi",
+   "source": "mwnation.com",
+   "url": "https://mwnation.com/banks-gain-borrowers-suffer-imf-economists/",
+   "time": "2026-12-24T20:23:45.537965+00:00"
+  },
   {
    "text": "Headline inflation: 18%",
    "metric": "headline_cpi",
@@ -40,5 +47,5 @@
    "time": "2026-12-19T17:24:59.878313+00:00"
   }
  ],
- "updated": "2026-12-24T14:32:11.370852+00:00"
+ "updated": "2026-12-24T20:23:45.537965+00:00"
 }
