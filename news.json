@@ -1,36 +1,42 @@
 {
-  "updated": "2026-12-13",
-  "note": "Updated when major debt/fiscal/macro headlines emerge.",
+  "updated": "2026-12-24",
+  "note": "Key debt, fiscal and macro headlines.",
   "items": [
     {
-      "title": "Treasury restructures K10.98 trillion domestic debt",
-      "url": "https://mwnation.com/treasury-restructures-k10-98-trillion-domestic-debt/",
+      "title": "Debt haunts Malawi's development (AU/OECD report)",
+      "url": "https://mwnation.com/debt-haunts-malawis-development/",
       "source": "Nation Online",
-      "date": "4 Dec 2026"
+      "date": "Dec 2026"
     },
     {
-      "title": "Malawi to extend repayment periods on about $6.4 billion of domestic debt",
-      "url": "https://www.reuters.com/world/africa/malawi-extend-repayment-periods-about-64-billion-domestic-debt-2026-12-04/",
-      "source": "Reuters",
-      "date": "4 Dec 2026"
-    },
-    {
-      "title": "Debt relief hinges on reforms, experts say",
-      "url": "https://times.mw/debt-relief-hinges-on-reforms-experts-say/",
+      "title": "RBM mops up K400 billion from financial market",
+      "url": "https://times.mw/rbm-mops-up-k400-billion-from-financial-market/",
       "source": "Times Group",
-      "date": "9 Dec 2026"
+      "date": "Dec 2026"
     },
     {
-      "title": "Government deficit widens to K536.6bn",
-      "url": "https://times.mw/government-deficit-widens-to-k536-6bn/",
+      "title": "Headline inflation drops; progress, not yet victory",
+      "url": "https://times.mw/headline-inflation-drops-progress-not-yet-victory/",
       "source": "Times Group",
-      "date": "10 Dec 2026"
+      "date": "Dec 2026"
     },
     {
-      "title": "Malawi’s recovery stalls as inflation, debt and forex shortages persist",
-      "url": "https://www.nyasatimes.com/malawis-recovery-stalls-as-inflation-debt-and-forex-shortages-persist-says-bridgepath-report/",
+      "title": "Fiscal discipline wins Malawi US$30m from African Development Bank",
+      "url": "https://www.nyasatimes.com/fiscal-discipline-wins-malawi-us30m-from-african-development-bank/",
       "source": "Nyasa Times",
-      "date": "9 Dec 2026"
+      "date": "Dec 2026"
+    },
+    {
+      "title": "IMF economists urge balance amid crises",
+      "url": "https://mwnation.com/imf-economists-urge-balance-amid-crises/",
+      "source": "Nation Online",
+      "date": "Dec 2026"
+    },
+    {
+      "title": "Treasury seeks to further cut domestic borrowing",
+      "url": "https://times.mw/treasury-seeks-to-further-cut-domestic-borrowing/",
+      "source": "Times Group",
+      "date": "Dec 2026"
     }
   ]
 }
