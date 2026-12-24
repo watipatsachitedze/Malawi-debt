@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "source": "Malawi Stock Exchange Main Board + Debt Securities",
  "source_url": "https://www.mse.co.mw/",
  "note": "Equities: closes from MSE Daily Market Summary 15 December 2026. Debt: Debt Securities Market quotes (stable as of mid-Dec). Changes are absolute price change from prior close.",
@@ -7,8 +7,8 @@
   {
    "t": "AIRTEL",
    "name": "Airtel Malawi Plc",
-   "price": 99.68,
-   "chg": -0.02,
+   "price": 99.67,
+   "chg": -0.01,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile network operator; largest telecom listing on MSE."
@@ -16,8 +16,8 @@
   {
    "t": "BHL",
    "name": "Blantyre Hotels plc",
-   "price": 17.35,
-   "chg": 0.06,
+   "price": 17.33,
+   "chg": -0.06,
    "sector": "Other",
    "board": "Main",
    "analysis": "Hospitality group; thin trading volume."
@@ -25,8 +25,8 @@
   {
    "t": "CHL",
    "name": "Continental Holdings PLC",
-   "price": 193.02,
-   "chg": 0.01,
+   "price": 192.98,
+   "chg": -0.01,
    "sector": "Other",
    "board": "Main",
    "analysis": "Financial services holding; relatively new listing."
@@ -34,8 +34,8 @@
   {
    "t": "FDHB",
    "name": "FDH Bank Plc",
-   "price": 429.0,
-   "chg": -0.23,
+   "price": 428.85,
+   "chg": -0.03,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Retail and commercial bank; actively traded."
@@ -44,7 +44,7 @@
    "t": "FMBCH",
    "name": "FMBcapital Holdings Plc",
    "price": 1592.0,
-   "chg": -0.06,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Bank holding company; often among higher turnover names."
@@ -61,8 +61,8 @@
   {
    "t": "ILLOVO",
    "name": "Illovo Sugar (Malawi) plc",
-   "price": 3501.7,
-   "chg": -0.0,
+   "price": 3501.69,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Sugar producer; major industrial listing."
@@ -71,7 +71,7 @@
    "t": "MPICO",
    "name": "MPICO plc",
    "price": 19.61,
-   "chg": 0.1,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Listed property vehicle."
@@ -79,8 +79,8 @@
   {
    "t": "NBM",
    "name": "National Bank of Malawi plc",
-   "price": 874.9,
-   "chg": -0.01,
+   "price": 874.99,
+   "chg": 0.01,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Largest domestic bank by market presence; liquid MSE name."
@@ -88,8 +88,8 @@
   {
    "t": "NBS",
    "name": "NBS Bank Plc",
-   "price": 590.71,
-   "chg": -0.7,
+   "price": 587.72,
+   "chg": -0.51,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Commercial bank; active sessions."
@@ -98,7 +98,7 @@
    "t": "NICO",
    "name": "NICO Holdings plc",
    "price": 1296.76,
-   "chg": -0.02,
+   "chg": 0.0,
    "sector": "Insurance",
    "board": "Main",
    "analysis": "Insurance and financial services holding."
@@ -124,8 +124,8 @@
   {
    "t": "PCL",
    "name": "Press Corporation PLC",
-   "price": 280.99,
-   "chg": -0.0,
+   "price": 279.49,
+   "chg": -0.17,
    "sector": "Other",
    "board": "Main",
    "analysis": "Diversified conglomerate."
@@ -133,7 +133,7 @@
   {
    "t": "STANDARD",
    "name": "Standard Bank PLC",
-   "price": 3199.89,
+   "price": 3199.87,
    "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
@@ -304,20 +304,20 @@
   {
    "t": "FSI",
    "name": "FSI",
-   "price": 79711.19,
+   "price": 79663.41,
    "chg": 0.0
   },
   {
    "t": "MASI",
    "name": "MASI",
-   "price": 13663.0,
-   "chg": 0.0
+   "price": 53049.0,
+   "chg": 288.27
   },
   {
    "t": "DSI",
    "name": "DSI",
-   "price": 13663.0,
-   "chg": 0.0
+   "price": 53049.0,
+   "chg": 288.27
   }
  ]
 }
