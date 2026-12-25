@@ -3,10 +3,10 @@
   "headline_cpi": {
    "value": "18.1%",
    "sub": "",
-   "source": "mwnation.com",
-   "url": "https://mwnation.com/banks-gain-borrowers-suffer-imf-economists/",
+   "source": "times.mw",
+   "url": "https://times.mw/economists-say-2027-outlook-mixed-murky/?utm_source=rss&utm_medium=rss&utm_campaign=economists-say-2027-outlook-mixed-murky",
    "as_of": "2026-12-24",
-   "quote": " stood at 4.27 percent in October 2026 against an inflation rate of 18.1 percent as of November this year. Scotland-based Malawian"
+   "quote": "id. Notable improvements in 2026 include lowering headline inflation, which declined to 18.1 percent in November 2026 from 18.6 percent in October and"
   },
   "import_cover": {
    "value": "2.2 months",
@@ -18,6 +18,13 @@
   }
  },
  "signals": [
+  {
+   "text": "Headline inflation: 18.1%",
+   "metric": "headline_cpi",
+   "source": "times.mw",
+   "url": "https://times.mw/economists-say-2027-outlook-mixed-murky/?utm_source=rss&utm_medium=rss&utm_campaign=economists-say-2027-outlook-mixed-murky",
+   "time": "2026-12-25T06:45:32.102494+00:00"
+  },
   {
    "text": "Headline inflation: 18.1%",
    "metric": "headline_cpi",
@@ -47,5 +54,5 @@
    "time": "2026-12-19T17:24:59.878313+00:00"
   }
  ],
- "updated": "2026-12-25T00:28:25.309142+00:00"
+ "updated": "2026-12-25T06:45:32.102494+00:00"
 }
