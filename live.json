@@ -1,12 +1,12 @@
 {
  "values": {
   "headline_cpi": {
-   "value": "18.1%",
+   "value": "28.7%",
    "sub": "",
-   "source": "times.mw",
-   "url": "https://times.mw/economists-say-2027-outlook-mixed-murky/?utm_source=rss&utm_medium=rss&utm_campaign=economists-say-2027-outlook-mixed-murky",
-   "as_of": "2026-12-24",
-   "quote": "id. Notable improvements in 2026 include lowering headline inflation, which declined to 18.1 percent in November 2026 from 18.6 percent in October and"
+   "source": "mwnation.com",
+   "url": "https://mwnation.com/opposition-politicians-decry-tough-christmas/",
+   "as_of": "2026-12-25",
+   "quote": "der the MCP administration. Malawi’s year-on-year headline inflation stood at 28.7 percent in September 2025 while in November 2026 it was a"
   },
   "import_cover": {
    "value": "2.2 months",
@@ -18,6 +18,13 @@
   }
  },
  "signals": [
+  {
+   "text": "Headline inflation: 28.7%",
+   "metric": "headline_cpi",
+   "source": "mwnation.com",
+   "url": "https://mwnation.com/opposition-politicians-decry-tough-christmas/",
+   "time": "2026-12-25T14:25:59.405888+00:00"
+  },
   {
    "text": "Headline inflation: 18.1%",
    "metric": "headline_cpi",
@@ -54,5 +61,5 @@
    "time": "2026-12-19T17:24:59.878313+00:00"
   }
  ],
- "updated": "2026-12-25T06:45:32.102494+00:00"
+ "updated": "2026-12-25T14:25:59.405888+00:00"
 }
