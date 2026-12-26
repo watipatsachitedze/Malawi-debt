@@ -35,7 +35,7 @@
    "t": "FDHB",
    "name": "FDH Bank Plc",
    "price": 428.85,
-   "chg": -0.03,
+   "chg": -0.04,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Retail and commercial bank; actively traded."
@@ -98,7 +98,7 @@
    "t": "NICO",
    "name": "NICO Holdings plc",
    "price": 1296.76,
-   "chg": 0.0,
+   "chg": -0.02,
    "sector": "Insurance",
    "board": "Main",
    "analysis": "Insurance and financial services holding."
