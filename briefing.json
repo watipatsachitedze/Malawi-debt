@@ -1,29 +1,33 @@
 {
-  "date": "2026-12-26",
-  "title": "Daily Economics Briefing \u2014 26 December 2026",
-  "headline": "Public debt remains elevated near 93% of GDP with heavy interest burden, while domestic reprofiling, October fiscal surplus, AfDB support and inflation at 18.1% offer partial relief amid fragile 2027 growth outlook, low reserves and ongoing IMF discussions.",
+  "date": "2026-12-27",
+  "title": "Daily Economics Briefing \u2014 27 December 2026",
+  "headline": "Public debt stays elevated near 93% of GDP with heavy interest costs, while domestic reprofiling, modest fiscal gains, 18.1% inflation and AfDB support provide limited relief amid fragile growth outlook, FX shortages and ongoing IMF talks.",
   "sections": {
     "debt_fiscal": [
-      "Ministry of Finance reports public debt at K24.33 trillion (93.2% of GDP) as of end-December 2025; domestic K16.01 trillion, external approximately K7.86 trillion. Some AU/OECD figures cite around K24-25.76tn / ~90% of GDP.",
-      "Interest payments dominate: 2026/27 budget projects K2.79tn in interest (K2.73tn domestic); domestic interest expected to absorb ~43% of revenue after 47.6% in prior year. Cumulative interest to October ~K1.56tn.",
-      "Domestic debt reprofiling covering K10.98tn (~79% of domestic stock, announced 3 December) lowered weighted average interest from 31.24% to 15.98% and extended maturity from 4.97 to 9.70 years; projected to cut debt-service by >K200bn per quarter and >K3.4tn through 2030.",
-      "October 2026 recorded a K69.3bn fiscal surplus (second this year), narrowing cumulative 2026/27 deficit to K433.5bn (~15.2% of projected K2.85tn annual deficit). AfDB approved US$30m (~K55.9bn) budget support on 16 December after prior actions on fiscal consolidation, supporting FISP and services.",
-      "Outstanding Treasury notes and bills stood at ~K15.68tn end-October; banking system net claims on government (~K8.7tn) significantly exceed private sector credit (~K2.8tn). Ministry seeking further reductions in domestic borrowing."
+      "Ministry of Finance reports public debt at K24.33 trillion (93.2% of GDP) end-December 2025; domestic K16.01 trillion (~two-thirds), external ~US$4.8 billion. Some AU/OECD analyses cite ~K24-25.76tn / ~90% of GDP.",
+      "Interest burden remains high: 2026/27 budget allocates K2.79tn to interest (mostly domestic); domestic interest projected to take ~43% of revenue. Cumulative interest to October ~K1.56tn.",
+      "Domestic debt reprofiling of K10.98tn (~79% of domestic stock, early December) cut average interest from 31.24% to 15.98% and extended maturity from 4.97 to 9.70 years; expected to reduce debt-service by >K200bn per quarter and >K3.4tn through 2030.",
+      "October 2026 fiscal surplus of K69.3bn narrowed cumulative 2026/27 deficit to K433.5bn (~15.2% of K2.85tn annual target). AfDB approved US$30m (~K55.9bn) budget support mid-December after fiscal consolidation conditions were met.",
+      "Banks and investors remain cautious on lower-yielding government securities post-reprofiling; Treasury continues seeking reduced domestic borrowing. SOE portfolio carries significant fiscal risks."
     ],
     "macro": [
-      "Headline inflation fell to 18.1% in November 2026 (NSO, from 18.6% in October and 27.9% year-earlier); food inflation 12.9%, non-food 27.1%. RBM holds policy rate at 24% (Lombard rate 26%) with tight stance.",
-      "RBM withdrew K400bn through repo operations in the week to 18 December, raising overnight interbank rate to ~22.5% amid liquidity tightening while inflation stays far above the 5% medium-term target.",
-      "Economists (Ecama) describe 2027 outlook as mixed/fragile: government growth projection 3.8% versus IMF 2.3%; key risks include persistent FX shortages, potential El Ni\u00f1o, high debt and weak productive capacity. FX reserves recently reported around 2.2 months of import cover.",
-      "Private sector credit increased in October (growth accelerating toward 29%), supported in part by reduced crowding-out following debt reprofiling."
+      "Headline inflation eased to 18.1% in November 2026 (NSO/RBM, from 18.6% in October and 27.9% a year earlier); food 12.9%, non-food 27.1%. Month-on-month rose to 1.8% amid lean-season food pressures. RBM holds policy rate at 24% (Lombard 26%).",
+      "Economists (Ecama) rate 2027 outlook as mixed/fragile: government growth projection ~3.8% versus IMF ~2.3% and World Bank ~2.7%; risks include persistent FX shortages, potential El Ni\u00f1o, high debt and weak productive capacity.",
+      "Foreign-exchange shortages continue to disrupt fuel, medicines and fertilizer imports. Mining (notably gold, 34.9% of recorded exports in August) is highlighted as a potential longer-term FX and revenue source, subject to governance reforms.",
+      "Private sector credit growth accelerated in October, partly aided by reduced crowding-out after the debt reprofiling."
     ],
     "institutions": [
-      "IMF discussions on a possible new Extended Credit Facility continue after the September-October 2026 mission noted progress on reforms under the National Economic Recovery Plan; previous programme lapsed in May 2025. No immediate new mission scheduled.",
-      "IMF economists have urged targeted fiscal consolidation for high-debt countries like Malawi, protecting productive investment and social programmes while cutting inefficient spending.",
-      "World Bank reports (including Malawi Economic Monitor) stress the need for sustained fiscal discipline, stronger revenue mobilisation and debt restructuring to put public debt on a declining path; SOE risks also highlighted.",
-      "Ministry of Finance is implementing domestic reprofiling, aiming to cut domestic financing and reviewing SOE performance for possible merger/closure. RBM maintains monetary tightening and supported the debt operation. AfDB support conditioned on reform progress."
+      "IMF discussions on a possible new Extended Credit Facility continue following the September-October 2026 mission that noted progress on reforms under the National Economic Recovery Plan; previous programme lapsed in May 2025. No new mission is scheduled.",
+      "World Bank Malawi Economic Monitor highlights deficit narrowing to 8.8% of GDP in FY2025/26, early primary surplus in FY2026/27 and improved budget execution within limits, while stressing sustained discipline, revenue mobilisation and debt management; SOE risks flagged.",
+      "Ministry of Finance is advancing domestic reprofiling, fiscal consolidation and SOE performance review. RBM maintains a tight monetary stance and provided technical support for the debt operation. AfDB support was conditioned on reform progress."
     ]
   },
   "links": [
+    {
+      "title": "Gold, governance and the test ahead for Malawi\u2019s economy",
+      "url": "https://www.nyasatimes.com/gold-governance-and-the-test-ahead-for-malawis-economy/",
+      "source": "Nyasa Times"
+    },
     {
       "title": "Economists say 2027 outlook mixed, murky",
       "url": "https://times.mw/economists-say-2027-outlook-mixed-murky/",
@@ -45,20 +49,15 @@
       "source": "Nation Online"
     },
     {
-      "title": "RBM mops up K400 billion from financial market",
-      "url": "https://times.mw/rbm-mops-up-k400-billion-from-financial-market/",
-      "source": "Times Group"
+      "title": "Govt wants cheap money, banks want no part",
+      "url": "https://malawi24.com/2026/12/24/govt-wants-cheap-money-banks-want-no-part/",
+      "source": "Malawi24"
     },
     {
-      "title": "AfDB announces K55.9bn budget support",
-      "url": "https://mwnation.com/afdb-announces-k55-9bn-budget-support/",
-      "source": "Nation Online"
-    },
-    {
-      "title": "IMF economists urge balance amid crises",
-      "url": "https://mwnation.com/imf-economists-urge-balance-amid-crises/",
-      "source": "Nation Online"
+      "title": "Fiscal discipline wins Malawi US$30m from African Development Bank",
+      "url": "https://www.nyasatimes.com/fiscal-discipline-wins-malawi-us30m-from-african-development-bank/",
+      "source": "Nyasa Times"
     }
   ],
-  "sources_checked": ["Nation Online", "Nyasa Times", "Times Group", "Maravi Post", "RBM", "Ministry of Finance", "IMF", "World Bank", "NSO", "AU/OECD", "AfDB"]
+  "sources_checked": ["Nation Online", "Nyasa Times", "Times Group", "Malawi24", "Maravi Post", "RBM", "Ministry of Finance", "IMF", "World Bank", "NSO", "AU/OECD", "AfDB"]
 }
