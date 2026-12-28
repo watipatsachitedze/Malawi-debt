@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-10",
-  "as_of": "MPC Oct 2026 · rates & reserves latest available",
-  "source": "Reserve Bank of Malawi (rbm.mw) · MPC statements",
+  "updated": "2026-12-28",
+  "as_of": "MPC Oct 2026 · rates & reserves latest available · CPI Nov 2026",
+  "source": "Reserve Bank of Malawi (rbm.mw) · MPC statements · NSO",
   "source_url": "https://www.rbm.mw/",
   "sentiment": {
     "stance": "Restrictive / hold",
@@ -35,8 +35,8 @@
     "liquidity_note": "Excess reserves tightened; average recourse to Lombard facility rose sharply in the period before the Oct MPC."
   },
   "inflation_context": {
-    "headline_latest": 18.6,
-    "headline_period": "Oct 2026 (NSO / site metrics)",
+    "headline_latest": 18.1,
+    "headline_period": "Nov 2026 (NSO)",
     "q3_2026": 20.1,
     "projection_2026": 22.0,
     "projection_2027": 20.0,
@@ -51,7 +51,7 @@
   "highlights": [
     "Policy Rate held at 24% — highest in the region, prioritising inflation control",
     "Lombard Rate lifted to 26% to strengthen the operational framework and liquidity management",
-    "Headline inflation still ~4× the 5% medium-term objective despite sequential declines",
+    "Headline inflation 18.1% (Nov 2026) still ~3.6× the 5% medium-term objective despite sequential declines",
     "Forex reserves and import cover remain the binding constraint on growth and fuel supply"
   ],
   "briefings": [
