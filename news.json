@@ -1,41 +1,53 @@
 {
-  "updated": "2026-12-24",
-  "note": "Key debt, fiscal and macro headlines.",
+  "updated": "2026-12-28",
+  "note": "Key debt, fiscal and macro headlines. Economics-only.",
   "items": [
     {
-      "title": "Debt haunts Malawi's development (AU/OECD report)",
-      "url": "https://mwnation.com/debt-haunts-malawis-development/",
+      "title": "Ministry of Finance announces K10.98tn domestic debt reprofiling",
+      "url": "https://www.finance.gov.mw/documents/uploads/2026-12/DOMESTIC%20DEBT%20RE-PROFILING%20AND%20DEBT%20MANAGEMENT%20STRATEGY_1.pdf",
+      "source": "Ministry of Finance",
+      "date": "3 Dec 2026"
+    },
+    {
+      "title": "Malawi to extend repayment periods on about $6.4 billion of domestic debt",
+      "url": "https://www.reuters.com/world/africa/malawi-extend-repayment-periods-about-64-billion-domestic-debt-2026-12-04/",
+      "source": "Reuters",
+      "date": "4 Dec 2026"
+    },
+    {
+      "title": "Falling yields spur investment optimism\u2014analysts",
+      "url": "https://mwnation.com/falling-yields-spur-investment-optimism-analysts/",
       "source": "Nation Online",
-      "date": "Dec 2026"
+      "date": "27 Dec 2026"
     },
     {
-      "title": "RBM mops up K400 billion from financial market",
-      "url": "https://times.mw/rbm-mops-up-k400-billion-from-financial-market/",
-      "source": "Times Group",
-      "date": "Dec 2026"
-    },
-    {
-      "title": "Headline inflation drops; progress, not yet victory",
+      "title": "Headline inflation drops to 18.1%; progress, not yet victory",
       "url": "https://times.mw/headline-inflation-drops-progress-not-yet-victory/",
       "source": "Times Group",
-      "date": "Dec 2026"
+      "date": "17 Dec 2026"
+    },
+    {
+      "title": "MSE 2026 rally turns into shares sell-off",
+      "url": "https://mwnation.com/mse-2026-rally-turns-into-shares-sell-off/",
+      "source": "Nation Online",
+      "date": "28 Dec 2026"
+    },
+    {
+      "title": "Economists say 2027 outlook mixed, murky",
+      "url": "https://times.mw/economists-say-2027-outlook-mixed-murky/",
+      "source": "Times Group",
+      "date": "24 Dec 2026"
+    },
+    {
+      "title": "Malawi\u2019s debt trap: Development money disappears into repayments",
+      "url": "https://www.maravipost.com/malawis-debt-trap-development-money-disappears-into-repayments/",
+      "source": "Maravi Post",
+      "date": "22 Dec 2026"
     },
     {
       "title": "Fiscal discipline wins Malawi US$30m from African Development Bank",
       "url": "https://www.nyasatimes.com/fiscal-discipline-wins-malawi-us30m-from-african-development-bank/",
       "source": "Nyasa Times",
-      "date": "Dec 2026"
-    },
-    {
-      "title": "IMF economists urge balance amid crises",
-      "url": "https://mwnation.com/imf-economists-urge-balance-amid-crises/",
-      "source": "Nation Online",
-      "date": "Dec 2026"
-    },
-    {
-      "title": "Treasury seeks to further cut domestic borrowing",
-      "url": "https://times.mw/treasury-seeks-to-further-cut-domestic-borrowing/",
-      "source": "Times Group",
       "date": "Dec 2026"
     }
   ]
