@@ -8,7 +8,7 @@
    "t": "AIRTEL",
    "name": "Airtel Malawi Plc",
    "price": 99.67,
-   "chg": -0.01,
+   "chg": 0.0,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile network operator; largest telecom listing on MSE."
@@ -35,7 +35,7 @@
    "t": "FDHB",
    "name": "FDH Bank Plc",
    "price": 428.85,
-   "chg": -0.03,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Retail and commercial bank; actively traded."
@@ -71,7 +71,7 @@
    "t": "MPICO",
    "name": "MPICO plc",
    "price": 19.61,
-   "chg": 0.0,
+   "chg": 0.1,
    "sector": "Other",
    "board": "Main",
    "analysis": "Listed property vehicle."
@@ -98,7 +98,7 @@
    "t": "NICO",
    "name": "NICO Holdings plc",
    "price": 1296.76,
-   "chg": 0.0,
+   "chg": -0.02,
    "sector": "Insurance",
    "board": "Main",
    "analysis": "Insurance and financial services holding."
@@ -143,7 +143,7 @@
    "t": "SUNBIRD",
    "name": "Sunbird Tourism Plc",
    "price": 3400.01,
-   "chg": 0.0,
+   "chg": 0.01,
    "sector": "Other",
    "board": "Main",
    "analysis": "Hotels and tourism operator."
