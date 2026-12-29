@@ -17,7 +17,7 @@
    "t": "BHL",
    "name": "Blantyre Hotels plc",
    "price": 17.33,
-   "chg": -0.06,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Hospitality group; thin trading volume."
@@ -25,7 +25,7 @@
   {
    "t": "CHL",
    "name": "Continental Holdings PLC",
-   "price": 192.98,
+   "price": 192.97,
    "chg": -0.01,
    "sector": "Other",
    "board": "Main",
@@ -34,8 +34,8 @@
   {
    "t": "FDHB",
    "name": "FDH Bank Plc",
-   "price": 428.85,
-   "chg": 0.0,
+   "price": 427.96,
+   "chg": -0.21,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Retail and commercial bank; actively traded."
@@ -52,8 +52,8 @@
   {
    "t": "ICON",
    "name": "ICON Properties plc",
-   "price": 16.92,
-   "chg": 0.0,
+   "price": 16.93,
+   "chg": 0.06,
    "sector": "Other",
    "board": "Main",
    "analysis": "Property development and investment."
@@ -61,7 +61,7 @@
   {
    "t": "ILLOVO",
    "name": "Illovo Sugar (Malawi) plc",
-   "price": 3501.69,
+   "price": 3501.65,
    "chg": 0.0,
    "sector": "Other",
    "board": "Main",
@@ -71,7 +71,7 @@
    "t": "MPICO",
    "name": "MPICO plc",
    "price": 19.61,
-   "chg": 0.1,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Listed property vehicle."
@@ -79,8 +79,8 @@
   {
    "t": "NBM",
    "name": "National Bank of Malawi plc",
-   "price": 874.99,
-   "chg": 0.01,
+   "price": 874.96,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Largest domestic bank by market presence; liquid MSE name."
@@ -88,8 +88,8 @@
   {
    "t": "NBS",
    "name": "NBS Bank Plc",
-   "price": 587.72,
-   "chg": -0.51,
+   "price": 586.71,
+   "chg": -0.17,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Commercial bank; active sessions."
@@ -97,7 +97,7 @@
   {
    "t": "NICO",
    "name": "NICO Holdings plc",
-   "price": 1296.76,
+   "price": 1296.49,
    "chg": -0.02,
    "sector": "Insurance",
    "board": "Main",
@@ -125,7 +125,7 @@
    "t": "PCL",
    "name": "Press Corporation PLC",
    "price": 279.49,
-   "chg": -0.17,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Diversified conglomerate."
@@ -143,7 +143,7 @@
    "t": "SUNBIRD",
    "name": "Sunbird Tourism Plc",
    "price": 3400.01,
-   "chg": 0.01,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Hotels and tourism operator."
@@ -151,8 +151,8 @@
   {
    "t": "TNM",
    "name": "Telekom Networks Malawi plc",
-   "price": 18.0,
-   "chg": 0.0,
+   "price": 17.99,
+   "chg": -0.06,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile operator; second telecom listing."
