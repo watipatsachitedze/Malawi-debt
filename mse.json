@@ -25,8 +25,8 @@
   {
    "t": "CHL",
    "name": "Continental Holdings PLC",
-   "price": 192.94,
-   "chg": -0.02,
+   "price": 192.98,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Financial services holding; relatively new listing."
@@ -44,7 +44,7 @@
    "t": "FMBCH",
    "name": "FMBcapital Holdings Plc",
    "price": 1592.0,
-   "chg": 0.0,
+   "chg": -0.06,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Bank holding company; often among higher turnover names."
@@ -52,8 +52,8 @@
   {
    "t": "ICON",
    "name": "ICON Properties plc",
-   "price": 16.93,
-   "chg": 0.06,
+   "price": 16.92,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Property development and investment."
@@ -62,7 +62,7 @@
    "t": "ILLOVO",
    "name": "Illovo Sugar (Malawi) plc",
    "price": 3501.67,
-   "chg": 0.0,
+   "chg": -0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Sugar producer; major industrial listing."
@@ -71,7 +71,7 @@
    "t": "MPICO",
    "name": "MPICO plc",
    "price": 19.61,
-   "chg": 0.0,
+   "chg": 0.1,
    "sector": "Other",
    "board": "Main",
    "analysis": "Listed property vehicle."
@@ -80,7 +80,7 @@
    "t": "NBM",
    "name": "National Bank of Malawi plc",
    "price": 874.97,
-   "chg": 0.0,
+   "chg": -0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Largest domestic bank by market presence; liquid MSE name."
@@ -88,8 +88,8 @@
   {
    "t": "NBS",
    "name": "NBS Bank Plc",
-   "price": 587.04,
-   "chg": -0.12,
+   "price": 587.72,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Commercial bank; active sessions."
@@ -97,7 +97,7 @@
   {
    "t": "NICO",
    "name": "NICO Holdings plc",
-   "price": 1296.49,
+   "price": 1296.76,
    "chg": -0.02,
    "sector": "Insurance",
    "board": "Main",
@@ -143,7 +143,7 @@
    "t": "SUNBIRD",
    "name": "Sunbird Tourism Plc",
    "price": 3400.01,
-   "chg": 0.0,
+   "chg": 0.01,
    "sector": "Other",
    "board": "Main",
    "analysis": "Hotels and tourism operator."
