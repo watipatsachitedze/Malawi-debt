@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "source": "Malawi Stock Exchange Main Board + Debt Securities",
  "source_url": "https://www.mse.co.mw/",
  "note": "Equities: closes from MSE Daily Market Summary 15 December 2026. Debt: Debt Securities Market quotes (stable as of mid-Dec). Changes are absolute price change from prior close.",
@@ -7,8 +7,8 @@
   {
    "t": "AIRTEL",
    "name": "Airtel Malawi Plc",
-   "price": 99.67,
-   "chg": 0.0,
+   "price": 94.66,
+   "chg": -5.03,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile network operator; largest telecom listing on MSE."
@@ -25,8 +25,8 @@
   {
    "t": "CHL",
    "name": "Continental Holdings PLC",
-   "price": 192.94,
-   "chg": -0.02,
+   "price": 192.93,
+   "chg": -0.01,
    "sector": "Other",
    "board": "Main",
    "analysis": "Financial services holding; relatively new listing."
@@ -34,8 +34,8 @@
   {
    "t": "FDHB",
    "name": "FDH Bank Plc",
-   "price": 427.98,
-   "chg": -0.2,
+   "price": 427.94,
+   "chg": -0.01,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Retail and commercial bank; actively traded."
@@ -43,7 +43,7 @@
   {
    "t": "FMBCH",
    "name": "FMBcapital Holdings Plc",
-   "price": 1592.0,
+   "price": 1591.98,
    "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
@@ -53,7 +53,7 @@
    "t": "ICON",
    "name": "ICON Properties plc",
    "price": 16.93,
-   "chg": 0.06,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Property development and investment."
@@ -61,7 +61,7 @@
   {
    "t": "ILLOVO",
    "name": "Illovo Sugar (Malawi) plc",
-   "price": 3501.67,
+   "price": 3501.64,
    "chg": 0.0,
    "sector": "Other",
    "board": "Main",
@@ -79,7 +79,7 @@
   {
    "t": "NBM",
    "name": "National Bank of Malawi plc",
-   "price": 874.97,
+   "price": 874.94,
    "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
@@ -88,8 +88,8 @@
   {
    "t": "NBS",
    "name": "NBS Bank Plc",
-   "price": 587.04,
-   "chg": -0.12,
+   "price": 586.68,
+   "chg": -0.06,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Commercial bank; active sessions."
@@ -97,8 +97,8 @@
   {
    "t": "NICO",
    "name": "NICO Holdings plc",
-   "price": 1296.49,
-   "chg": -0.02,
+   "price": 1296.46,
+   "chg": 0.0,
    "sector": "Insurance",
    "board": "Main",
    "analysis": "Insurance and financial services holding."
@@ -124,8 +124,8 @@
   {
    "t": "PCL",
    "name": "Press Corporation PLC",
-   "price": 279.49,
-   "chg": 0.0,
+   "price": 279.47,
+   "chg": -0.01,
    "sector": "Other",
    "board": "Main",
    "analysis": "Diversified conglomerate."
@@ -151,8 +151,8 @@
   {
    "t": "TNM",
    "name": "Telekom Networks Malawi plc",
-   "price": 18.0,
-   "chg": 0.0,
+   "price": 17.94,
+   "chg": -0.33,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile operator; second telecom listing."

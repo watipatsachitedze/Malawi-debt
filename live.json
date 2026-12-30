@@ -9,15 +9,30 @@
    "quote": "der the MCP administration. Malawi’s year-on-year headline inflation stood at 28.7 percent in September 2025 while in November 2026 it was a"
   },
   "import_cover": {
-   "value": "2.2 months",
+   "value": "2.5 months",
    "sub": "",
-   "source": "mwnation.com",
-   "url": "https://mwnation.com/export-development-fund-gold-purchases-surge/",
-   "as_of": "2026-12-19",
-   "quote": "ptember to $557 million in October, equivalent to 2.2 months of import cover. Despite merchandise export earnings increasing b"
+   "source": "times.mw",
+   "url": "https://times.mw/dollar-drought-left-economy-in-smoke/?utm_source=rss&utm_medium=rss&utm_campaign=dollar-drought-left-economy-in-smoke",
+   "as_of": "2026-12-30",
+   "quote": "2021. Foreign Reserves stood at $616.3 million or 2.5 months of import cover in June before slipping to $557 million (2.2 mont"
+  },
+  "policy_rate": {
+   "value": "24%",
+   "sub": "",
+   "source": "times.mw",
+   "url": "https://times.mw/dollar-drought-left-economy-in-smoke/?utm_source=rss&utm_medium=rss&utm_campaign=dollar-drought-left-economy-in-smoke",
+   "as_of": "2026-12-30",
+   "quote": "n November, allowing the central bank to trim its policy rate from 26 percent to 24 percent. However, Economics Association of Malawi (Ecama)"
   }
  },
  "signals": [
+  {
+   "text": "Import cover: 2.5 months",
+   "metric": "import_cover",
+   "source": "times.mw",
+   "url": "https://times.mw/dollar-drought-left-economy-in-smoke/?utm_source=rss&utm_medium=rss&utm_campaign=dollar-drought-left-economy-in-smoke",
+   "time": "2026-12-30T15:28:06.179793+00:00"
+  },
   {
    "text": "Headline inflation: 28.7%",
    "metric": "headline_cpi",
@@ -61,5 +76,5 @@
    "time": "2026-12-19T17:24:59.878313+00:00"
   }
  ],
- "updated": "2026-12-30T07:29:47.598142+00:00"
+ "updated": "2026-12-30T15:28:06.179793+00:00"
 }
