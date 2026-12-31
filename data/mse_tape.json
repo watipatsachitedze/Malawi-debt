@@ -1,6 +1,6 @@
 {
  "schema": "mse_tape_v1",
- "updated": "2026-12-31T02:03:31Z",
+ "updated": "2026-12-31T09:40:15Z",
  "session_date": "2026-12-30",
  "tickers": [
   "AIRTEL",
@@ -46,8 +46,8 @@
    "name": "",
    "date": "2026-12-30",
    "price": 94.66,
-   "change_pct": -5.03,
-   "volume": 40568.0,
+   "change_pct": 0.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
@@ -56,7 +56,7 @@
    "date": "2026-12-30",
    "price": 17.33,
    "change_pct": 0.0,
-   "volume": 10000.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
@@ -64,8 +64,8 @@
    "name": "",
    "date": "2026-12-30",
    "price": 192.93,
-   "change_pct": -0.01,
-   "volume": 56977.0,
+   "change_pct": 0.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
@@ -73,8 +73,8 @@
    "name": "",
    "date": "2026-12-30",
    "price": 427.94,
-   "change_pct": -0.01,
-   "volume": 3244.0,
+   "change_pct": 0.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
@@ -83,7 +83,7 @@
    "date": "2026-12-30",
    "price": 1591.98,
    "change_pct": 0.0,
-   "volume": 975.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
@@ -92,7 +92,7 @@
    "date": "2026-12-30",
    "price": 16.93,
    "change_pct": 0.0,
-   "volume": 6173.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
@@ -101,7 +101,7 @@
    "date": "2026-12-30",
    "price": 3501.64,
    "change_pct": 0.0,
-   "volume": 18684.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
@@ -110,7 +110,7 @@
    "date": "2026-12-30",
    "price": 19.61,
    "change_pct": 0.0,
-   "volume": 26221.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
@@ -119,7 +119,7 @@
    "date": "2026-12-30",
    "price": 874.94,
    "change_pct": 0.0,
-   "volume": 45919.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
@@ -127,8 +127,8 @@
    "name": "",
    "date": "2026-12-30",
    "price": 586.68,
-   "change_pct": -0.06,
-   "volume": 12555.0,
+   "change_pct": 0.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
@@ -137,7 +137,7 @@
    "date": "2026-12-30",
    "price": 1296.46,
    "change_pct": 0.0,
-   "volume": 36241.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
@@ -162,9 +162,9 @@
    "ticker": "PCL",
    "name": "",
    "date": "2026-12-30",
-   "price": 279.47,
-   "change_pct": -0.01,
-   "volume": 14545.0,
+   "price": 279.46,
+   "change_pct": 0.0,
+   "volume": 8279.0,
    "source": "www.mse.co.mw"
   },
   {
@@ -190,8 +190,8 @@
    "name": "",
    "date": "2026-12-30",
    "price": 17.94,
-   "change_pct": -0.33,
-   "volume": 776107.0,
+   "change_pct": 0.0,
+   "volume": 0.0,
    "source": "www.mse.co.mw"
   },
   {
@@ -339,12 +339,30 @@
    "source": "www.mse.co.mw"
   },
   {
+   "ticker": "MASI",
+   "name": "",
+   "date": "2026-12-30",
+   "price": 8279.0,
+   "change_pct": null,
+   "volume": null,
+   "source": "www.mse.co.mw"
+  },
+  {
+   "ticker": "DSI",
+   "name": "",
+   "date": "2026-12-30",
+   "price": 8279.0,
+   "change_pct": null,
+   "volume": null,
+   "source": "www.mse.co.mw"
+  },
+  {
    "ticker": "FSI",
    "name": "",
    "date": "2026-12-30",
-   "price": 79663.41,
-   "change_pct": null,
-   "volume": 975.0,
+   "price": 79662.43,
+   "change_pct": 0.0,
+   "volume": null,
    "source": "www.mse.co.mw"
   }
  ],
@@ -423,8 +441,8 @@
    {
     "date": "2026-12-30",
     "price": 94.66,
-    "change_pct": -5.03,
-    "volume": 40568.0,
+    "change_pct": 0.0,
+    "volume": 0.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -503,7 +521,7 @@
     "date": "2026-12-30",
     "price": 17.33,
     "change_pct": 0.0,
-    "volume": 10000.0,
+    "volume": 0.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -581,8 +599,8 @@
    {
     "date": "2026-12-30",
     "price": 192.93,
-    "change_pct": -0.01,
-    "volume": 56977.0,
+    "change_pct": 0.0,
+    "volume": 0.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -660,8 +678,8 @@
    {
     "date": "2026-12-30",
     "price": 427.94,
-    "change_pct": -0.01,
-    "volume": 3244.0,
+    "change_pct": 0.0,
+    "volume": 0.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -740,7 +758,7 @@
     "date": "2026-12-30",
     "price": 1591.98,
     "change_pct": 0.0,
-    "volume": 975.0,
+    "volume": 0.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -819,7 +837,7 @@
     "date": "2026-12-30",
     "price": 16.93,
     "change_pct": 0.0,
-    "volume": 6173.0,
+    "volume": 0.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -898,7 +916,7 @@
     "date": "2026-12-30",
     "price": 3501.64,
     "change_pct": 0.0,
-    "volume": 18684.0,
+    "volume": 0.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -977,7 +995,7 @@
     "date": "2026-12-30",
     "price": 19.61,
     "change_pct": 0.0,
-    "volume": 26221.0,
+    "volume": 0.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -1056,7 +1074,7 @@
     "date": "2026-12-30",
     "price": 874.94,
     "change_pct": 0.0,
-    "volume": 45919.0,
+    "volume": 0.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -1134,8 +1152,8 @@
    {
     "date": "2026-12-30",
     "price": 586.68,
-    "change_pct": -0.06,
-    "volume": 12555.0,
+    "change_pct": 0.0,
+    "volume": 0.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -1214,7 +1232,7 @@
     "date": "2026-12-30",
     "price": 1296.46,
     "change_pct": 0.0,
-    "volume": 36241.0,
+    "volume": 0.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -1370,9 +1388,9 @@
    },
    {
     "date": "2026-12-30",
-    "price": 279.47,
-    "change_pct": -0.01,
-    "volume": 14545.0,
+    "price": 279.46,
+    "change_pct": 0.0,
+    "volume": 8279.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -1608,8 +1626,8 @@
    {
     "date": "2026-12-30",
     "price": 17.94,
-    "change_pct": -0.33,
-    "volume": 776107.0,
+    "change_pct": 0.0,
+    "volume": 0.0,
     "source": "www.mse.co.mw"
    }
   ],
@@ -1751,8 +1769,8 @@
    },
    {
     "date": "2026-12-30",
-    "price": 79663.41,
-    "change_pct": null,
+    "price": 79662.43,
+    "change_pct": 0.0,
     "volume": 975.0,
     "source": "www.mse.co.mw"
    }
@@ -2944,6 +2962,13 @@
     "change_pct": null,
     "volume": null,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-30",
+    "price": 8279.0,
+    "change_pct": null,
+    "volume": null,
+    "source": "www.mse.co.mw"
    }
   ],
   "MASI": [
@@ -2978,6 +3003,13 @@
    {
     "date": "2026-12-28",
     "price": 53049.0,
+    "change_pct": null,
+    "volume": null,
+    "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2026-12-30",
+    "price": 8279.0,
     "change_pct": null,
     "volume": null,
     "source": "www.mse.co.mw"

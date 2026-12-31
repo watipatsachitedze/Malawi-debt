@@ -8,7 +8,7 @@
    "t": "AIRTEL",
    "name": "Airtel Malawi Plc",
    "price": 94.66,
-   "chg": -5.03,
+   "chg": 0.0,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile network operator; largest telecom listing on MSE."
@@ -26,7 +26,7 @@
    "t": "CHL",
    "name": "Continental Holdings PLC",
    "price": 192.93,
-   "chg": -0.01,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Financial services holding; relatively new listing."
@@ -35,7 +35,7 @@
    "t": "FDHB",
    "name": "FDH Bank Plc",
    "price": 427.94,
-   "chg": -0.01,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Retail and commercial bank; actively traded."
@@ -89,7 +89,7 @@
    "t": "NBS",
    "name": "NBS Bank Plc",
    "price": 586.68,
-   "chg": -0.06,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Commercial bank; active sessions."
@@ -124,8 +124,8 @@
   {
    "t": "PCL",
    "name": "Press Corporation PLC",
-   "price": 279.47,
-   "chg": -0.01,
+   "price": 279.46,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Diversified conglomerate."
@@ -152,7 +152,7 @@
    "t": "TNM",
    "name": "Telekom Networks Malawi plc",
    "price": 17.94,
-   "chg": -0.33,
+   "chg": 0.0,
    "sector": "Telecom",
    "board": "Main",
    "analysis": "Mobile operator; second telecom listing."
@@ -304,20 +304,20 @@
   {
    "t": "FSI",
    "name": "FSI",
-   "price": 79663.41,
+   "price": 79662.43,
    "chg": 0.0
   },
   {
    "t": "MASI",
    "name": "MASI",
-   "price": 53049.0,
-   "chg": 0.0
+   "price": 8279.0,
+   "chg": -84.39
   },
   {
    "t": "DSI",
    "name": "DSI",
-   "price": 53049.0,
-   "chg": 0.0
+   "price": 8279.0,
+   "chg": -84.39
   }
  ]
 }
