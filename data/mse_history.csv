@@ -401,3 +401,19 @@ date,ticker,name,price,change_pct,volume,open,high,low,source,fetched_at
 2026-12-31,TNY07,,75.34,0.0,0,,,,www.mse.co.mw,2027-01-01T11:59+00:00
 2026-12-31,TX07Y,,74.6,0.0,0,,,,www.mse.co.mw,2027-01-01T11:59+00:00
 2026-12-31,TX10Z,,70.62,0.0,0,,,,www.mse.co.mw,2027-01-01T11:59+00:00
+2027-01-01,AIRTEL,Airtel Malawi Plc,94.63,-0.03,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,BHL,Blantyre Hotels plc,17.34,0.06,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,CHL,Continental Holdings PLC,192.9,-0.02,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,FDHB,FDH Bank Plc,427.91,-0.01,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,FMBCH,FMBcapital Holdings Plc,1591.95,-0.0,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,ICON,ICON Properties plc,16.93,0.0,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,ILLOVO,Illovo Sugar (Malawi) plc,3501.63,0.0,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,MPICO,MPICO plc,19.61,0.0,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,NBM,National Bank of Malawi plc,874.91,-0.0,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,NBS,NBS Bank Plc,586.63,-0.01,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,NICO,NICO Holdings plc,1296.43,-0.0,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,OMU,Old Mutual Limited,3300.0,0.0,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,PCL,Press Corporation PLC,279.45,-0.01,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,STANDARD,Standard Bank PLC,3199.87,0.0,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,SUNBIRD,Sunbird Tourism Plc,3400.0,0.0,,,,,stockanalysis.com,2027-01-01T19:34+00:00
+2027-01-01,TNM,Telekom Networks Malawi plc,17.94,0.0,,,,,stockanalysis.com,2027-01-01T19:34+00:00

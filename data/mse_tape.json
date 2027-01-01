@@ -1,7 +1,7 @@
 {
  "schema": "mse_tape_v1",
- "updated": "2027-01-01T11:59:19Z",
- "session_date": "2026-12-31",
+ "updated": "2027-01-01T19:36:18Z",
+ "session_date": "2027-01-01",
  "tickers": [
   "AIRTEL",
   "BHL",
@@ -42,310 +42,148 @@
  ],
  "session": [
   {
-   "ticker": "AIRTEL",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 94.63,
-   "change_pct": -0.03,
-   "volume": 733.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "BHL",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 17.34,
-   "change_pct": 0.06,
-   "volume": 6771.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "CHL",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 192.9,
-   "change_pct": -0.02,
-   "volume": 544.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "FDHB",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 427.91,
-   "change_pct": -0.01,
-   "volume": 3594.0,
-   "source": "www.mse.co.mw"
+   "ticker": "OMU",
+   "name": "Old Mutual Limited",
+   "date": "2027-01-01",
+   "price": 3300.0,
+   "change_pct": 0.0,
+   "volume": null,
+   "source": "stockanalysis.com"
   },
   {
    "ticker": "FMBCH",
-   "name": "",
-   "date": "2026-12-31",
+   "name": "FMBcapital Holdings Plc",
+   "date": "2027-01-01",
    "price": 1591.95,
-   "change_pct": 0.0,
-   "volume": 24.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "ICON",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 16.93,
-   "change_pct": 0.0,
-   "volume": 458.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "ILLOVO",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 3501.63,
-   "change_pct": 0.0,
-   "volume": 707.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "MPICO",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 19.61,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "NBM",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 874.91,
-   "change_pct": 0.0,
-   "volume": 18444.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "NBS",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 586.63,
-   "change_pct": -0.01,
-   "volume": 15716.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "NICO",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 1296.43,
-   "change_pct": 0.0,
-   "volume": 14.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "NITL",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 2998.99,
-   "change_pct": -5.39,
-   "volume": 30.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "OMU",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 3300.0,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "PCL",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 279.45,
-   "change_pct": -0.01,
-   "volume": 26014.0,
-   "source": "www.mse.co.mw"
+   "change_pct": -0.0,
+   "volume": null,
+   "source": "stockanalysis.com"
   },
   {
    "ticker": "STANDARD",
-   "name": "",
-   "date": "2026-12-31",
+   "name": "Standard Bank PLC",
+   "date": "2027-01-01",
    "price": 3199.87,
    "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "NBM",
+   "name": "National Bank of Malawi plc",
+   "date": "2027-01-01",
+   "price": 874.91,
+   "change_pct": -0.0,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "FDHB",
+   "name": "FDH Bank Plc",
+   "date": "2027-01-01",
+   "price": 427.91,
+   "change_pct": -0.01,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "ILLOVO",
+   "name": "Illovo Sugar (Malawi) plc",
+   "date": "2027-01-01",
+   "price": 3501.63,
+   "change_pct": 0.0,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "NBS",
+   "name": "NBS Bank Plc",
+   "date": "2027-01-01",
+   "price": 586.63,
+   "change_pct": -0.01,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "NICO",
+   "name": "NICO Holdings plc",
+   "date": "2027-01-01",
+   "price": 1296.43,
+   "change_pct": -0.0,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "PCL",
+   "name": "Press Corporation PLC",
+   "date": "2027-01-01",
+   "price": 279.45,
+   "change_pct": -0.01,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "AIRTEL",
+   "name": "Airtel Malawi Plc",
+   "date": "2027-01-01",
+   "price": 94.63,
+   "change_pct": -0.03,
+   "volume": null,
+   "source": "stockanalysis.com"
   },
   {
    "ticker": "SUNBIRD",
-   "name": "",
-   "date": "2026-12-31",
+   "name": "Sunbird Tourism Plc",
+   "date": "2027-01-01",
    "price": 3400.0,
    "change_pct": 0.0,
-   "volume": 1375.0,
-   "source": "www.mse.co.mw"
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "CHL",
+   "name": "Continental Holdings PLC",
+   "date": "2027-01-01",
+   "price": 192.9,
+   "change_pct": -0.02,
+   "volume": null,
+   "source": "stockanalysis.com"
   },
   {
    "ticker": "TNM",
-   "name": "",
-   "date": "2026-12-31",
+   "name": "Telekom Networks Malawi plc",
+   "date": "2027-01-01",
    "price": 17.94,
    "change_pct": 0.0,
-   "volume": 349299.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "DB820",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 72.33,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "T0731",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 72.14,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "T10NX",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 68.46,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "T10YR",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 71.7,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TN07",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 76.33,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TN5",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 70.65,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TN7AF",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 73.83,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TN7YR",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 76.77,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TN888",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 73.06,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TN90",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 88.42,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TNX07",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 76.06,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TNX10",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 70.64,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TNX7",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 74.39,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TNY07",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 75.34,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TX07Y",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 74.6,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "TX10Z",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 70.62,
-   "change_pct": 0.0,
-   "volume": 0.0,
-   "source": "www.mse.co.mw"
-  },
-  {
-   "ticker": "FSI",
-   "name": "",
-   "date": "2026-12-31",
-   "price": 79662.43,
-   "change_pct": 24.0,
    "volume": null,
-   "source": "www.mse.co.mw"
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "ICON",
+   "name": "ICON Properties plc",
+   "date": "2027-01-01",
+   "price": 16.93,
+   "change_pct": 0.0,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "BHL",
+   "name": "Blantyre Hotels plc",
+   "date": "2027-01-01",
+   "price": 17.34,
+   "change_pct": 0.06,
+   "volume": null,
+   "source": "stockanalysis.com"
+  },
+  {
+   "ticker": "MPICO",
+   "name": "MPICO plc",
+   "date": "2027-01-01",
+   "price": 19.61,
+   "change_pct": 0.0,
+   "volume": null,
+   "source": "stockanalysis.com"
   }
  ],
  "history": {
@@ -433,6 +271,13 @@
     "change_pct": -0.03,
     "volume": 733.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 94.63,
+    "change_pct": -0.03,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "BHL": [
@@ -519,6 +364,13 @@
     "change_pct": 0.06,
     "volume": 6771.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 17.34,
+    "change_pct": 0.06,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "CHL": [
@@ -605,6 +457,13 @@
     "change_pct": -0.02,
     "volume": 544.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 192.9,
+    "change_pct": -0.02,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "FDHB": [
@@ -691,6 +550,13 @@
     "change_pct": -0.01,
     "volume": 3594.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 427.91,
+    "change_pct": -0.01,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "FMBCH": [
@@ -777,6 +643,13 @@
     "change_pct": 0.0,
     "volume": 24.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 1591.95,
+    "change_pct": -0.0,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "ICON": [
@@ -863,6 +736,13 @@
     "change_pct": 0.0,
     "volume": 458.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 16.93,
+    "change_pct": 0.0,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "ILLOVO": [
@@ -949,6 +829,13 @@
     "change_pct": 0.0,
     "volume": 707.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 3501.63,
+    "change_pct": 0.0,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "MPICO": [
@@ -1035,6 +922,13 @@
     "change_pct": 0.0,
     "volume": 0.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 19.61,
+    "change_pct": 0.0,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "NBM": [
@@ -1121,6 +1015,13 @@
     "change_pct": 0.0,
     "volume": 18444.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 874.91,
+    "change_pct": -0.0,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "NBS": [
@@ -1207,6 +1108,13 @@
     "change_pct": -0.01,
     "volume": 15716.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 586.63,
+    "change_pct": -0.01,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "NICO": [
@@ -1293,6 +1201,13 @@
     "change_pct": 0.0,
     "volume": 14.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 1296.43,
+    "change_pct": -0.0,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "OMU": [
@@ -1379,6 +1294,13 @@
     "change_pct": 0.0,
     "volume": 0.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 3300.0,
+    "change_pct": 0.0,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "PCL": [
@@ -1465,6 +1387,13 @@
     "change_pct": -0.01,
     "volume": 26014.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 279.45,
+    "change_pct": -0.01,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "STANDARD": [
@@ -1551,6 +1480,13 @@
     "change_pct": 0.0,
     "volume": 0.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 3199.87,
+    "change_pct": 0.0,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "SUNBIRD": [
@@ -1637,6 +1573,13 @@
     "change_pct": 0.0,
     "volume": 1375.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 3400.0,
+    "change_pct": 0.0,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "TNM": [
@@ -1723,6 +1666,13 @@
     "change_pct": 0.0,
     "volume": 349299.0,
     "source": "www.mse.co.mw"
+   },
+   {
+    "date": "2027-01-01",
+    "price": 17.94,
+    "change_pct": 0.0,
+    "volume": null,
+    "source": "stockanalysis.com"
    }
   ],
   "DB820": [
