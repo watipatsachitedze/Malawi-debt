@@ -9,12 +9,12 @@
    "quote": "population growth rate of 2.6 percent. Meanwhile, headline inflation eased from 2025 highs down to 18.1 percent by November, largely due to a harvest that soften"
   },
   "import_cover": {
-   "value": "2.5 months",
+   "value": "2.2 months",
    "sub": "",
-   "source": "times.mw",
-   "url": "https://times.mw/dollar-drought-left-economy-in-smoke/?utm_source=rss&utm_medium=rss&utm_campaign=dollar-drought-left-economy-in-smoke",
-   "as_of": "2026-12-30",
-   "quote": "2021. Foreign Reserves stood at $616.3 million or 2.5 months of import cover in June before slipping to $557 million (2.2 mont"
+   "source": "mwnation.com",
+   "url": "https://mwnation.com/rbm-rues-forex-woes-despite-easing-prices/",
+   "as_of": "2027-01-01",
+   "quote": "deteriorating foreign exchange reserves to around 2.2 months of import cover below the recommended three-month threshold, rais"
   },
   "policy_rate": {
    "value": "24%",
@@ -26,6 +26,13 @@
   }
  },
  "signals": [
+  {
+   "text": "Import cover: 2.2 months",
+   "metric": "import_cover",
+   "source": "mwnation.com",
+   "url": "https://mwnation.com/rbm-rues-forex-woes-despite-easing-prices/",
+   "time": "2027-01-01T11:59:19.010412+00:00"
+  },
   {
    "text": "Headline inflation: 18.1%",
    "metric": "headline_cpi",
@@ -83,5 +90,5 @@
    "time": "2026-12-19T17:24:59.878313+00:00"
   }
  ],
- "updated": "2027-01-01T03:32:18.431246+00:00"
+ "updated": "2027-01-01T11:59:19.010412+00:00"
 }
