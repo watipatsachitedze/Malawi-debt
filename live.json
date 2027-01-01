@@ -1,12 +1,12 @@
 {
  "values": {
   "headline_cpi": {
-   "value": "28.7%",
+   "value": "18.1%",
    "sub": "",
    "source": "mwnation.com",
-   "url": "https://mwnation.com/opposition-politicians-decry-tough-christmas/",
-   "as_of": "2026-12-25",
-   "quote": "der the MCP administration. Malawi’s year-on-year headline inflation stood at 28.7 percent in September 2025 while in November 2026 it was a"
+   "url": "https://mwnation.com/malawians-patience-tested-hoping-for-relief-in-2027/",
+   "as_of": "2026-12-31",
+   "quote": "population growth rate of 2.6 percent. Meanwhile, headline inflation eased from 2025 highs down to 18.1 percent by November, largely due to a harvest that soften"
   },
   "import_cover": {
    "value": "2.5 months",
@@ -26,6 +26,13 @@
   }
  },
  "signals": [
+  {
+   "text": "Headline inflation: 18.1%",
+   "metric": "headline_cpi",
+   "source": "mwnation.com",
+   "url": "https://mwnation.com/malawians-patience-tested-hoping-for-relief-in-2027/",
+   "time": "2027-01-01T03:32:18.431246+00:00"
+  },
   {
    "text": "Import cover: 2.5 months",
    "metric": "import_cover",
@@ -76,5 +83,5 @@
    "time": "2026-12-19T17:24:59.878313+00:00"
   }
  ],
- "updated": "2026-12-31T22:57:59.730580+00:00"
+ "updated": "2027-01-01T03:32:18.431246+00:00"
 }

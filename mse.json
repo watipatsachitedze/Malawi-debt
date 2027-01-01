@@ -16,8 +16,8 @@
   {
    "t": "BHL",
    "name": "Blantyre Hotels plc",
-   "price": 17.34,
-   "chg": 0.06,
+   "price": 17.33,
+   "chg": 0.0,
    "sector": "Other",
    "board": "Main",
    "analysis": "Hospitality group; thin trading volume."
@@ -43,7 +43,7 @@
   {
    "t": "FMBCH",
    "name": "FMBcapital Holdings Plc",
-   "price": 1591.95,
+   "price": 1591.98,
    "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
@@ -80,7 +80,7 @@
    "t": "NBM",
    "name": "National Bank of Malawi plc",
    "price": 874.91,
-   "chg": 0.0,
+   "chg": -0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Largest domestic bank by market presence; liquid MSE name."
@@ -88,8 +88,8 @@
   {
    "t": "NBS",
    "name": "NBS Bank Plc",
-   "price": 586.63,
-   "chg": -0.01,
+   "price": 586.68,
+   "chg": -0.06,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Commercial bank; active sessions."
@@ -98,7 +98,7 @@
    "t": "NICO",
    "name": "NICO Holdings plc",
    "price": 1296.43,
-   "chg": 0.0,
+   "chg": -0.0,
    "sector": "Insurance",
    "board": "Main",
    "analysis": "Insurance and financial services holding."
@@ -142,7 +142,7 @@
   {
    "t": "SUNBIRD",
    "name": "Sunbird Tourism Plc",
-   "price": 3400.0,
+   "price": 3400.01,
    "chg": 0.0,
    "sector": "Other",
    "board": "Main",
