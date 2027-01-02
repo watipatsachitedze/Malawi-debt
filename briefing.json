@@ -1,27 +1,37 @@
 {
-  "date": "2027-01-01",
-  "title": "Daily Economics Briefing — 1 January 2027",
-  "headline": "Malawi enters 2027 with public debt at 93.2% of GDP after domestic reprofiling that eases near-term interest costs, headline inflation at 18.1%, and a fragile growth outlook constrained by foreign-exchange shortages while IMF programme talks continue.",
+  "date": "2027-01-02",
+  "title": "Daily Economics Briefing — 2 January 2027",
+  "headline": "RBM acknowledges persistent forex shortages and low reserves (~2.2 months of import cover) despite headline inflation easing to 18.1% in November 2026, as domestic debt reprofiling provides temporary fiscal breathing room while growth remains constrained.",
   "sections": {
     "debt_fiscal": [
       "Official public debt stock stood at K24.33 trillion (93.2% of GDP) at end-December 2025 (Ministry of Finance / 2026/27 budget documents): domestic K16.01 trillion, external approximately K7.86 trillion. Figures around 90–93% appear across sources; differences are noted.",
-      "In early December 2026 the Ministry of Finance completed domestic debt reprofiling covering K10.98 trillion (79.2% of domestic debt / eligible Treasury Notes). Weighted average maturity extended from 4.97 to 9.70 years and average interest rate reduced from 31.24% to 15.98%, projected to cut scheduled debt-service by more than K200 billion per quarter from Q4 2026 to Q4 2030.",
+      "In early December 2026 the Ministry of Finance completed domestic debt reprofiling covering K10.98 trillion (79.2% of domestic debt / eligible Treasury Notes). Weighted average maturity extended from 4.97 to 9.70 years and average interest rate reduced from 31.24% to 15.98%, projected to cut scheduled debt-service by more than K200 billion per quarter from Q4 2026 to Q4 2030 (cumulative relief ~K3.4 trillion). Reprofiling is relief, not stock reduction.",
       "Interest burden remains high: 2026/27 budget allocates about K2.79 trillion for interest payments (≈43% of domestic revenue, mostly domestic). RBM data indicate roughly K2.24 trillion spent on interest January–October 2026 against total revenue of approximately K6.19 trillion.",
-      "Malawi remains in debt distress. External debt treatment discussions with bilateral and commercial creditors continue. Fiscal consolidation has narrowed the deficit (World Bank cites ~8.8% of GDP in FY2025/26); further reduction toward 9% of GDP is targeted."
+      "Malawi remains in debt distress. External debt treatment discussions with bilateral and commercial creditors continue. Fiscal consolidation has narrowed the deficit (World Bank cites ~8.8% of GDP in FY2025/26); further reduction is targeted."
     ],
     "macro": [
-      "Headline inflation eased to 18.1% in November 2026 (NSO; from 18.6% in October and 27.9% a year earlier). Food inflation 12.9%, non-food 27.1%. Lean-season pressures and El Niño risks remain upside concerns for 2027.",
-      "Growth outlook is modest and fragile. Government projects 2.8% in 2026 and 3.8% in 2027; IMF around 2.3% for 2027. Economists (Ecama) describe the 2027 outlook as mixed/murky, citing persistent FX shortages, weather risks, high debt and weak productive capacity.",
-      "Foreign-exchange shortages continue as the principal constraint, disrupting fuel, inputs and industrial activity. Official USD/MWK rate has been relatively stable near K1,750. Reserves have remained low (often under or near two months of import cover).",
+      "Headline inflation eased to 18.1% in November 2026 (NSO; from 18.6% in October and 27.9% a year earlier). Food inflation ~12.9%, non-food 27.1%. Analysts caution that slower price increases do not restore purchasing power amid accumulated costs and forex pressures.",
+      "Growth outlook is modest and fragile. Government projects around 2.8% in 2026 and 3.8% in 2027; IMF projections are lower (around 2.3% for 2027 in some forecasts). Economists (Ecama) describe the 2027 outlook as mixed/murky, citing persistent FX shortages, weather (El Niño) risks, high debt and weak productive capacity.",
+      "Foreign-exchange shortages remain the principal constraint. Official USD/MWK rate relatively stable near K1,751; parallel market reportedly ~K5,000. Reserves around 2.2 months of import cover (below the recommended three months). November 2026 trade deficit $239.4 million (exports $150.9m vs imports $390.3m; export cover 38.7%).",
       "RBM maintains the policy rate at 24% (Lombard rate 26%) and has conducted liquidity operations, including mopping up K400 billion via repos in mid-December, keeping monetary conditions tight to support disinflation."
     ],
     "institutions": [
-      "IMF: Previous $175 million ECF lapsed in May 2025. The September–October 2026 staff mission noted progress on reforms under the National Economic Recovery Plan that could support a new ECF; discussions continue with no new programme yet approved or next mission scheduled. IMF provided technical support for the domestic reprofiling.",
-      "World Bank continues to highlight the need for sustained fiscal discipline, revenue mobilisation, debt restructuring and reforms (including e-procurement for results-based funding). Economic Monitor and Public Finance Review emphasise restoring stability.",
-      "Ministry of Finance has issued the Economic and Fiscal Policy Statement 2027 committing to debt sustainability, continued domestic restructuring, and deficit reduction. RBM supports the tight monetary stance and FX management amid ongoing shortages."
+      "RBM (Jan 2027 statements via Nation Online): Acknowledges persistent forex imbalances despite easing inflation; continues interventions to facilitate essential imports at official rates while maintaining tight monetary policy (policy rate, LRR, OMOs) to contain liquidity and exchange-rate pressure.",
+      "IMF: Previous $175 million ECF lapsed in May 2025. The September–October 2026 staff mission noted progress on reforms under the National Economic Recovery Plan that could support a new ECF; discussions continue with no new programme yet approved. IMF provided technical support for the domestic reprofiling.",
+      "World Bank continues to highlight the need for sustained fiscal discipline, revenue mobilisation, debt restructuring and reforms. Ministry of Finance has issued the Economic and Fiscal Policy Statement 2027 committing to debt sustainability, continued domestic restructuring, and deficit reduction."
     ]
   },
   "links": [
+    {
+      "title": "RBM rues forex woes despite easing prices",
+      "url": "https://mwnation.com/rbm-rues-forex-woes-despite-easing-prices/",
+      "source": "Nation Online"
+    },
+    {
+      "title": "More unfulfilled promises as households bear the brunt",
+      "url": "https://mwnation.com/more-unfulfilled-promises-as-households-bear-the-brunt/",
+      "source": "Nation Online"
+    },
     {
       "title": "Malawi’s debt burden: Reprofiling offers relief",
       "url": "https://times.mw/malawis-debt-burden-reprofiling-offers-relief/",
@@ -33,19 +43,9 @@
       "source": "Times Group"
     },
     {
-      "title": "Mutharika’s economic report card: cheaper borrowing and falling inflation, but forex still a nightmare",
-      "url": "https://www.nyasatimes.com/mutharikas-economic-report-card-cheaper-borrowing-and-falling-inflation-but-forex-still-a-nightmare/",
-      "source": "Nyasa Times"
-    },
-    {
       "title": "Economic and Fiscal Policy Statement 2027",
       "url": "https://www.finance.gov.mw/documents/uploads/2026-12/ECONOMIC%20AND%20FISCAL%20POLICY%20STATEMENT_2027.pdf",
       "source": "Ministry of Finance"
-    },
-    {
-      "title": "Treasury restructures K10.98 trillion domestic debt",
-      "url": "https://mwnation.com/treasury-restructures-k10-98-trillion-domestic-debt/",
-      "source": "Nation Online"
     }
   ],
   "sources_checked": ["Nation Online", "Nyasa Times", "Times Group", "Ministry of Finance", "RBM", "IMF", "World Bank", "NSO"]
