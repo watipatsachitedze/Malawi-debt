@@ -44,7 +44,7 @@
    "t": "FMBCH",
    "name": "FMBcapital Holdings Plc",
    "price": 1591.95,
-   "chg": -0.0,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Bank holding company; often among higher turnover names."
@@ -80,7 +80,7 @@
    "t": "NBM",
    "name": "National Bank of Malawi plc",
    "price": 874.91,
-   "chg": -0.0,
+   "chg": 0.0,
    "sector": "Banking",
    "board": "Main",
    "analysis": "Largest domestic bank by market presence; liquid MSE name."
@@ -98,7 +98,7 @@
    "t": "NICO",
    "name": "NICO Holdings plc",
    "price": 1296.43,
-   "chg": -0.0,
+   "chg": 0.0,
    "sector": "Insurance",
    "board": "Main",
    "analysis": "Insurance and financial services holding."
